@@ -1,5 +1,6 @@
 """Build and boot an offline RoBird transfer test on a disposable PCP-OS disk."""
 import argparse
+import os
 import json
 from pathlib import Path
 import struct
@@ -9,7 +10,9 @@ import tempfile
 import zlib
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = Path(os.environ["EMPEROR_SRC"]).resolve()
+if not (ROOT/"tools/guest.py").is_file():
+    raise RuntimeError("EMPEROR_SRC must point to the Emperor source tree")
 sys.path[:0] = [str(HERE.parent), str(ROOT / "tools")]
 import gen
 import guest
@@ -74,6 +77,8 @@ def main():
     parser.add_argument("work", type=Path, help="directory containing vm/ and tools/qemu/")
     parser.add_argument("twin", type=Path)
     args = parser.parse_args()
+    guest.need((guest.OUT / "compact.bin").read_bytes() ==
+               (HERE.parents[1] / "out/compact.bin").read_bytes(), "engine mismatch")
     elf = guest.OUT / "robird.elf"
     with tempfile.TemporaryDirectory(dir=guest.OUT) as tmp:
         folder = Path(tmp)

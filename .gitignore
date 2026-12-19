@@ -1,0 +1,9 @@
+/out/
+/data/
+__pycache__/
+*.pyc
+*.pdb
+*.exe
+*.rbp
+*.rbc
+*.rbw
