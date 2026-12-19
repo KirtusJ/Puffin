@@ -51,7 +51,8 @@ def predicate_ids(m):
 
 
 class Writer:
-    def __init__(self, model, engine=None):
+    def __init__(self, model, engine=None, frames=None):
+        self.frames = frames
         self.m = model
         self.predicates = predicate_ids(model)
         self.select = engine.select if engine else reference
@@ -113,6 +114,8 @@ class Writer:
                 continue
             score = -loss/(len(tail)+1) - 0.36*repeat - 0.08*abs(len(tail)-6)
             score -= 0.24*max(positions[0]-3, 0)
+            if self.frames:
+                score += self.frames.adjust(low)
             if score > best:
                 best, selected = score, text
         return selected
@@ -125,9 +128,15 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--raw", action="store_true")
     ap.add_argument("--emperor", action="store_true", help="use the local native engine for draws")
+    ap.add_argument("--frames", action="store_true", help="enable the optional sentence ranker")
+    ap.add_argument("--drafts", type=int, default=DRAWS, choices=range(1,257), metavar="1..256")
     args = ap.parse_args()
-    result = Writer(Model.load(args.model), native() if args.emperor else None).draw(
-        args.prompt, args.seed, raw=args.raw)
+    if args.frames and args.raw:
+        ap.error("choose --raw or --frames")
+    from frames import Frames
+    aux = Frames(args.model.with_suffix(".rbf"),args.model) if args.frames else None
+    result = Writer(Model.load(args.model), native() if args.emperor else None, aux).draw(
+        args.prompt, args.seed, raw=args.raw, drafts=args.drafts)
     if not result:
         raise SystemExit("No eligible continuation within the draw budget.")
     print(result)

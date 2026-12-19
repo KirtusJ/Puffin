@@ -1,0 +1,14 @@
+{
+  "masses": 53326,
+  "steps": 6559098,
+  "sha256_u64le": "f1d1d86e53f70249c4897adaa3b0a4111742221535198f31a4ea6f9434b8363f",
+  "guest": {
+    "sampled": 133,
+    "total": 267,
+    "elf": "d076f79578edf4f2162ec5daa348562a3de087aaeeae15223b8f4160843c8672",
+    "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+    "serial_sha256": "a2523c4d36e1cb364b93f45f033ae9d05d3bd7cda764c72b4db1cc253c22ff79",
+    "application_exit": 0,
+    "emulator_exit": 0
+  }
+}
