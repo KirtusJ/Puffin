@@ -1,5 +1,6 @@
 """Check conditional masses on the actual native engine. Optional guest replay."""
 import argparse
+import ctypes as ct
 from bisect import bisect_left
 from hashlib import sha256
 import json
@@ -45,7 +46,6 @@ def run(model,docs):
                 data = packet(model, hist, token)
                 out, cost = eng.run("share", IMAGE, data)
                 # The scalar is outside the output string in this ABI.
-                import ctypes as ct
                 native = 1+int.from_bytes(ct.string_at(eng.base+16, 8), "little")
                 want = model.mass(hist, token, ORDER, K)
                 if out or native != want or cost != 123:
@@ -69,7 +69,7 @@ def boot(src, work, vectors):
         f = Path(tmp)/"vectors.bin"
         f.write_bytes(b"".join(data+expected for _,_,data,_,expected in vectors))
         cmd = [sys.executable,"-O",str(HERE/"guest/score.py"),str(src),str(work),str(f)]
-        p = subprocess.run(cmd,check=True,capture_output=True,text=True,timeout=210)
+        p = subprocess.run(cmd,check=True,stdout=subprocess.PIPE,text=True,timeout=210)
         return json.loads(p.stdout.splitlines()[-1])
 
 

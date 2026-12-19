@@ -1,0 +1,102 @@
+{
+  "records": [
+    {
+      "prompt": "The big red ball",
+      "word": "The big red ball was time to go home.",
+      "frames": "The big red ball was time to go home."
+    },
+    {
+      "prompt": "The tall tree",
+      "word": "The tall tree and tried to catch it.",
+      "frames": "The tall tree was so happy and thanked the bird."
+    },
+    {
+      "prompt": "The hungry cat",
+      "word": "The hungry cat did not want to play with it.",
+      "frames": "The hungry cat named Tom went to the park."
+    },
+    {
+      "prompt": "The front door",
+      "word": "The front door and they all lived happily ever after.",
+      "frames": "The front door and they all lived happily ever after."
+    },
+    {
+      "prompt": "After the storm",
+      "word": "After the storm the sun came out again.",
+      "frames": "After the storm the sun came up with a plan."
+    },
+    {
+      "prompt": "Later that night",
+      "word": "Later that night Tim went to play in the park every day.",
+      "frames": "Later that night Tim went to play in the park every day."
+    },
+    {
+      "prompt": "Every summer",
+      "word": "Every summer and had lots of fun.",
+      "frames": "Every summer she ran to the store."
+    },
+    {
+      "prompt": "Very slowly",
+      "word": "Very slowly it would be fun to jump in the mud.",
+      "frames": "Very slowly it would be fun to jump in the mud."
+    },
+    {
+      "prompt": "She wanted to",
+      "word": "She wanted to play in the park.",
+      "frames": "She wanted to play in the park."
+    },
+    {
+      "prompt": "He found a",
+      "word": "He found a long stick on the ground.",
+      "frames": "He found a long stick on the ground."
+    },
+    {
+      "prompt": "They ran across",
+      "word": "They ran across a boy named Tim.",
+      "frames": "They ran across a boy named Tim."
+    },
+    {
+      "prompt": "We sat under",
+      "word": "We sat under a big tree.",
+      "frames": "We sat under a big tree."
+    },
+    {
+      "prompt": "There was a",
+      "word": "There was a little boy named Tim.",
+      "frames": "There was a little boy named Tim."
+    },
+    {
+      "prompt": "All the animals",
+      "word": "All the animals were sad and they all lived happily ever after.",
+      "frames": "All the animals were sad and they all lived happily ever after."
+    },
+    {
+      "prompt": "Under the bed",
+      "word": "Under the bed and found a big pile of leaves.",
+      "frames": "Under the bed and found a big pile of leaves."
+    },
+    {
+      "prompt": "A girl with",
+      "word": "A girl with a big ice was very happy.",
+      "frames": "A girl with the parrot tried to make a yummy cake."
+    }
+  ],
+  "word": {
+    "outputs": 16,
+    "distinct": 16,
+    "closed": 16,
+    "full_sentence": 0,
+    "eight_word_hits": 0,
+    "five_word_novelty": 0.35064935064935066,
+    "repeated_pairs": 0
+  },
+  "frames": {
+    "outputs": 16,
+    "distinct": 16,
+    "closed": 16,
+    "full_sentence": 0,
+    "eight_word_hits": 0,
+    "five_word_novelty": 0.45121951219512196,
+    "repeated_pairs": 0
+  }
+}

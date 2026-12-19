@@ -1,0 +1,12 @@
+{
+  "word": {
+    "bytes": 7946929,
+    "sha256": "f0badfe46671500433dffc21a7f06324ae5f31c59270474a336ed23d895e61fd",
+    "logical_sha256": "c76ec7ea8c3712a23617faefe571046ebfaefd6ba3312a1231f4272fb2259590"
+  },
+  "frames": {
+    "bytes": 4894704,
+    "sha256": "30afdeba6b86f96cb14adecb7384be9bce2ba8c4f243c6116cb439487718b375",
+    "logical_sha256": "6c9f0ae76d6ded648f71eecce91eda7ddf0f1980663baf7b4748d883b6c63231"
+  }
+}

@@ -2,9 +2,7 @@
 from collections import Counter
 import hashlib
 import json
-import math
 import random
-import statistics
 import urllib.request
 
 from data import DATA, ROOT, training, evaluation, grams, WORD, sentences

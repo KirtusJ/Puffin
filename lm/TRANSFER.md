@@ -127,7 +127,7 @@ The other 65,535 inferred values matched. This only exercises those traces.
 python lm/pcpos/check.py /path/to/work out/twin
 ```
 
-The [guest runner](../tools/guest.py) requires its matching research VM, QEMU, UEFI
+Set `EMPEROR_SRC` to the matching Emperor checkout and build its compact engine first. The [guest runner](https://github.com/KirtusJ/emperor-lang/blob/3657077b7f49be160449e70c0d2c7685b5997bd5/tools/guest.py) requires its matching research VM, QEMU, UEFI
 firmware and Python filesystem tools. The freestanding [fixture](pcpos/transfer.c)
 uses a bounded sparse word store. It trains from 256 bytes, compares every one of the
 23,050 retained words to the Rust twin, clears memory, installs the learned words,
