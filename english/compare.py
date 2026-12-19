@@ -21,7 +21,7 @@ def masked(records):
 
 
 def run(model,prompts,engine):
-    writer = Writer(model,engine)
+    writer = Writer(model,engine,archive=True)
     aux = Frames()
     rows = []
     for p in prompts:

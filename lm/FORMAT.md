@@ -65,8 +65,9 @@ different valid code can still decode to different data.
 - `slots` and `mt` are base-two exponents. Supported ranges are 1–27 and 1–29.
   Choose them according to available RAM. Even the smallest layout has large
   refinement tables. Per-job text length is capped at 128 MiB, including the prompt
-  plus output for sampling. `limit=N` lowers this cap. Files are read into memory
-  before job validation, so this cap does not bound process memory.
+  plus output for sampling. `limit=N` lowers this cap. The Python reader checks file extent
+  before reading the selected bytes. It allows a larger encoded input for
+  decoding. The text limit does not bound total process memory.
 - For a job processing `L` text bytes the trusted image schedule is `12L + 2`
   calls, including two final boundary calls. Each call has its own fuel budget.
   Both engine hosts enforce the job count as well as the terminal condition.

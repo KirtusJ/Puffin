@@ -1,3 +1,7 @@
 * text=auto eol=lf
 *.emp binary
 *.rbw binary
+*.rbn binary
+*.rbt binary
+*.png binary
+*.bin binary

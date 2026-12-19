@@ -2,6 +2,8 @@
 from bisect import bisect_left
 from collections import Counter
 import hashlib
+import os
+from tempfile import NamedTemporaryFile
 import json
 from math import log2
 from pathlib import Path
@@ -15,6 +17,42 @@ MASS = 1 << 24
 END, UNK, START = 0, 1, -1
 DEFAULT = ROOT / "out/story.rbw"
 DEPTH = 4
+
+
+def atomic_write(path, data):
+    """Publish one complete model file. Its companion verifies the pairing digest."""
+    tmp=None
+    try:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            tmp=Path(f.name)
+            f.write(data)
+        os.replace(tmp,path)
+    finally:
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
+
+
+def decompress(data, limit):
+    try:
+        z=zlib.decompressobj()
+        buf=z.decompress(data,limit)
+    except zlib.error as e:
+        raise ValueError("compressed payload") from e
+    if not z.eof or z.unused_data:
+        raise ValueError("compressed size or trailing bytes")
+    return buf
+
+
+def table(data):
+    def distinct(items):
+        d=dict(items)
+        if len(d)!=len(items):
+            raise ValueError("duplicate key")
+        return d
+    try:
+        return json.loads(data.decode("utf-8"),object_pairs_hook=distinct)
+    except (RecursionError, UnicodeError, json.JSONDecodeError) as e:
+        raise ValueError("invalid table") from e
 
 
 def span(ws):
@@ -98,7 +136,7 @@ class Model:
                 buf.extend(struct.pack("<HI", value, row.sums[i+1]-row.sums[i]))
         buf.extend(b"".join(sorted(self.spans)))
         file.parent.mkdir(exist_ok=True, parents=True)
-        file.write_bytes(b"RBW2"+hashlib.sha256(buf).digest()+zlib.compress(buf, 6))
+        atomic_write(file,b"RBW2"+hashlib.sha256(buf).digest()+zlib.compress(buf, 6))
 
     @classmethod
     def load(cls, file):
@@ -106,14 +144,15 @@ class Model:
             data = source.read(32*1024*1024+1)
         if len(data) > 32*1024*1024 or data[:4] != b"RBW2":
             raise ValueError("model header or size")
-        z = zlib.decompressobj()
-        buf = z.decompress(data[36:], 48*1024*1024)
-        if not z.eof or z.unused_data or hashlib.sha256(buf).digest() != data[4:36]:
+        buf = decompress(data[36:], 48*1024*1024)
+        if hashlib.sha256(buf).digest() != data[4:36]:
             raise ValueError("model integrity")
         pos = 0
 
         def read(fmt):
             nonlocal pos
+            if pos+struct.calcsize(fmt)>len(buf):
+                raise ValueError("truncated table")
             vals = struct.unpack_from(fmt, buf, pos)
             pos += struct.calcsize(fmt)
             return vals
@@ -121,7 +160,9 @@ class Model:
         size, rows, spans = read("<III")
         if not (size <= 200000 and 0 < rows <= 400000 and spans <= 1000000):
             raise ValueError("table bounds")
-        forms = json.loads(buf[pos:pos+size])
+        if pos+size>len(buf):
+            raise ValueError("truncated vocabulary")
+        forms = table(buf[pos:pos+size])
         pos += size
         if (not isinstance(forms, list) or not 3 <= len(forms) <= 12002
                 or forms[:2] != ["<end>", "<unk>"]
@@ -142,6 +183,8 @@ class Model:
             if any(n == 0 or t >= len(forms) or (i and t <= pairs[i-1][0])
                    for i, (t,n) in enumerate(pairs)):
                 raise ValueError("successor")
+            if sum(c for _,c in pairs) >= (1<<40):
+                raise ValueError("native share product exceeds domain")
             model.rows[key] = Row(pairs)
         if () not in model.rows or len(buf)-pos != 8*spans:
             raise ValueError("incomplete model")

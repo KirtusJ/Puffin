@@ -44,7 +44,7 @@ The [second ranker](frames.py) learns word-class sequences over 16,160 contexts.
 | Five-word sequences absent from training | 35.1% | 45.1% |
 | Full training sentences or eight-word matches | 0 | 0 |
 
-Five of 16 choices changed. One independently supplied prefix, “After the storm”, also occurred in development. The observed gains support using classes by default in the top-level command. This small comparison shares reviewers and training data with the first test. Both decoders still produced “The big red ball was time to go home.” Different seeds can select the same sentence. Grammar, physical plausibility and narrative continuity remain unreliable.
+Five of 16 choices changed. One independently supplied prefix, “After the storm”, also occurred in development. The class model is enabled by default. The evidence is inconclusive. After excluding the development prompt, the three discordant pairs give a two-sided exact sign probability of 0.25. See [scope and controls](../tests/REVIEW.md) for changes after the recorded evaluation. This small comparison shares reviewers and training data with the first test. Both decoders still produced “The big red ball was time to go home.” Different seeds can select the same sentence. Grammar, physical plausibility and narrative continuity remain unreliable.
 
 Each [grade](evidence/ratings.json) records four bits in order, grammar A, meaning A, grammar B and meaning B. The outer keys identify reviewers. The [tally](ratings.py) reconstructs presentation order. The graders agreed on 48/48 binary decisions in the first test and 60/64 in the second. The rubric allowed minor punctuation issues and personification. Truncation and abstention failed. Human readers may disagree.
 

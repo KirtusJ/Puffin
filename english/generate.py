@@ -14,7 +14,7 @@ from model import Model, DEFAULT, MASS, START, END, UNK, span
 
 ORDER, K = 4, 4
 CAP = 20
-DRAWS = 32
+DRAWS = 64
 
 
 def native():
@@ -51,7 +51,8 @@ def predicate_ids(m):
 
 
 class Writer:
-    def __init__(self, model, engine=None, frames=None):
+    def __init__(self, model, engine=None, frames=None, archive=False):
+        self.archive=archive
         self.frames = frames
         self.m = model
         self.predicates = predicate_ids(model)
@@ -69,6 +70,8 @@ class Writer:
         words = WORD.findall(prompt)
         if not words or len(words) > 64:
             raise ValueError("give a prefix of 1 to 64 English words")
+        if not self.archive and " ".join(words)!=" ".join(prompt.split()):
+            raise ValueError("use space-separated words with optional internal apostrophes")
         initial = [START]+self.m.encode(words)
         rng = random.Random(seed)
         best, selected = -float("inf"), None
@@ -81,10 +84,11 @@ class Writer:
                     token = self.select(ws, MASS, rng.randrange(MASS))
                     mass = ws[token]
                 else:
+                    past=tail if self.archive else [initial[-1],*tail]
                     pool = self.candidates(hist)
                     options = [(i,p) for i,p in pool if
                                (i != END or step >= 3) and i != hist[-1] and
-                               (hist[-1],i) not in zip(tail,tail[1:])]
+                               (hist[-1],i) not in zip(past,past[1:])]
                     if not options:
                         break
                     ws = tuple(p for _,p in options)
@@ -112,10 +116,12 @@ class Writer:
             positions = [i for i,t in enumerate(sentence) if i and t in self.predicates]
             if not positions:
                 continue
+            if self.frames and not self.archive and not self.frames.subject(low,positions[0]):
+                continue
             score = -loss/(len(tail)+1) - 0.36*repeat - 0.08*abs(len(tail)-6)
             score -= 0.24*max(positions[0]-3, 0)
             if self.frames:
-                score += self.frames.adjust(low)
+                score += self.frames.adjust(low,self.archive)
             if score > best:
                 best, selected = score, text
         return selected

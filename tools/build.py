@@ -17,11 +17,11 @@ def assembly(src, target, output):
     call(os.getenv("CLANG", "clang"), "-c", "-target", target, src, "-o", output)
 
 
-def build(extended=False, compact=False):
+def build(compact=False):
     OUT.mkdir(exist_ok=True)
-    name = "emperor_b1" if extended else "emperor_b0"
-    asm = ROOT / ("engine/extended.s" if extended else "engine/run.s")
-    flat = OUT / ("extended.bin" if extended else "engine.bin")
+    name = "emperor_b0"
+    asm = ROOT / "engine/run.s"
+    flat = OUT / "engine.bin"
     if compact:
         name, asm, flat = "emperor", ROOT/"engine/compact.s", OUT/"compact.bin"
     obj = OUT / (name + ".o")

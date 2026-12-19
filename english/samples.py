@@ -13,12 +13,12 @@ def prompts():
 
 
 def run(m, engine):
-    w = Writer(m, engine)
+    w = Writer(m, engine, archive=True)
     records = []
     for prompt in prompts():
         for seed in (1, 2, 3):
             records.append(dict(prompt=prompt, seed=seed, direct=w.draw(prompt,seed,True),
-                                selected=w.draw(prompt,seed)))
+                                selected=w.draw(prompt,seed,drafts=32)))
     return records
 
 

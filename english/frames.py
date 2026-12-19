@@ -7,7 +7,7 @@ import struct
 import zlib
 
 from data import WORD, grams, sentences, training
-from model import DEFAULT, Model, span
+from model import DEFAULT, Model, span, atomic_write, decompress, table
 
 AUX = DEFAULT.with_suffix(".rbf")
 # Hand-labelled function words are a decoder prior. The remaining classes are
@@ -60,7 +60,7 @@ def train(model,docs):
                 h.append(cat)
     buf = json.dumps([tags,rows],sort_keys=True,separators=(",",":")).encode()
     body = struct.pack("<I",len(buf))+buf+b"".join(sorted(seen))
-    AUX.write_bytes(b"RBF1"+hashlib.sha256(DEFAULT.read_bytes()).digest()+
+    atomic_write(AUX,b"RBF1"+hashlib.sha256(DEFAULT.read_bytes()).digest()+
                     hashlib.sha256(body).digest()+zlib.compress(body))
 
 
@@ -68,21 +68,51 @@ class Frames:
     def __init__(self, path=AUX, base=DEFAULT):
         with path.open("rb") as f:
             raw = f.read(16*1024*1024+1)
-        if len(raw)>16*1024*1024 or raw[:4]!=b"RBF1" or raw[4:36]!=hashlib.sha256(base.read_bytes()).digest():
+        with base.open("rb") as f:
+            payload=f.read(32*1024*1024+1)
+        if (len(payload)>32*1024*1024 or len(raw)>16*1024*1024 or raw[:4]!=b"RBF1"
+                or raw[4:36]!=hashlib.sha256(payload).digest()):
             raise ValueError("companion mismatch")
-        z = zlib.decompressobj()
-        buf = z.decompress(raw[68:],24*1024*1024)
-        if not z.eof or z.unused_data or raw[36:68]!=hashlib.sha256(buf).digest():
+        buf = decompress(raw[68:],24*1024*1024)
+        if len(buf)<4 or raw[36:68]!=hashlib.sha256(buf).digest():
             raise ValueError("companion integrity")
         size, = struct.unpack_from("<I",buf)
         if size>12*1024*1024 or size+4>len(buf) or (len(buf)-size-4)%8:
             raise ValueError("companion length")
-        self.tags, self.rows = json.loads(buf[4:4+size])
+        body = table(buf[4:4+size])
+        if not isinstance(body,list) or len(body)!=2:
+            raise ValueError("frame structure")
+        self.tags,self.rows=body
+        tags=set(GROUPS)|{"verb","name","adv","ing","ed","plural","other"}
+        if (not isinstance(self.tags,dict) or not 1<=len(self.tags)<=12002
+                or any(not isinstance(t,str) or t not in tags or
+                       (w not in ("<end>","<unk>") and (not WORD.fullmatch(w) or w!=w.lower()))
+                       for w,t in self.tags.items())):
+            raise ValueError("frame vocabulary")
+        if not isinstance(self.rows,dict) or not 1<=len(self.rows)<=400000:
+            raise ValueError("frame rows")
+        for k,row in self.rows.items():
+            seq=k.split(" ")
+            if (not 1<=len(seq)<=4 or any(t not in tags and not (i==0 and t=="^")
+                     for i,t in enumerate(seq)) or not isinstance(row,dict) or not row
+                    or any((t not in tags and t!="$") or type(n)!=int or not 0<n<2**32
+                           for t,n in row.items())):
+                raise ValueError("invalid frame row")
         self.sums = {key:sum(r.values()) for key,r in self.rows.items()}
         self.seen = {buf[i:i+8] for i in range(4+size,len(buf),8)}
+        if len(self.seen)*8!=len(buf)-size-4:
+            raise ValueError("duplicate frame span")
         self.classes = len(set(self.tags.values())|{"$","other"})
 
-    def adjust(self, words):
+    def subject(self, words, position):
+        # Conservative abstention for ambiguous location-led prefixes. Require
+        # a new explicit subject after the leading prepositional phrase.
+        if self.tags.get(words[0])!="prep":
+            return True
+        return any(self.tags.get(w) in {"det","pron","name"} or w=="there"
+                   for w in words[3:position])
+
+    def adjust(self, words, archive=False):
         tags = [self.tags.get(w,"other") for w in words]
         history, loss = ["^"], 0.
         for token in tags+["$"]:
@@ -94,7 +124,10 @@ class Frames:
             loss -= log2(p)
             history.append(token)
         # Preferences for clause closure and narration with no dialogue formatting.
-        finite = [i for i,t in enumerate(tags) if t in {"verb","aux","ed"} and i and tags[i-1]!="inf"]
+        # The ed class records morphology, not syntactic evidence of a verb.
+        finite = [i for i,t in enumerate(tags) if i and tags[i-1]!="inf" and
+                  (t in {"verb","aux"} or (t=="ed" and (archive or
+                   (len(words[i])>4 and tags[i-1]=="pron"))))]
         clauses = 2 if words[0] in {"when","if","while","until","because"} else 1
         short = max(0,clauses-len(finite))
         speech = any(w in {"said","says","asked","shouted"} and words[i+1]!="that"
@@ -103,7 +136,9 @@ class Frames:
         # Penalize a first verb with no subject after a coordination, and
         # apparent direct questions embedded in unpunctuated narration.
         dangling = bool(finite and tags[finite[0]-1] == "conj")
-        question = any(w in {"why","who","what","where","how"} for w in words[1:])
+        question = any(w in {"why","who","what","where","how"} and
+                       (archive or (i+2<len(tags) and tags[i+1]=="aux" and tags[i+2]=="pron"))
+                       for i,w in enumerate(words) if i)
         return (-0.55*loss/(len(tags)+1) - 1.6*short - 1.85*speech
                 - 1.55*dangling - 1.3*question
                 - 0.75*borrowed/max(1,len(tags)-4) - 0.12*max(0,len(tags)-12))
