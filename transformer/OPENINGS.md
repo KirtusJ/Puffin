@@ -1,0 +1,9 @@
+# Continued pretraining test
+
+The first checkpoint failed the autonomous text criterion. Its 55,606 windows contained 1,718 begin markers and 1,703 end targets. Only 639 windows required padding. This motivates a format intervention, without diagnosing the cause.
+
+Start from that fixed checkpoint. Retain the tokenizer and architecture. Use 12,288 shuffled training windows. Use the first 9,216 training documents in the original shuffled order from their beginning, then the next 3,072 saved random windows. Append an end marker only for an actual document ending. Use AdamW, peak 0.0005, warm up over 48 steps, cosine decay, 16 windows per update. Use the final checkpoint only. This estimates the combined effect of further training and window selection. There is no cost-matched training control.
+
+Reserve bytes 7,000,000 through 7,999,999 of the same validation file. The interval digest is `c6b62b527c734d073ca8e701433c8aa1a255aa2dcce7cf582454e61b658e1557`. Drop edge fragments and normalized matches to training or previously used validation, require at least eight words and shuffle eligible documents with seed 7812. Score both models on the first 512 documents and generate from the first 32 openings of eight words. Use seeds 4811 onward for both models, the same decoding procedure and the same caps as [the first test](PROTOCOL.md).
+
+Mask model and pair identity by shuffling all 64 texts with seed 9901. Use the two reviewers and the same three questions. Accept a paragraph only on a joint pass. Assess discordances by an exact two-sided sign test at 5%. Require a significant increase, the original 75% joint and 85% grammar targets, and at most 0.01 bits/byte regression for adoption. Otherwise keep the base checkpoint. This small experiment may be inconclusive. Even a pass would be evidence only on in-domain synthetic prompts.
