@@ -1,0 +1,133 @@
+{
+  "trained": {
+    "n": 128,
+    "both": [
+      128,
+      126,
+      128
+    ],
+    "joint": 126,
+    "different_votes": 2,
+    "passed": {
+      "kite": 8,
+      "boat": 8,
+      "ball": 8,
+      "book": 8,
+      "box": 8,
+      "flower": 8,
+      "apple": 7,
+      "cake": 8,
+      "hat": 8,
+      "bike": 8,
+      "bird": 8,
+      "cat": 7,
+      "dog": 8,
+      "rabbit": 8,
+      "butterfly": 8,
+      "fish": 8
+    },
+    "texts": 126,
+    "paths": 114,
+    "issues": [
+      [
+        1,
+        8,
+        "111",
+        "101"
+      ],
+      [
+        1,
+        10,
+        "111",
+        "101"
+      ]
+    ]
+  },
+  "matched": {
+    "n": 32,
+    "both": [
+      32,
+      31,
+      32
+    ],
+    "joint": 31,
+    "different_votes": 1,
+    "passed": {
+      "kite": 2,
+      "boat": 2,
+      "ball": 2,
+      "book": 2,
+      "box": 2,
+      "flower": 2,
+      "apple": 1,
+      "cake": 2,
+      "hat": 2,
+      "bike": 2,
+      "bird": 2,
+      "cat": 2,
+      "dog": 2,
+      "rabbit": 2,
+      "butterfly": 2,
+      "fish": 2
+    },
+    "texts": 32,
+    "paths": 32,
+    "issues": [
+      [
+        1,
+        8,
+        "111",
+        "101"
+      ]
+    ]
+  },
+  "uniform": {
+    "n": 32,
+    "both": [
+      32,
+      32,
+      32
+    ],
+    "joint": 32,
+    "different_votes": 0,
+    "passed": {
+      "kite": 2,
+      "boat": 2,
+      "ball": 2,
+      "book": 2,
+      "box": 2,
+      "flower": 2,
+      "apple": 2,
+      "cake": 2,
+      "hat": 2,
+      "bike": 2,
+      "bird": 2,
+      "cat": 2,
+      "dog": 2,
+      "rabbit": 2,
+      "butterfly": 2,
+      "fish": 2
+    },
+    "texts": 32,
+    "paths": 32,
+    "issues": []
+  },
+  "changed": 29,
+  "calibration": {
+    "A": {
+      "none": 8
+    },
+    "B": {
+      "none": 8
+    }
+  },
+  "names_absent": 16,
+  "reuse5": [
+    146,
+    4971
+  ],
+  "reuse8": [
+    0,
+    4587
+  ]
+}

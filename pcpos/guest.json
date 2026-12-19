@@ -1,0 +1,35 @@
+{
+  "base": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "program": "9d6ce21a153b1772825ffb7581a0e08594240909253c9abf08285b37be8a6896",
+  "model": "06af6d99a64ec24a01ade7156d6a681c441b570c2169f14677f204a4a25337f9",
+  "engine": "68b252b064fce6749e4d3a0c369eec06bd70ad89772eb7329e907f6a269f1d90",
+  "images": {
+    "line.emp": "9f11451ae8b3ec84bde63061888c8204e5063b19d08c4137c90b68a998ebdc69",
+    "parse.emp": "4b5ec5ae95ba8362ae32af170421be637f0d23baebe4994f693992ab020a4ef5",
+    "pick.emp": "54c4bc7740a1202cba39761fb0d9ddc0058b84462d0e6f0561ea9f6e82306340",
+    "state.emp": "4a9ad8c1f7c9f6f7fd268ffe1ccce8a254a04ef718f1ef09539a3d5cf13e2c88",
+    "weight.emp": "48cc1fccfab75b2d73a5180f2cecbb220e15afd48ecfceb1265640b4c9f5879c",
+    "write.emp": "a504e253738dd0b818a7caaae13f54aab9daa64fa61a0546d1d59daca165e16c"
+  },
+  "bytes": 250960,
+  "qemu": "47d57a6072e0bb3bd98f87926eb129eb1736dfe818c67b3b81ef7ce4edd0b3cd",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "panel": 160,
+  "panel_calls": 5440,
+  "outputs": "36565d2f22a4218e002a1540bfa9b2028fcb2c7a8fb9b2e5920cf02e5671fdaa",
+  "rejected": 1,
+  "replay": [
+    "RB text Mira found a red kite in the shed and took it up the hill. At the top, Mira saw that the tail had caught on a thorn. Working slowly, Mira untangled the tail and pulled it free. The line pulled tight and Mira felt the kite lift into the wind.",
+    "RB text Mira went down to the pond to try out a small boat. Mira saw the bow slide between two reeds and stick there. Mira pushed the reeds apart with a stick until the boat slid free. Mira smiled at the tiny trail the boat left on the pond.",
+    "RB text Neri found a black cat curled up on the porch. The cat played with a leaf, making the tag on its collar swing. Neri asked next door if anyone was missing a cat. The neighbor smiled with relief at the sight of the cat.",
+    "RB text Neri found a black cat curled up on the porch. The cat played with a leaf, making the tag on its collar swing. Neri asked next door if anyone was missing a cat. The neighbor smiled with relief at the sight of the cat.",
+    "RB text Neri saw a small cat beside the front door. Neri felt a small metal tag beneath its chin. Neri asked next door if anyone was missing a cat. Neri waved as the neighbor carried the cat safely home.",
+    "RB text Ari sat by the pond and spotted a blue fish. The fish sprang out of the water and fell back with a splash. Ari tried to count the circles in the water. Ari went home thinking about the circles one little fish could make.",
+    "RB text Elin found a red book on a low shelf in the library. Between two pages, Elin spotted a folded note. It was a riddle, and Elin decided to look for clues in the pictures. Once the riddle was solved, Elin put the note back for the next reader."
+  ],
+  "exit": 0
+}

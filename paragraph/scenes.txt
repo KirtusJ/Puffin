@@ -1,0 +1,289 @@
+# Four phases, four choices in each. Verb labels are latent event families.
+# @ = focal name. % = topic noun with a modifier selected from training.
+[kite]
+bring @ carried a % to the top of the hill
+find @ found a % in the shed and took it up the hill
+make @ made a % and carried it to the highest hill in town
+go @ climbed the hill with a % tucked under one arm
+see At the top, @ saw that the tail had caught on a thorn
+watch A loose knot in the tail tightened around a twig
+hear There was a rustle as the tail snagged on a branch
+try Each time the wind pulled, the tail caught deeper in the hedge
+touch @ eased the tail free with two fingers
+help Working slowly, @ untangled the tail and pulled it free
+hold @ held the kite still and slipped the tail free
+put @ laid the kite flat and worked the tail loose
+fly A gust sent the kite sailing over the roofs
+run @ ran down the slope until the kite rose above the trees
+smile @ smiled as the kite climbed high enough to catch the evening light
+feel The line pulled tight and @ felt the kite lift into the wind
+
+[boat]
+make @ folded a % from a square of paper beside the pond
+bring @ brought a % to the pond in a lunch tin
+hold @ set a % on the surface of the pond
+go @ went down to the pond to try out a %
+watch The little boat drifted straight into a patch of reeds
+see @ saw the bow slide between two reeds and stick there
+play The wind spun the boat sideways and pinned it against the reeds
+try For a moment the boat bobbed in place, caught among the reeds
+help @ used a long twig to ease the boat back out
+put @ pushed the reeds apart with a stick until the boat slid free
+touch A gentle tap from the end of a branch set the boat free
+find @ found a long stem and nudged the boat into open water
+wave @ waved as the boat floated toward the far bank
+return The breeze shifted and brought the boat all the way back
+sit @ sat on the bank until the boat reached the other side
+smile @ smiled at the tiny trail the boat left on the pond
+
+[ball]
+play @ kicked a % across the yard
+throw @ tossed a % against the garden wall
+bring @ brought a % outside for a game
+run @ ran into the yard with a %
+ride The ball rolled through a gap in the fence
+see @ saw the ball bounce over the fence
+hear A bounce and a soft thump came from the other side of the fence
+watch The ball slipped under the gate into the next yard
+ask @ called over the fence to the neighbor and asked for the ball back
+go @ walked to the gate and called to the neighbor next door
+wave @ waved to the neighbor and pointed at the ball
+keep @ waited by the gate until the neighbor noticed the ball
+give The neighbor handed the ball back and asked to join the game
+return The ball came bouncing back, followed by a cheerful laugh
+hold @ caught the ball on its way back and called out a thank you
+thank @ thanked the neighbor for sending the ball back
+
+[book]
+find @ found a % on a low shelf in the library
+open @ opened a % at the library table
+bring @ carried a % to a quiet corner of the library
+read At the library, @ began to read a %
+see Between two pages, @ spotted a folded note
+watch A small note slipped out and landed on the floor
+hear There was a rustle as a folded note fell from the book
+hold A note slid from the page and @ caught it just in time
+read @ read the note and learned that another reader had left a riddle
+ask The note asked a riddle about the very last picture
+try It was a riddle, and @ decided to look for clues in the pictures
+find Inside the note, @ found a riddle about the pictures in the book
+learn By the last page, @ knew the answer
+smile @ smiled when a tiny detail in the last picture gave away the answer
+keep @ kept turning pages until the answer came into view
+put Once the riddle was solved, @ put the note back for the next reader
+
+[box]
+find Behind the kitchen door, @ found a %
+see @ spotted a % under the table
+bring @ carried a % in from the porch
+sit @ sat on the floor beside a %
+hear A soft tapping came from inside the box
+watch The lid moved just a little, then went still
+feel @ felt something stir beneath the lid
+wave The box gave a tiny jump all on its own
+open @ lifted the lid and a kitten peeked out
+try @ tried lifting one corner and saw a kitten peering out
+touch At a touch from @, the lid tipped back to reveal a kitten
+help @ eased the lid off to help a kitten climb out
+smile @ smiled as the kitten stretched one paw into the light
+play Soon the kitten was playing with a scrap of string
+put @ put a soft towel beside the box for the kitten
+hold The kitten stepped into the open hands that @ held out
+
+[flower]
+see @ saw a % bending over the garden path
+find In the garden, @ found a % with a drooping stem
+go @ went into the garden to check on a %
+watch @ stopped beside the garden path to look at a %
+touch The soil around the stem was dry and pale
+feel @ felt the dry earth crumble between two fingers
+sit Kneeling down, @ noticed cracks in the soil
+learn One look at the dry soil told @ what the plant needed
+bring @ brought a cup of water and poured it around the stem
+give @ gave the plant a slow drink from the watering can
+put @ put a little water on the ground around the plant's roots
+help To help the thirsty plant, @ watered it a little at a time
+return When @ came back that evening, the stem stood a little straighter
+smile The next morning, @ smiled at a new bud beside the flower
+keep @ kept a small watering can close at hand from then on
+see A few hours later, @ saw the leaves lift toward the light
+
+[apple]
+find On the way home, @ found a % under a tree
+bring @ carried a % out to the garden
+hold @ held a % in the palm of one hand
+touch @ picked a % from a low branch
+see @ spotted a little worm peeking out of a round hole in the skin
+watch A tiny worm poked its head out of a hole near the stem
+touch Something tickled a finger as a tiny worm poked its head out
+feel @ felt a tickle and noticed a little worm near the stem
+put @ set the apple down on a bed of leaves for the worm
+give @ decided to let the little worm have the apple
+go @ walked over to a tree and left the apple in the shade
+help To keep the worm safe, @ laid the apple gently in the grass
+smile @ smiled as the worm disappeared back into its lunch
+laugh @ laughed at the thought of a house made entirely of food
+wave @ gave the little tenant a wave goodbye
+return Later, @ wondered just how far the worm had traveled
+
+[cake]
+make @ baked a % for a birthday picnic
+bring @ brought a % to the picnic
+hold @ held a % while everyone spread out the picnic blanket
+put @ set a % in the middle of the picnic blanket
+see @ counted the guests and saw that two more had arrived
+hear @ heard two more friends calling as they ran to join the picnic
+watch Two more children hurried over to join the picnic
+ask Two friends arrived late and asked if there was any cake to spare
+share @ cut thinner slices so that everyone could have one
+try @ worked out how to divide the cake into enough pieces
+give @ divided the cake carefully and passed a slice to each guest
+help With a little help, @ cut enough slices for the whole group
+eat Everyone ate together under the trees
+smile @ smiled when the last slice reached the last guest
+thank The two new arrivals thanked @ for sharing the cake
+laugh By the end, everyone was laughing and brushing crumbs off the blanket
+
+[hat]
+bring @ wore a % on a walk through the park
+find @ found a % in the hall and wore it to the park
+go @ went to the park wearing a %
+put @ put on a % before setting out for the park
+fly A gust of wind sent the hat flying into a bush
+watch The wind lifted it away and dropped it in a bush
+see @ saw a blur of color as the hat blew into the hedge
+feel @ felt the wind tug the hat away and carry it into a bush
+hold @ caught the brim just before the hat slipped through the branches
+help A friend helped @ lift the hat clear of the branches
+run @ ran over and pulled the hat out by its brim
+touch @ reached between the leaves and gently tugged the hat free
+laugh @ laughed at the little crown of leaves resting on top
+keep For the rest of the walk, @ kept one hand on the brim
+put @ brushed off the leaves and pulled the hat down snugly
+return On the way home, @ carried the hat in both hands
+
+[bike]
+bring @ wheeled a % out to the garden gate
+ride @ was about to ride a % down the lane
+go @ got ready for a ride on a %
+watch @ looked over a % before riding down the lane
+hear The front tire squeaked as it sagged under the weight of the bike
+see @ saw that the front tire looked almost flat
+touch A gentle squeeze showed how soft the front tire was
+feel The front tire felt soft beneath one thumb
+find @ found the pump and filled the tire with air
+help A neighbor helped @ pump up the tire
+ask @ asked to borrow a pump and filled the tire
+try @ tried the little hand pump until the tire was firm again
+ride @ took a slow ride to the end of the lane and back
+smile @ smiled when the front wheel rolled smoothly along the path
+learn From then on, @ knew to check both tires before every ride
+keep @ made sure a pump was close by for the next ride
+
+[bird]
+hear @ heard a % calling from the garden
+see @ spotted a % on the garden wall
+watch From a quiet corner, @ watched a % in the garden
+find @ found a % perched on the garden wall
+bring The bird carried a twig to the fork of a tree
+fly It flew up to a branch with a long twig in its beak
+hold In its beak it held a twig almost as long as its tail
+return It came back again and again, each time with another twig
+make The bird was building a nest high in a tree
+put Twig by twig, a little nest took shape
+learn Now @ knew where the bird was making its nest
+see Soon @ could see the shape of a nest between the branches
+keep @ kept a quiet watch from the window each morning
+smile Some weeks later, @ smiled at the sound of tiny voices in the nest
+sit @ sat very still so the bird could finish in peace
+go @ walked quietly away to give the bird some room
+
+[cat]
+find @ found a % curled up on the porch
+see @ saw a % beside the front door
+hear @ heard a % meowing on the porch
+sit @ sat down on the step beside a %
+watch A little tag on its collar caught the light
+feel @ felt a small metal tag beneath its chin
+touch The cat rubbed against @'s shoe and its name tag jingled
+play The cat played with a leaf, making the tag on its collar swing
+read @ read the address on the tag and knocked at the house next door
+ask @ asked next door if anyone was missing a cat
+go @ carried the cat to the address on the tag, the house next door
+share @ showed the tag to the neighbor next door
+return The neighbor gathered the cat up to take it home
+thank The neighbor thanked @ for finding the cat
+smile The neighbor smiled with relief at the sight of the cat
+wave @ waved as the neighbor carried the cat safely home
+
+[dog]
+see In the park, @ saw a % beside a bench
+go @ met a % on a walk through the park
+sit @ sat on a bench near a %
+watch @ watched a % trotting across the grass
+bring The dog brought a stick and dropped it beside @
+play The dog put a stick on the ground and wagged its tail
+hold The dog held out a short stick, ready for a game
+find The dog found a stick and carried it over to @
+throw @ tossed the stick a little way across the grass
+give @ gave the stick a gentle toss toward the nearest tree
+try @ tried throwing the stick toward a patch of tall grass
+run @ ran a few steps and tossed the stick ahead
+return In a moment the dog came bounding back with the stick
+laugh @ laughed when the dog returned with an even bigger stick
+keep The dog kept bringing it back until both of them needed a rest
+smile @ smiled as the dog trotted back, tail wagging
+
+[rabbit]
+see @ saw a % at the edge of the garden
+find Behind a row of lettuces, @ found a %
+watch @ watched a % nibbling grass in the garden
+go @ went outside and noticed a % in the garden
+hear A sudden noise sent the rabbit scurrying toward the closed gate
+run It darted toward the fence and stopped at a narrow gap
+wave It hopped toward the gate, then stopped and looked around
+try The rabbit tried to squeeze through a gap in the fence
+open @ opened the gate and stepped well back
+help To give the rabbit a way out, @ left the garden gate wide open
+put @ pushed the gate open and stood to one side
+hold @ held the gate open without moving any closer
+run The rabbit dashed through the gate into the field
+return The rabbit hopped into the meadow beyond the gate
+wave @ waved as the rabbit slipped through the opening
+smile @ smiled when the rabbit bounded away into the tall grass
+
+[butterfly]
+see @ saw a % above the flower beds
+watch @ watched a % fluttering over the garden
+find @ found a % resting on a leaf
+sit @ sat in the garden near a %
+fly It flew so close that @ could see the dots on its wings
+put It landed on a flower and slowly opened its wings
+share A patch of sunlight showed a row of dots on its wings
+go It moved from leaf to leaf, opening its wings at every stop
+watch @ looked closely at the pattern on each wing
+learn @ noticed that both wings had the same pattern
+try @ tried to count the tiny marks on its wings
+feel @ wondered how two wings could match so well
+make Later, @ drew the pattern from memory
+keep @ kept the pattern in mind for a painting at school
+smile @ smiled as the wings folded together like the pages of a book
+wave @ waved as the butterfly drifted over the wall
+
+[fish]
+see @ saw a % in the pond
+find @ found a % among the reeds of the pond
+watch @ watched a % from the little bridge
+sit @ sat by the pond and spotted a %
+wave The fish sprang out of the water and fell back with a splash
+hear A soft splash broke the silence as the fish turned
+play The fish flicked its tail and splashed at the surface of the water
+fly For an instant the fish seemed to fly above the water before splashing down
+watch @ watched a ring spread across the pond
+see @ saw the ripples reach the shore
+try @ tried to count the circles in the water
+feel A tiny wave lapped against the bank
+return When the water grew still, the fish came back into view
+keep @ kept watching until the last ripple faded
+smile @ smiled as another little splash started it all over again
+go @ went home thinking about the circles one little fish could make

@@ -1,0 +1,9 @@
+{
+  "native": {
+    "parse": 91,
+    "pick": 2052,
+    "write": 1028
+  },
+  "longest_sentence": 80,
+  "expected_paragraphs": 160
+}
