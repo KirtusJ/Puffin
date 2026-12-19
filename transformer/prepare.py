@@ -3,14 +3,12 @@ import json
 import random
 from hashlib import sha256
 from pathlib import Path
-import sys
 
 import numpy as np
 from tokens import BOS,EOS,PAD,Codec,fit
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(1,str(ROOT/"paragraph"))
-from corpus import read
+from sources import read
 OUT=ROOT/"out/direct"
 CTX=128
 SEED=17412

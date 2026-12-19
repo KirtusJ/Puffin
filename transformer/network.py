@@ -36,10 +36,10 @@ class Block(nn.Module):
 
 
 class Decoder(nn.Module):
-    def __init__(self):
+    def __init__(self, context=CTX):
         super().__init__()
         self.words=nn.Embedding(V,D)
-        self.pos=nn.Parameter(torch.empty(CTX,D))
+        self.pos=nn.Parameter(torch.empty(context,D))
         self.layers=nn.ModuleList(Block() for _ in range(DEPTH))
         self.norm=nn.LayerNorm(D,eps=EPS,bias=False)
         with torch.no_grad():
@@ -64,7 +64,9 @@ class Decoder(nn.Module):
         # A fixed-layout float32 stream. No Python object loading in the reader.
         tmp=Path(path).with_suffix(".pending")
         with tmp.open("wb") as f:
-            f.write(b"RBT1")
+            if self.pos.size(0) not in (128,256):
+                raise ValueError("context")
+            f.write(b"RBT1" if self.pos.size(0)==128 else b"PFN1")
             for key,p in sorted(self.named_parameters()):
                 f.write(p.detach().cpu().numpy().astype("<f4",copy=False).tobytes())
         tmp.replace(path)

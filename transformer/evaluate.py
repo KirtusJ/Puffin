@@ -10,8 +10,8 @@ import numpy as np
 from inference import HERE,verified
 from prepare import ROOT,OUT,CTX,documents,normalize,read
 from tokens import BOS,EOS,V
-from corpus import URL
-from panel import RUBRIC
+from sources import URL
+from legacy_rubric import RUBRIC
 
 
 def fresh_docs(seen):

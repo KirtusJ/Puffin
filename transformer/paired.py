@@ -8,8 +8,8 @@ import urllib.request
 import numpy as np
 from prepare import ROOT,documents,normalize,read,CTX,OUT
 from openings import HERE,ALT,verified
-from corpus import URL
-from panel import RUBRIC
+from sources import URL
+from legacy_rubric import RUBRIC
 from tokens import BOS
 from verify import nll
 
@@ -29,7 +29,8 @@ def fresh():
             data=r.read(1000001)
     if sha256(data).hexdigest()!="c6b62b527c734d073ca8e701433c8aa1a255aa2dcce7cf582454e61b658e1557":
         raise ValueError("new slice")
-    path.write_bytes(data)
+    if not path.exists():
+        path.write_bytes(data)
     out=[]
     for row in data.split(b"<|endoftext|>")[1:-1]:
         doc,h=normalize(row)
