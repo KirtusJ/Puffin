@@ -1,0 +1,79 @@
+{
+  "training": 4617,
+  "dev": 200,
+  "validation": 300,
+  "near": {
+    "max_jaccard": 0.08968609865470852,
+    "at_least_half": 0
+  },
+  "bytes": 7946929,
+  "sha256": "f0badfe46671500433dffc21a7f06324ae5f31c59270474a336ed23d895e61fd",
+  "vocabulary": 4262,
+  "contexts": 166231,
+  "stories": {
+    "tokens": 53326,
+    "unknowns": 316,
+    "bits_per_token": {
+      "unigram": 8.030562989055463,
+      "shuffled": 7.349274612552271,
+      "one": 5.580599342997598,
+      "two": 5.048505728473554,
+      "three": 4.9377453842341446,
+      "four": 4.922991565935797
+    },
+    "paired_95_four_minus": {
+      "unigram": [
+        -3.164957328991222,
+        -3.05369825263713
+      ],
+      "shuffled": [
+        -2.469298343238868,
+        -2.385513640385395
+      ],
+      "one": [
+        -0.6808711808110963,
+        -0.6355668939593844
+      ],
+      "two": [
+        -0.1344476870590128,
+        -0.11702095621753941
+      ],
+      "three": [
+        -0.017820640265429562,
+        -0.011658831306632065
+      ]
+    }
+  },
+  "alice": {
+    "tokens": 2246,
+    "unknowns": 159,
+    "bits_per_token": {
+      "unigram": 9.124775262709845,
+      "shuffled": 9.162125588257531,
+      "one": 8.612221955650035,
+      "two": 8.587633741417939,
+      "three": 8.465210366792183,
+      "four": 8.367786772836636
+    }
+  },
+  "generation": {
+    "direct": {
+      "outputs": 36,
+      "distinct": 36,
+      "closed": 35,
+      "full_sentence": 1,
+      "eight_word_hits": 3,
+      "five_word_novelty": 0.7203791469194313,
+      "repeated_pairs": 0
+    },
+    "selected": {
+      "outputs": 36,
+      "distinct": 36,
+      "closed": 36,
+      "full_sentence": 0,
+      "eight_word_hits": 0,
+      "five_word_novelty": 0.2564102564102564,
+      "repeated_pairs": 0
+    }
+  }
+}

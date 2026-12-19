@@ -1,0 +1,7 @@
+# Independent sentence check
+
+The first run passed the automated acceptance rule yet exposed fragments, speech without punctuation, uncertain referents and extensive short phrase reuse. See [the original protocol](PROTOCOL.md). Retain it without modification.
+
+Before opening a fresh 16-prefix set contributed by an independent reviewer, freeze a second decoder that ranks continuations using sequences of word classes learned from the same training stories, plus an explicit penalty for copied five-word spans. Use one sample per prefix at seed 17. Give each decoder the same 64 proposals and preserve the original model and probabilities. Compare the previous ranker against the new one on grammaticality, plausible meaning and training overlap. Count abstentions as failures. Report all pairs, including degraded outputs. Compare both rankers with two independent masked assessments using the same two binary criteria. Consider a switch of default only if joint acceptance improves without a loss in five-word novelty. A tie or conflicting results favors retaining the existing default and making the other option experimental.
+
+The new prefixes were requested from Claude before the new ranker was written. The request specified four each of noun phrases, adverbial openings, pronouns with verbs and other common starts, excluding the prior 12 prompts. The first set was inspected. This second experiment cannot independently confirm the first protocol.
