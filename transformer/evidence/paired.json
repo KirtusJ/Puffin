@@ -1,0 +1,624 @@
+{
+  "documents": 512,
+  "ids": "d30de6f2426dd592bd80d2701dee627eba295141e61c48d6ddfdc35820e5a652",
+  "bytes": 222587,
+  "bits_per_byte": [
+    0.8797005910592748,
+    0.8275525708551554
+  ],
+  "rows": [
+    {
+      "pair": 21,
+      "arm": 0,
+      "prompt": "One day, a big man named Tom saw",
+      "extra": " a small bird. The bird was sad. Tom wanted to help the bird. The bird tried to help the bird, but it was too big.",
+      "stop": "four"
+    },
+    {
+      "pair": 29,
+      "arm": 1,
+      "prompt": "One day, a big cake was made for",
+      "extra": " a band. The cake was warm and wet. The cake was big and pretty. It liked to eat and play with it.",
+      "stop": "four"
+    },
+    {
+      "pair": 27,
+      "arm": 1,
+      "prompt": "Sara and Tom are friends. They like to",
+      "extra": " play and have fun. One day, they go to the park with their mom. They see a big, red ball. They take the ball and have fun.",
+      "stop": "four"
+    },
+    {
+      "pair": 28,
+      "arm": 1,
+      "prompt": "Mummy and daddy took their little boy, John,",
+      "extra": " and John. John was happy with the mum and wanted to go for the big tree. He went to his mom and daddy took him to the tree. One day, John's mom told him that he should have to be careful.",
+      "stop": "four"
+    },
+    {
+      "pair": 4,
+      "arm": 0,
+      "prompt": "Once upon a time, in a small house,",
+      "extra": " there lived a girl named Sue. She had a soft bed and a red dog. One day, Sue went to the park with her mom. She saw a big tree with a bird.",
+      "stop": "four"
+    },
+    {
+      "pair": 22,
+      "arm": 1,
+      "prompt": "Tom and Lily are friends. They like to",
+      "extra": " play on the swing. They want to watch the sandboards to play. They think they have fun. They look at their moms and dad.",
+      "stop": "four"
+    },
+    {
+      "pair": 31,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a grumpy",
+      "extra": " cat named Buddy. Buddy lived in a big yard with his friends. They all had a lot of fun together. One day, Buddy saw a big rock in the park.",
+      "stop": "four"
+    },
+    {
+      "pair": 0,
+      "arm": 0,
+      "prompt": "Once, there was a girl named Sally. She",
+      "extra": " loved to play outside in the sun. One day, she saw a big split on the ground. She was scared. Sally asked her mom, \"Mom, can I help you?\"",
+      "stop": "four"
+    },
+    {
+      "pair": 5,
+      "arm": 1,
+      "prompt": "Tim and Sam are friends. They like to",
+      "extra": " play with their ball. They like to play with their balls and slide. They like to slide on a big tree with their hands. They run and jumped and jump and the ball.",
+      "stop": "four"
+    },
+    {
+      "pair": 19,
+      "arm": 1,
+      "prompt": "One day, a thoughtful bird named Tim was",
+      "extra": " very sleepy. Tim had a surprise. He was very curious about the little bird. He thought it was fun to play with it.",
+      "stop": "four"
+    },
+    {
+      "pair": 6,
+      "arm": 1,
+      "prompt": "Once upon a time, a little boy named",
+      "extra": " Tim went to the park. He wanted to climb the trees, so he could not fight. Tim's friend, a little girl named Sue, came over to play. They wanted to go to the park.",
+      "stop": "four"
+    },
+    {
+      "pair": 3,
+      "arm": 0,
+      "prompt": "One day, a big elephant went for a",
+      "extra": " walk. The elephant had a big smile. The elephant had a big wet bed and a big, yellow tree. The elephant wanted to be very happy.",
+      "stop": "four"
+    },
+    {
+      "pair": 26,
+      "arm": 0,
+      "prompt": "Once upon a time, in a far away",
+      "extra": "ist named Tim. He had a yummy cake with a big bottle. Tim was very happy. One day, Tim went to the park.",
+      "stop": "four"
+    },
+    {
+      "pair": 24,
+      "arm": 0,
+      "prompt": "One day, a little boy named Tim went",
+      "extra": " to play. He saw a big cable friendly dog named Max. Max liked to play with Max. Max said, \"I want to play with you.\"",
+      "stop": "four"
+    },
+    {
+      "pair": 21,
+      "arm": 1,
+      "prompt": "One day, a big man named Tom saw",
+      "extra": " a small cat. The cat was scared of the cat. Tom wanted to play with the cat. He asked his friend, a little cat named Tom, to help him.",
+      "stop": "four"
+    },
+    {
+      "pair": 1,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Mia. She had a long jourgile on the ground. Mia loved to play with her friends. One day, Mia found a pile of pile of pile of water.",
+      "stop": "four"
+    },
+    {
+      "pair": 13,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Mia. She was a very nice girl. Mia loved to play with her friends. One day, Mia met a dog named Max.",
+      "stop": "four"
+    },
+    {
+      "pair": 31,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a grumpy",
+      "extra": " cat named Sue. Sue was very happy. She liked to play with the cats. She played in the park all day.",
+      "stop": "four"
+    },
+    {
+      "pair": 20,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Lily. She lived in a small house with her family. She loved to play with her family. One day, Lily saw a big, red ball.",
+      "stop": "four"
+    },
+    {
+      "pair": 2,
+      "arm": 0,
+      "prompt": "One summer's day, Mama and Papa took their",
+      "extra": " letters and their patterflies. They did not know how to do it. They did not want to make himself. They decided to do something strange.",
+      "stop": "four"
+    },
+    {
+      "pair": 17,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a brown",
+      "extra": " little dog named Max. Max loved to play with his friends. One day, Max saw a big spot and wanted to play with it. He thought, \"I can play hide the spot all day, but I will help you go.\"",
+      "stop": "four"
+    },
+    {
+      "pair": 2,
+      "arm": 1,
+      "prompt": "One summer's day, Mama and Papa took their",
+      "extra": " home. The sun was shining, and the birds were singing. They were very happy. One day, Mama's mom said, \"We need to watch the top of the kids.",
+      "stop": "four"
+    },
+    {
+      "pair": 23,
+      "arm": 1,
+      "prompt": "One day, a big boat was in the",
+      "extra": " rain. The boat was sharp. The boat wanted to go away. So, the boat had a bald for a long time.",
+      "stop": "four"
+    },
+    {
+      "pair": 27,
+      "arm": 0,
+      "prompt": "Sara and Tom are friends. They like to",
+      "extra": " play and have fun. One day, Tom and Lily are very happy. They like to play together. They want to play and have fun.",
+      "stop": "four"
+    },
+    {
+      "pair": 10,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " boy named Tim. Tim liked to play outside in the sun. He was very happy. One day, he found a big, red ball.",
+      "stop": "four"
+    },
+    {
+      "pair": 12,
+      "arm": 1,
+      "prompt": "One day, a poor boy named Tom went",
+      "extra": " for a walk. He saw a big tree. The tree had a tall tree. Tom wanted to play the tree with the tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 7,
+      "arm": 0,
+      "prompt": "Once upon a time there was a girl",
+      "extra": " named Lucy. Lucy was playing with her ball. She loved to play with her ball. One day, Lucy saw a cat in a big tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 28,
+      "arm": 0,
+      "prompt": "Mummy and daddy took their little boy, John,",
+      "extra": " and John. \"It's very ok!\" John said. He felt proud of his mummy.",
+      "stop": "four"
+    },
+    {
+      "pair": 6,
+      "arm": 0,
+      "prompt": "Once upon a time, a little boy named",
+      "extra": " Tim went to play with his friends. They loved to play together. One day, Tim and his friends were playing. They played with the pastry all day.",
+      "stop": "four"
+    },
+    {
+      "pair": 9,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a nice",
+      "extra": " dog named Spot. Spot loved to play with his friends. He would play with his friends, who was a sunny day, and they all had a great time. One day, Spot found a big pen on the table.",
+      "stop": "four"
+    },
+    {
+      "pair": 16,
+      "arm": 1,
+      "prompt": "Tommy was a little boy who liked to",
+      "extra": " play with his friends. One day, he decided to take a deep breath and play with his friends. He saw a big tree and wanted to take it home. He started to tell his friends about the tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 7,
+      "arm": 1,
+      "prompt": "Once upon a time there was a girl",
+      "extra": " named Amy. She was in a small house with a little girl named Lily. She had a big popcy of her room that she loved to play with her friends. One day, Amy went to the park with her friends, and they were having a lot of fun.",
+      "stop": "four"
+    },
+    {
+      "pair": 30,
+      "arm": 0,
+      "prompt": "One day, a girl named Lucy found an",
+      "extra": "other toy. She was very happy. She took it home and went outside. She found a small bowl with her toy.",
+      "stop": "four"
+    },
+    {
+      "pair": 9,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a nice",
+      "extra": " owl. She had a big march of march and some bowl. She was very happy. She wanted to be the best friend.",
+      "stop": "four"
+    },
+    {
+      "pair": 4,
+      "arm": 1,
+      "prompt": "Once upon a time, in a small house,",
+      "extra": " there lived a boy named Tim. Tim loved to play with his toys all day. One day, he found a big box under a big tree. It was a big, soft power.",
+      "stop": "four"
+    },
+    {
+      "pair": 15,
+      "arm": 1,
+      "prompt": "One day, a big turkey was very sad.",
+      "extra": " It had a big brown foot. It was red and had a long nest. The big, warm foot was very big and strong. All the kids were friends.",
+      "stop": "four"
+    },
+    {
+      "pair": 18,
+      "arm": 1,
+      "prompt": "One day, a little boy named Tim found",
+      "extra": " a big ob. He wanted to see what was inside. Tim had a big bite of obs of obs with many pieces. He wanted to show it to his mom.",
+      "stop": "four"
+    },
+    {
+      "pair": 18,
+      "arm": 0,
+      "prompt": "One day, a little boy named Tim found",
+      "extra": " a big spoon. He was very careful not to yoggy. Tim said to his mom, \"Hi, Tim! I like your spoon!\"",
+      "stop": "four"
+    },
+    {
+      "pair": 17,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a brown",
+      "extra": " dog named Spot. Spot was a very pencross the sun. He liked to dig up and play with it. Spot was very tired.",
+      "stop": "four"
+    },
+    {
+      "pair": 8,
+      "arm": 0,
+      "prompt": "One day, a little girl named Lily went",
+      "extra": " to the park. She had a lot. She had a big yellow horse. She was always happy to play in the park.",
+      "stop": "four"
+    },
+    {
+      "pair": 30,
+      "arm": 1,
+      "prompt": "One day, a girl named Lucy found an",
+      "extra": " original. She was very happy. She had a pretty picture of her big picture of a picture of a picture. The picture was a red sunflasse and a red picture.",
+      "stop": "four"
+    },
+    {
+      "pair": 15,
+      "arm": 0,
+      "prompt": "One day, a big turkey was very sad.",
+      "extra": " The turkey saw a big tree with many flowers. He wanted to help the turkey. He wanted to help the turkey. So, he went to the tree and tried to reach the turkey, but the turkey was too late.",
+      "stop": "four"
+    },
+    {
+      "pair": 0,
+      "arm": 1,
+      "prompt": "Once, there was a girl named Sally. She",
+      "extra": " loved to play outside. One day, she went to the park to play with her friend Tom. They played together and had fun. One day, Sally and Tom wanted to play with Tom.",
+      "stop": "four"
+    },
+    {
+      "pair": 14,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Amy. She had a big puppy. Amy liked to play with her puppy. One day, Amy met a little girl named Sue.",
+      "stop": "four"
+    },
+    {
+      "pair": 23,
+      "arm": 0,
+      "prompt": "One day, a big boat was in the",
+      "extra": " garden. It was a big, shiny boat. The boat had a plan. The boat was very happy.",
+      "stop": "four"
+    },
+    {
+      "pair": 19,
+      "arm": 0,
+      "prompt": "One day, a thoughtful bird named Tim was",
+      "extra": " in the forest. Tim wanted to play with the bird. Tim wanted to play with the bird. Tim saw a big tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 22,
+      "arm": 0,
+      "prompt": "Tom and Lily are friends. They like to",
+      "extra": " play and play together. One day, a nice bird named Ben went for a walk. Lily saw the bird and Lily. She saw Lily playing in the sky.",
+      "stop": "four"
+    },
+    {
+      "pair": 29,
+      "arm": 0,
+      "prompt": "One day, a big cake was made for",
+      "extra": " her mom. She thought it was a good idea to be friends. She took a dull pile of paper and started to repeal. She was very happy and wagled to the paper.",
+      "stop": "four"
+    },
+    {
+      "pair": 11,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Lily. She had a big puddle in her room. She loved to draw the puddle very fast. One day, Lily's mom came up and saw her.",
+      "stop": "four"
+    },
+    {
+      "pair": 5,
+      "arm": 0,
+      "prompt": "Tim and Sam are friends. They like to",
+      "extra": " play and run all day. One day, they are a games. They raced and chaseed. They see a big tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 25,
+      "arm": 0,
+      "prompt": "Once upon a time there was a girl",
+      "extra": " named Amy. Amy loved to play outside with her toys. She would run and play with her toys. One day, Amy met a boy named Tom.",
+      "stop": "four"
+    },
+    {
+      "pair": 13,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " boy named Tim. He had a big jar. He was very happy. One day, Tim and his mom went to play.",
+      "stop": "four"
+    },
+    {
+      "pair": 26,
+      "arm": 1,
+      "prompt": "Once upon a time, in a far away",
+      "extra": "iger, there was a little bird named Ben. Ben loved to play and run around. One day, Ben saw a big farmer in the farm. He wanted to make his friend, a little girl named Sue.",
+      "stop": "four"
+    },
+    {
+      "pair": 25,
+      "arm": 1,
+      "prompt": "Once upon a time there was a girl",
+      "extra": " named Lily. She was a good girl who loved to play with her toys. One day, Lily went to the park with her mom and dad. She saw a big slide and a hole in the ground.",
+      "stop": "four"
+    },
+    {
+      "pair": 8,
+      "arm": 1,
+      "prompt": "One day, a little girl named Lily went",
+      "extra": " to the park. She was very good at the park. Her favorite was toast. She was very excited to have a new game.",
+      "stop": "four"
+    },
+    {
+      "pair": 11,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " bird named Bob. Bob loved to play with his friends. They had many friends and wanted to play together. One day, Bob saw a big ball.",
+      "stop": "four"
+    },
+    {
+      "pair": 14,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " boy named Tim. Tim had a toy car that he loved very much. One day, Tim was playing with his car, a boy named Tim. Tim was playing with his car and went to his car.",
+      "stop": "four"
+    },
+    {
+      "pair": 10,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " girl named Sue. Sue loved to run and play with her toys. One day, she found a big, red ball in the park. She was very happy.",
+      "stop": "four"
+    },
+    {
+      "pair": 12,
+      "arm": 0,
+      "prompt": "One day, a poor boy named Tom went",
+      "extra": " for a walk. He saw a big tree. Tom wanted to climb the tree. He put the ball on a branch and he picked it up.",
+      "stop": "four"
+    },
+    {
+      "pair": 24,
+      "arm": 1,
+      "prompt": "One day, a little boy named Tim went",
+      "extra": " to the store with his mom. He saw a big red ball. Tim wanted to play with the ball, so he tried to catch it. He thought, \"Maybe the ball is cool!\"",
+      "stop": "four"
+    },
+    {
+      "pair": 1,
+      "arm": 0,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " boy named Tim. Tim loved to play with his toy dog. One day, Tim went to the park to play. He saw a big tree.",
+      "stop": "four"
+    },
+    {
+      "pair": 16,
+      "arm": 0,
+      "prompt": "Tommy was a little boy who liked to",
+      "extra": " play with his friends. One day, Tim decided to find a big step. He asked his friend, a bird, to visit him. The bird said, \"I will find a new step to step in the sky.",
+      "stop": "four"
+    },
+    {
+      "pair": 20,
+      "arm": 1,
+      "prompt": "Once upon a time, there was a little",
+      "extra": " boy named Tim. Tim was a little girl who loved to play outside. One day, Tim found a shiny coin in the sky. He was very happy to see it.",
+      "stop": "four"
+    },
+    {
+      "pair": 3,
+      "arm": 1,
+      "prompt": "One day, a big elephant went for a",
+      "extra": " walk. He saw a big tree. The elephant was big and had many colors. He wanted to get some leaves.",
+      "stop": "four"
+    }
+  ],
+  "votes": {
+    "A": [
+      "100",
+      "100",
+      "111",
+      "000",
+      "110",
+      "000",
+      "100",
+      "100",
+      "000",
+      "100",
+      "100",
+      "100",
+      "000",
+      "000",
+      "100",
+      "000",
+      "110",
+      "100",
+      "110",
+      "000",
+      "000",
+      "000",
+      "000",
+      "100",
+      "110",
+      "000",
+      "110",
+      "000",
+      "100",
+      "000",
+      "100",
+      "000",
+      "110",
+      "000",
+      "100",
+      "100",
+      "000",
+      "000",
+      "000",
+      "100",
+      "000",
+      "100",
+      "100",
+      "110",
+      "110",
+      "100",
+      "100",
+      "000",
+      "110",
+      "000",
+      "110",
+      "110",
+      "000",
+      "110",
+      "100",
+      "110",
+      "000",
+      "111",
+      "100",
+      "110",
+      "110",
+      "000",
+      "100",
+      "110"
+    ],
+    "B": [
+      "100",
+      "100",
+      "111",
+      "100",
+      "111",
+      "100",
+      "110",
+      "100",
+      "000",
+      "100",
+      "100",
+      "100",
+      "000",
+      "100",
+      "100",
+      "000",
+      "110",
+      "101",
+      "110",
+      "000",
+      "100",
+      "000",
+      "000",
+      "100",
+      "110",
+      "100",
+      "110",
+      "100",
+      "110",
+      "000",
+      "110",
+      "001",
+      "110",
+      "000",
+      "100",
+      "100",
+      "000",
+      "000",
+      "000",
+      "110",
+      "000",
+      "100",
+      "101",
+      "110",
+      "110",
+      "100",
+      "100",
+      "000",
+      "110",
+      "000",
+      "110",
+      "110",
+      "000",
+      "110",
+      "100",
+      "110",
+      "100",
+      "111",
+      "100",
+      "111",
+      "110",
+      "000",
+      "101",
+      "110"
+    ]
+  },
+  "training": {
+    "bos": 9316,
+    "eos": 219,
+    "targets": 1571281,
+    "windows": 12288,
+    "steps": 768,
+    "loss_bits": [
+      3.0190512144101826,
+      3.085224978982666,
+      2.833418644513695,
+      3.218899526261689,
+      3.164778649826973,
+      2.90560664238685
+    ],
+    "checkpoint": "0689bc3308c5c36c699772de737017070e25b4e471e90381bcaf964b654a4ec2"
+  },
+  "summary": {
+    "grammar": [
+      22,
+      18
+    ],
+    "joint": [
+      0,
+      2
+    ],
+    "wins": 2,
+    "losses": 0,
+    "ties": 30,
+    "p_two_sided": 0.5,
+    "adopt": false
+  }
+}

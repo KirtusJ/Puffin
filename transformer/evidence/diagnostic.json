@@ -1,0 +1,249 @@
+{
+  "votes": {
+    "A": [
+      "000",
+      "100",
+      "100",
+      "100",
+      "000",
+      "100",
+      "100",
+      "000",
+      "000",
+      "000",
+      "110",
+      "100",
+      "100",
+      "110",
+      "100",
+      "100",
+      "100",
+      "100",
+      "110",
+      "100",
+      "000",
+      "100",
+      "000",
+      "110",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "100"
+    ],
+    "B": [
+      "000",
+      "100",
+      "100",
+      "100",
+      "000",
+      "100",
+      "100",
+      "010",
+      "000",
+      "000",
+      "110",
+      "110",
+      "100",
+      "111",
+      "100",
+      "100",
+      "100",
+      "100",
+      "110",
+      "100",
+      "010",
+      "100",
+      "000",
+      "110",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "000",
+      "100"
+    ]
+  },
+  "n": 32,
+  "both": [
+    18,
+    4,
+    0
+  ],
+  "joint": 0,
+  "documents": 512,
+  "first16_next48_rest": [
+    0.604029762664807,
+    0.9039691205962123,
+    0.9284152730132612
+  ],
+  "end_examples": 8,
+  "end_bits": 2.212936929949244,
+  "rows": [
+    {
+      "prompt": "Lily and Ben are friends.",
+      "extra": " They liked to play. But Ben had to jump fast. He would black like people and play with them. He was very fast and fast.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a little girl named Lucy went for a walk with her mom.",
+      "extra": " They were playing in the park. Lucy saw a big, red ball. She was very excited. Lucy wanted to play with her dog, but it was too high.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once there was a small animal.",
+      "extra": " The animal lived in a big house. The bee liked to help people. One day, a big bird came to the park. The bee saw the bee in the park.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a big dog and a small cat went to play.",
+      "extra": " They saw a big tree. The tree was perfect and had a big splash. The cat liked to play with the cat. The cat said, \"Hi, I want to play with you!\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a thoughtful boy named Tim found a toy train in his room.",
+      "extra": " He was very happy. He wanted to play with it with it. So, he went to the park to play. Tim saw a big rock with a threw a big red ball.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a little girl who liked to explore.",
+      "extra": " She would laugh and fly all day. One day, the little girl was playing with her friends. She saw a big tree and wanted to jump in it. She thought of a plan to go up the tree and down to find her friends.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Mia was so excited - she was going to visit her grandma, who lived by the beach.",
+      "extra": " One day, Lily was playing with her friend, Tim. Tim said, \"I'm sorry, I found a big branch on the ground. Can I have it?\" Lily thought for a moment and said, \"Yes, I can help you.\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a little girl called Jane.",
+      "extra": " Jane was very happy. She ran to her room and started to draw around. Jane was very tired. She wanted to draw on her drawings.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a little bird named Bob was flying around.",
+      "extra": " Bob was very happy because he lost his way. He saw a big tree and thought it would be fun to fly. Bob climbed the tree and climbed the tree. He climbed the tree and higher.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a boy named Tim went to a camp.",
+      "extra": " He was very good at his camp. He wanted to count, but he could not. He did not like this. Tim did not want to count any supples.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a little girl named Amy wanted to play.",
+      "extra": " She wanted to play with her toys. But, she did not like the mess. Amy was sad. She looked at her toys.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a little girl named Mia and her friend, Tom, went to play outside.",
+      "extra": " They saw a big tree with a ball. The ball was very happy. Mia wanted to play with the ball, but she wanted to play with the ball. She picked up the ball and put it in her bag.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a boy named Tim went for a walk.",
+      "extra": " He saw a big tree with a ball. Tim was very curious and wanted to play with the ball. He wanted to play with the ball, but it was too heavy. Tim wanted to help the ball.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a brown dog named Buddy.",
+      "extra": " He loved to play with his friends. One day, Buddy saw a cat with a red ball. He liked to play with it all day. He was very happy.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once there was a boy named Tim.",
+      "extra": " Tim had a spoiled boy who loved to play outside. He was always kind to his friends. One day, Tim went to the park. He saw a big tree.",
+      "stop": "four"
+    },
+    {
+      "prompt": "John and his dad were walking through the park.",
+      "extra": " They were having a lot of fun. They could explore it. Tim's mom saw her and dad. She said, \"Let's go in the park and see the slide!\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was an ancient tree near a cliff.",
+      "extra": " It was a big, green bird. The bird loved to sing and talk. One day, a little bird saw the bird and wanted to fly. The bird flew up and saw a big tree.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a cat.",
+      "extra": " The cat was not afraid. The cat was big and had many colors. The cat liked to play with the cat. They played in the sun.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Tim.",
+      "extra": " Tim was very happy. He had many friends. One day, Tim saw a big puddle. He wanted to play with it.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there were two friends named Jack and Lucy.",
+      "extra": " They were all fast and having fun. One day, a little girl named Lily came to the park. She saw the tree and wanted to play with it. She said, \"Max, can I play with you?\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, in a peaceful land, there was a happy girl named Lily.",
+      "extra": " Lily liked to eat apids in her yard. One day, Lily went to the park to see the park. She saw a big tree. The tree was very strong.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a boy named Tim.",
+      "extra": " Tim was a very intelligent boy named Tim. Tim had a jar. He loved to play and eat his jar. One day, Tim's mom told him not to be gentle with a jar.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Tim.",
+      "extra": " Tim loved to play with his friends. One day, Tim saw a small, green ground in the sky. He wanted to see what was inside. So, he played with the leaves all the leaves.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a chubby cat went for a walk.",
+      "extra": " The cat was very happy. It was very pretty. It lived in a big tree. The cat loved to play with the animals.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a little baby who loved to crawl.",
+      "extra": " One day, the baby saw a big, dull wave in a tree. The shield made a mess. The waves wanted to learn to play with. The baby did not want to make a moment.",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a wise old owl named Mr.",
+      "extra": " owl lived in a big park. One day, Mr. owl asked the owl, \"How is stuck in the tree. Why are you sad?\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "Tommy and John were playing.",
+      "extra": " They felt sad. The girl felt bad and sorry. She had a bit sad. The girl looked up and saw her cry.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Ben and Sam were brothers who liked to play with their toys.",
+      "extra": " One day, Tim met a big dog. The dog was a cat and had a stup. The dog liked to play with Sam and watch them. Tim and Sam liked the cat too.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was an elderly frog named Mr.",
+      "extra": " Will had many friends who liked to play. One day, Mr. How was sad. \"Why are you sad?\"",
+      "stop": "four"
+    },
+    {
+      "prompt": "One day, a little girl named Mia was playing in her room.",
+      "extra": " She was always looking at her room and a lake. One day, Mia found a big box. She thought it would be fun to play with it. Mia wanted to play with her friend, Sally, Sue, was very happy.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once upon a time, there was a rich man who had a big farm.",
+      "extra": " The rich man would see the river and play. One day, the rich man had a big coin. The rich man was very happy. The man and the rich man was a good boy.",
+      "stop": "four"
+    },
+    {
+      "prompt": "Once there was a little boy named Sam.",
+      "extra": " Sam loved to play with his friends. One day, Sam went to the park with his friends. He saw a big tree and wanted to play with it. So, he went to find the ball.",
+      "stop": "four"
+    }
+  ]
+}

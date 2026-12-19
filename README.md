@@ -1,48 +1,60 @@
 # RoBird
 
-RoBird learns to finish short English sentences. It also includes a byte predictor for lossless compression and online learning. Both use [Emperor](https://github.com/KirtusJ/emperor-lang). The two models have separate training procedures and evaluation measures.
+RoBird is an offline English text generator and experimental language-model toolkit for [Emperor](https://github.com/KirtusJ/emperor-lang). Use **guided stories** for short, readable paragraphs. Use **direct generation** to study how a small transformer learns to continue English without supplied scenes. Both models ship with their weights.
 
-## Write a sentence
+![RoBird running in PCP-OS](pcpos/screens/reading.png)
 
-Use Python 3.11 or later. The English model uses the standard library. Training fetches a pinned 4 MB prefix of [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories), checks its digest and writes two local model files. Skip training if both files are already in `out/`. Generation runs offline.
+## Write a paragraph
+
+From the repository root, run the guided model with Python 3.11 or later. It needs only the standard library.
+
+```sh
+python robird.py story kite Mira 17
+```
+
+> Mira found a red kite in the shed and took it up the hill. At the top, Mira saw that the tail had caught on a thorn. Working slowly, Mira untangled the tail and pulled it free. The line pulled tight and Mira felt the kite lift into the wind.
+
+The topic chooses one of 16 scenes. The model scores actions, the scene supplies eligible clauses and the name is carried through the story. In a masked automated review, both reviewers accepted 126 of 128 paragraphs. Uniform action choices passed 32 of 32 matched requests, versus 31 of 32 with the trained model. The evidence supports the combination of constraints and generation. It does not establish that the learned scores improved readability.
+
+For free continuation, install NumPy and provide a quoted opening. The transformer needs no training framework for inference.
+
+```sh
+python robird.py continue "One day, Mira and her dog" --seed 1001
+```
+
+The transformer improved held-out prediction relative to the bigram baseline. It still changes names, loses track of events and repeats phrases. Neither checkpoint reached the direct paragraph target. [See the complete test, including failures](transformer/README.md).
+
+## Choose a path
+
+| Component | What runs | Evidence |
+| --- | --- | --- |
+| [PCP-OS](pcpos/README.md) | Reading view and command console in the same offline guest. Press F2 to switch. | [160 exact paragraph replays](pcpos/guest.json) |
+| [Guided stories](paragraph/README.md) | Recurrent action model, lexical counts and authored scenes. Six Emperor programs in the guest. | [Output panel](paragraph/evidence/grid.jsonl) |
+| [Direct text](transformer/README.md) | 836,736-parameter causal transformer with a byte-pair tokenizer and optional Emperor ticket selection on the host | [512-story prediction test](transformer/evidence/generalization.json) and [paired follow-up](transformer/evidence/paired.json) |
+| [Single sentences](english/README.md) | Interpolated word counts and optional class ranking | [Historical tests and current limitations](tests/REVIEW.md) |
+| [Byte model](lm/README.md) | Online context mixing, range coding, sampling and transfer | [Measurements](lm/RESULTS.md) |
+
+## Build and check
+
+With an x86-64 host, clang and lld, build the native engine and run checks. The paragraph reference runs without this step. The [guest build](pcpos/README.md#build-and-test) additionally uses a provisioned PCP-OS research disk, QEMU and firmware. The automated guest tests use an isolated disk snapshot.
+
+```sh
+python -O tools/build.py
+python -O pcpos/check.py
+python -O transformer/check_evidence.py
+python robird.py continue "The cat" --emperor
+```
+
+## Single-sentence baseline
+
+Training fetches a pinned 4 MB prefix and writes two count models under out/. Supply space-separated words with optional internal apostrophes. Use `--word-only` to disable the class model. Both launchers use 64 draws by default. The old evidence replays its original ranking rules.
 
 ```sh
 python robird.py train
 python robird.py write "He found a"
-```
-
-> He found a long stick on the ground.
-
-This is the complete output at seed 17. Other starts can produce fragments or contradictions. For example, “The front door” produced “The front door and they all lived happily ever after.” RoBird has no knowledge base or conversation memory.
-
-```sh
-python robird.py write "The hungry cat" --seed 17 --count 3
-python robird.py write
-```
-
-With no prefix, enter one opening per line. An empty line ends the session. The input is a sequence of English words. Punctuation is stripped. Each response is an independently selected sentence. Use `--word-only` to disable the learned word-class ranker.
-
-## Results
-
-| Question | Observed result |
-|---|---|
-| Does word order help on unseen stories? | 4.923 bits per predicted token across 300 stories, against 7.349 with shuffled training |
-| Does the sentence ranker help? | Both automated reviewers accepted 10 of 16 sentences, against 7 with word-only ranking. One development prefix recurred. |
-| How much of the computation runs in Emperor? | The native allocation kernel matched 53,326 individual conditional masses. A second kernel selects a word using pages of up to 30 integer weights. |
-
-The sample sets are small and the stories are synthetic. See the [English model, results and limitations](english/README.md), [all paired sentences](english/evidence/second.json) and [replay instructions](english/README.md#replay). Training and context lookup run on the host. The published language tests concern short completions. They do not establish reliable grammar or long-form coherence.
-
-## Run the Emperor path
-
-On x86-64 Windows or Linux with clang and lld, build the trusted local engine and request native selection. Training is the same as above.
-
-```sh
-python -O tools/build.py
-python robird.py write "He found a" --emperor
+python -O tests/bounds.py
 python -O english/check.py --emperor
 ```
-
-The [weighted selection and allocation programs](https://github.com/KirtusJ/emperor-lang/tree/3657077b7f49be160449e70c0d2c7685b5997bd5/library) include their emitters, independent evaluators and Lean arithmetic contracts. The portable path uses integer arithmetic in Python.
 
 ## Byte model
 
@@ -65,6 +77,8 @@ The [original implementation](https://github.com/KirtusJ/emperor-lang/tree/10db7
 
 For the optional offline PCP-OS transfer check, set `EMPEROR_SRC` to a trusted [Emperor checkout with the allocation library](https://github.com/KirtusJ/emperor-lang/tree/3657077b7f49be160449e70c0d2c7685b5997bd5), run its `python tools/build.py` as well as the local build, then run `python -O lm/pcpos/check.py WORK out/twin` here. Supply your own PCP-OS lab directory containing the expected VM and QEMU. The test compares flat engines and uses the external guest boot utilities.
 
-Experimental software. Use trusted models and programs and retain the source data. Read the measurement boundaries before relying on a result.
+## Data and acknowledgments
 
-Copyright © 2026 Kirtus Justus. AI-assisted design, implementation and review by Codex, Claude, Gemini and OpenAI models.
+Training and validation use pinned slices from [TinyStories V2 GPT-4](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) by Ronen Eldan and Yuanzhi Li, identified by its publisher under [CDLA Sharing 1.0](https://cdla.dev/sharing-1-0/). The full corpus is excluded. Evaluation files include short source prefixes, whitespace normalization and generated completions. The software license applies to the code. The [font license](pcpos/fonts/LICENSE.md) accompanies the glyph atlas.
+
+Copyright © 2026 Kirtus Justus. Codex implemented and tested the integrated application. Claude contributed architecture and adversarial review. Gemini and OpenAI models contributed training and evaluation design, independent review and automated ratings. In the rating files A denotes Gemini and B denotes OpenAI. Automated judgments are fallible. No human panel is claimed.

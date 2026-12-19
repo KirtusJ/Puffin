@@ -1,0 +1,14 @@
+{
+  "train": {
+    "stories": 55606,
+    "all_text_tokens": 13136591,
+    "targets": 7110932,
+    "array_sha256": "1f20bdc76cf0b43396ae0e8d051e2a321003eb16b28787a64ea3ce1d2d1b7ed6"
+  },
+  "dev": {
+    "stories": 2939,
+    "all_text_tokens": 694699,
+    "targets": 375935,
+    "array_sha256": "d80df91434dda6df3172ee82801bf4a9edb51efba62c7bd0537f0f3b61456d49"
+  }
+}

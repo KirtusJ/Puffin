@@ -1,0 +1,30 @@
+{
+  "documents": 512,
+  "ids": "9d730f3464c67d5f1c4832eecc19416656621998cd207ef58447ed2fdc1320b4",
+  "bytes": 223917,
+  "tokens": 65473,
+  "bits_per_byte": {
+    "unigram": 2.4113558131115393,
+    "bigram": 1.384403256704302,
+    "initial": 3.0307903153398867,
+    "model": 0.8765963491810606
+  },
+  "bigram_minus_model_95": [
+    0.4991074097282933,
+    0.5166875155724787
+  ],
+  "stops": {
+    "four": 128
+  },
+  "unicode_replacements": 0,
+  "repeated_5": 8,
+  "train_5": [
+    1720,
+    2863
+  ],
+  "repeated_8": 0,
+  "train_8": [
+    535,
+    2479
+  ]
+}

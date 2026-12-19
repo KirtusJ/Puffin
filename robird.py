@@ -11,8 +11,17 @@ from model import DEFAULT, Model, fit
 
 
 def main():
-    parser = argparse.ArgumentParser(description="RoBird short English continuations")
+    if len(sys.argv)>1 and sys.argv[1] in {"story","continue"}:
+        import runpy
+        module={"story":"paragraph/story.py","continue":"transformer/inference.py"}[sys.argv.pop(1)]
+        path=Path(__file__).parent/module
+        sys.path.insert(0,str(path.parent))
+        runpy.run_path(str(path),run_name="__main__")
+        return 0
+    parser = argparse.ArgumentParser(description="RoBird English generation")
     subs = parser.add_subparsers(dest="action", required=True)
+    subs.add_parser("story",help="guided story from a topic, name and seed")
+    subs.add_parser("continue",help="direct transformer completion of a quoted prompt")
     subs.add_parser("train", help="fetch a pinned 4 MB training prefix and train both files")
     p = subs.add_parser("write", help="complete a prefix, or read prefixes from standard input")
     p.add_argument("prefix", nargs="?")
