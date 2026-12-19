@@ -1,5 +1,7 @@
 # Prediction beyond the training domain
 
+[Compare the same sentences across five tokenizers](VOCABULARY.md) for a separate measurement of the prompt budget.
+
 The [Puffin checkpoints](README.md) have the same byte-pair vocabulary. A text round trip tests whether bytes survive encoding. A likelihood test measures how much probability the model actually assigns to the resulting tokens. The distinction matters for a language-independent interface. [Petrov et al.](https://arxiv.org/abs/2305.15425) discuss cross-language differences in tokenization length.
 
 ## Corpus and measures

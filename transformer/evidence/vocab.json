@@ -1,0 +1,183 @@
+{
+  "tokenizers": "1.0.0",
+  "scores": {
+    "Puffin": {
+      "rows": 1280,
+      "parameters_at_width_128": 163840,
+      "records": {
+        "en": {
+          "tokens": 48264,
+          "codepoints": 110136,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 1279
+        },
+        "fr": {
+          "tokens": 75595,
+          "codepoints": 126741,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 1276
+        },
+        "ar": {
+          "tokens": 169421,
+          "codepoints": 93844,
+          "over255": 119,
+          "failed_roundtrip": 0,
+          "largest_id": 1104
+        },
+        "ja": {
+          "tokens": 140338,
+          "codepoints": 48298,
+          "over255": 30,
+          "failed_roundtrip": 0,
+          "largest_id": 1266
+        }
+      }
+    },
+    "HuggingFaceTB/SmolLM2-135M": {
+      "rows": 49152,
+      "parameters_at_width_128": 6291456,
+      "records": {
+        "en": {
+          "tokens": 23999,
+          "codepoints": 110136,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 49136
+        },
+        "fr": {
+          "tokens": 43509,
+          "codepoints": 126741,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 49151
+        },
+        "ar": {
+          "tokens": 88935,
+          "codepoints": 93844,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 48934
+        },
+        "ja": {
+          "tokens": 83975,
+          "codepoints": 48298,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 48980
+        }
+      },
+      "commit": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+      "defined_ids": 49152
+    },
+    "HuggingFaceTB/SmolLM3-3B": {
+      "rows": 128256,
+      "parameters_at_width_128": 16416768,
+      "records": {
+        "en": {
+          "tokens": 23219,
+          "codepoints": 110136,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 124298
+        },
+        "fr": {
+          "tokens": 35191,
+          "codepoints": 126741,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 127129
+        },
+        "ar": {
+          "tokens": 36606,
+          "codepoints": 93844,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 127993
+        },
+        "ja": {
+          "tokens": 34556,
+          "codepoints": 48298,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 127960
+        }
+      },
+      "commit": "fcdab600285a1a9288ed2b08a38e2499bb9cca79",
+      "defined_ids": 128256
+    },
+    "Qwen/Qwen3-0.6B-Base": {
+      "rows": 151936,
+      "parameters_at_width_128": 19447808,
+      "records": {
+        "en": {
+          "tokens": 23750,
+          "codepoints": 110136,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 132040
+        },
+        "fr": {
+          "tokens": 35400,
+          "codepoints": 126741,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 144003
+        },
+        "ar": {
+          "tokens": 36755,
+          "codepoints": 93844,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 143898
+        },
+        "ja": {
+          "tokens": 33538,
+          "codepoints": 48298,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 144105
+        }
+      },
+      "commit": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+      "defined_ids": 151665
+    },
+    "roneneldan/TinyStories-1M": {
+      "rows": 50257,
+      "parameters_at_width_128": 6432896,
+      "records": {
+        "en": {
+          "tokens": 23136,
+          "codepoints": 110136,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 50191
+        },
+        "fr": {
+          "tokens": 43405,
+          "codepoints": 126741,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 50208
+        },
+        "ar": {
+          "tokens": 94357,
+          "codepoints": 93844,
+          "over255": 1,
+          "failed_roundtrip": 0,
+          "largest_id": 49539
+        },
+        "ja": {
+          "tokens": 65891,
+          "codepoints": 48298,
+          "over255": 0,
+          "failed_roundtrip": 0,
+          "largest_id": 50159
+        }
+      },
+      "commit": "77f1b168e219585646439073245fe87e56b3023e",
+      "defined_ids": 50257
+    }
+  }
+}

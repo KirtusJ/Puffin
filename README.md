@@ -48,7 +48,7 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 | Can it track ownership when assignments change? | Span failed to choose both owners correctly across both assignments on any row of the [four main challenge groups](transformer/RECALL.md). |
 | Can a smaller decoder learn from Span? | [Two training orders](transformer/DISTILLATION.md) improved prediction by about 0.07 bits/token over the matched two-block control. The 524,928-parameter student still trails its teacher. |
 | Does more pretraining improve writing? | A further 5.99 million targets improved prediction on synthetic fiction. Neither checkpoint passed all three criteria on any of 16 matched continuations. [The earlier checkpoint remains the default](transformer/RESULTS.md). |
-| Does it generalize across languages? | [Parallel text in four languages](transformer/TRANSFER.md) round-tripped, but Arabic and Japanese prediction cost more than eight bits per byte. |
+| Does it generalize across languages? | [Parallel text in four languages](transformer/TRANSFER.md) round-tripped, but Arabic and Japanese prediction cost more than eight bits per byte. [Token counts across five vocabularies](transformer/VOCABULARY.md) show the context cost. |
 
 [Adversarial Claim Review](AUDIT.md) separates prediction, sensitivity to prior context and sustained coherence. Each claim has an explicit comparison, reproducible checks and a failure criterion. The model does not perform its own audit.
 
