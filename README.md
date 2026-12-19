@@ -14,8 +14,13 @@ Use Python 3.11 or later and NumPy. After installation, generation needs no netw
 python -m pip install numpy
 python puffin.py "The bird landed beside" --seed 1001 --tokens 96
 python puffin.py "The bird landed beside" --seed 1001 --tokens 96 --json
-python -O transformer/test_puffin.py
+python puffin.py --info --json
+python puffin_gui.py
 ~~~
+
+The [desktop app](gui/) needs Tk. It offers completion, rolling context comparison, exact byte views, cancellation and local JSON export. The [CLI](puffin.py) also accepts `--stdin` for byte input and `--raw` for continuation bytes in a pipe. Use `--json` for a replayable trace. Both interfaces use the same pinned weights and tokenizer.
+
+NumPy on CPU is the default. [Optional PyTorch](transformer/DEVICES.md) supports `--device torch-cpu` and explicit `--device cuda`. CPU parity has been tested. CUDA execution still needs a hardware run. Unavailable devices give an error.
 
 The decoder samples successive tokens directly. It uses no story templates, name lists, external retrieval, edits or candidate reranking. The JSON option includes exact bytes, IDs, weight and tokenizer digests, and the reason generation stopped.
 
@@ -40,6 +45,8 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 | Question | Observation |
 | --- | --- |
 | Does older text affect the next prediction? | For 139 selected distant word recurrences, full history ranked the observed token first 62 times versus 20 with a shorter history. [The forced-choice control](transformer/RECURRENCE.md) gives no evidence of deeper character tracking. |
+| Can it track ownership when assignments change? | Span failed to choose both owners correctly across both assignments on any row of the [four main challenge groups](transformer/RECALL.md). |
+| Can a smaller decoder learn from Span? | [Two training orders](transformer/DISTILLATION.md) improved prediction by about 0.07 bits/token over the matched two-block control. The 524,928-parameter student still trails its teacher. |
 | Does more pretraining improve writing? | A further 5.99 million targets improved prediction on synthetic fiction. Neither checkpoint passed all three criteria on any of 16 matched continuations. [The earlier checkpoint remains the default](transformer/RESULTS.md). |
 | Does it generalize across languages? | [Parallel text in four languages](transformer/TRANSFER.md) round-tripped, but Arabic and Japanese prediction cost more than eight bits per byte. |
 
@@ -54,10 +61,21 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 | Path | Contents |
 | --- | --- |
 | [puffin.py](puffin.py) | Offline CLI and byte-completion API |
+| [puffin_gui.py](puffin_gui.py) · [desktop](gui/) | Native desktop client using the same model and byte interface |
 | [transformer/](transformer/) | Model, pretrained checkpoints, training code and tests |
-| [integrations/](integrations/) | Optional Emperor selector and PCP-OS service checks |
+| [integrations/](integrations/) | [Native Emperor scripts](integrations/emperor/) for scoring and window counts, optional ticket selector and guest checks |
 | [workshop/](workshop/) | Separate guided story application, older count models, compressor and their test suites |
 | [branding/](branding/) | Original mark and wordmark rendered in PCP-OS with Relief |
+
+## Verify a checkout
+
+~~~sh
+python -O -m unittest transformer.test_puffin transformer.test_cli
+python -O transformer/check_recall.py
+python -m unittest gui.test_gui
+~~~
+
+The window tests require a working desktop. [Training and verification](transformer/README.md) describe optional dependencies and data sources. The [Emperor scripts](integrations/emperor/) run independently of Python on Windows x64.
 
 ## Credits and licensing
 

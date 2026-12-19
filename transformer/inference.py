@@ -30,7 +30,16 @@ def verified(folder):
         raw=f.read(4097)
     if len(raw)>4096:
         raise ValueError("excessive metadata")
-    meta=json.loads(raw)
+    def unique(fields):
+        obj=dict(fields)
+        if len(fields)!=len(obj):
+            raise ValueError("duplicate metadata field")
+        return obj
+    meta=json.loads(raw,object_pairs_hook=unique)
+    if (not isinstance(meta,dict) or not isinstance(meta.get("architecture"),list)
+            or not all(type(v) is int for v in meta["architecture"])
+            or not all(isinstance(meta.get(k),str) for k in ("direct.rbt","pairs.json"))):
+        raise ValueError("invalid checkpoint metadata")
     if meta["architecture"] not in ([V,D,H,L,128],[V,D,H,L,256]):
         raise ValueError("architecture mismatch")
     blobs=[]
@@ -65,6 +74,8 @@ def choose(weights,total,ticket):
 
 
 def nucleus(logits,rng,selector=choose):
+    if logits.shape!=(V,) or not np.isfinite(logits).all():
+        raise ValueError("invalid logits")
     z=logits.astype(np.float64)/.80
     z[[BOS,PAD]]=-np.inf
     ids=np.argsort(-z,kind="stable")
@@ -85,7 +96,7 @@ class KV:
             raise ValueError("cache extent")
         self.model=model
         self.size=0
-        self.buffer=np.empty((L,2,capacity,H,D//H),dtype=np.float32)
+        self.buffer=np.empty((len(model.blocks),2,capacity,H,D//H),dtype=np.float32)
 
 
 class Model:
@@ -97,6 +108,9 @@ class Model:
         if not self.context or len(src)!=4+4*(820352+self.context*D):
             raise ValueError("model header or size")
         data=np.frombuffer(src,dtype="<f4",offset=4)
+        self._parameters(data,L)
+
+    def _parameters(self,data,depth):
         if not np.all(np.isfinite(data)) or np.max(abs(data),initial=0)>64:
             raise ValueError("weight range")
         p=0
@@ -108,7 +122,7 @@ class Model:
             p=end
             return result
         self.blocks=[(take(D),take(D),take(D,3*D),take(D,D),take(3*D,D),take(3*D,D))
-                     for _ in range(L)]
+                     for _ in range(depth)]
         self.gain,self.pos,self.words=take(D),take(self.context,D),take(V,D)
         if p!=data.size:
             raise ValueError("trailing weights")
@@ -161,7 +175,7 @@ class Model:
             cache.size+=n
         return norm(x[-1:] if last else x,self.gain)@self.words.T
 
-    def sample(self, prompt, seed=1001, max_tokens=None, selector=choose):
+    def sample(self, prompt, seed=1001, max_tokens=None, selector=choose, *, cancel=None, progress=None):
         """Return (raw continuation bytes, token IDs, stop). Budget counts new predictions."""
         if not isinstance(prompt,bytes) or len(prompt)>4096 or type(seed)!=int:
             raise ValueError("expected at most 4096 prompt bytes and an integer seed")
@@ -177,8 +191,14 @@ class Model:
         chunk=prefix
         out=[]
         for step in range(budget):
+            if cancel is not None and cancel():
+                raise InterruptedError("generation stopped")
             logits=self.forward(chunk,cache,last=True)[0]
             token=nucleus(logits,rng,selector)
+            if progress is not None:
+                progress(step+1,budget)
+            if cancel is not None and cancel():
+                raise InterruptedError("generation stopped")
             if token==EOS:
                 return self.codec.decode(out),out,"eos"
             out.append(token)

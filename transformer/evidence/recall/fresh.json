@@ -1,0 +1,290 @@
+{
+  "seen-175-0": {
+    "span": {
+      "tests": 512,
+      "top": {
+        "correct": 1,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 262,
+        "pairs": 6,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.11894120275974274
+    },
+    "natural": {
+      "tests": 512,
+      "top": {
+        "correct": 1,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 258,
+        "pairs": 3,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.07367014139890671
+    },
+    "association": {
+      "tests": 512,
+      "top": {
+        "correct": 460,
+        "pairs": 220,
+        "complete": 95
+      },
+      "forced": {
+        "correct": 510,
+        "pairs": 254,
+        "complete": 126
+      },
+      "mean_gap_bits": 16.55501365661621
+    },
+    "full": {
+      "tests": 512,
+      "top": {
+        "correct": 1,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 256,
+        "pairs": 3,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.11522143334150314
+    },
+    "varied": {
+      "tests": 512,
+      "top": {
+        "correct": 135,
+        "pairs": 32,
+        "complete": 3
+      },
+      "forced": {
+        "correct": 389,
+        "pairs": 135,
+        "complete": 39
+      },
+      "mean_gap_bits": 3.4177567958831787
+    }
+  },
+  "seen-175-1": {
+    "span": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 260,
+        "pairs": 4,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.07652109116315842
+    },
+    "natural": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 260,
+        "pairs": 5,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.05865010246634483
+    },
+    "association": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 259,
+        "pairs": 6,
+        "complete": 0
+      },
+      "mean_gap_bits": -0.009164009243249893
+    },
+    "full": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 259,
+        "pairs": 4,
+        "complete": 1
+      },
+      "mean_gap_bits": 0.07947288453578949
+    },
+    "varied": {
+      "tests": 512,
+      "top": {
+        "correct": 112,
+        "pairs": 22,
+        "complete": 1
+      },
+      "forced": {
+        "correct": 386,
+        "pairs": 131,
+        "complete": 33
+      },
+      "mean_gap_bits": 2.8446719646453857
+    }
+  },
+  "withheld-175-0": {
+    "span": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 262,
+        "pairs": 7,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.10318075120449066
+    },
+    "natural": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 256,
+        "pairs": 1,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.06951653957366943
+    },
+    "association": {
+      "tests": 512,
+      "top": {
+        "correct": 177,
+        "pairs": 46,
+        "complete": 9
+      },
+      "forced": {
+        "correct": 458,
+        "pairs": 204,
+        "complete": 83
+      },
+      "mean_gap_bits": 8.758870124816895
+    },
+    "full": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 262,
+        "pairs": 7,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.10645072162151337
+    },
+    "varied": {
+      "tests": 512,
+      "top": {
+        "correct": 34,
+        "pairs": 3,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 354,
+        "pairs": 102,
+        "complete": 22
+      },
+      "mean_gap_bits": 2.3606741428375244
+    }
+  },
+  "withheld-175-1": {
+    "span": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 262,
+        "pairs": 6,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.11474674195051193
+    },
+    "natural": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 261,
+        "pairs": 5,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.08096687495708466
+    },
+    "association": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 259,
+        "pairs": 6,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.029160432517528534
+    },
+    "full": {
+      "tests": 512,
+      "top": {
+        "correct": 0,
+        "pairs": 0,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 261,
+        "pairs": 5,
+        "complete": 0
+      },
+      "mean_gap_bits": 0.1232357770204544
+    },
+    "varied": {
+      "tests": 512,
+      "top": {
+        "correct": 34,
+        "pairs": 6,
+        "complete": 0
+      },
+      "forced": {
+        "correct": 360,
+        "pairs": 105,
+        "complete": 23
+      },
+      "mean_gap_bits": 2.6962108612060547
+    }
+  }
+}

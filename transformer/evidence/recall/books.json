@@ -1,0 +1,26 @@
+{
+  "74": {
+    "bytes": 398637,
+    "sha256": "c583a747f333e269d9445c0e0d3d7c400fe33e1d09a380e427c77f37bec87608",
+    "words": 69812,
+    "opening_quotes": 1521,
+    "blocks4096": 97,
+    "training_overlap_50": false
+  },
+  "55": {
+    "bytes": 210336,
+    "sha256": "3cc3f74e59f3bca7e22b60255a82ee5bcabc60e8355c2631264d9248ffd17646",
+    "words": 39268,
+    "opening_quotes": 1081,
+    "blocks4096": 51,
+    "training_overlap_50": false
+  },
+  "541": {
+    "bytes": 577694,
+    "sha256": "1bef237fc4e0499a7651076a23c3d2186dbef4fade42b3c18b807a2b6647ef4e",
+    "words": 101254,
+    "opening_quotes": 0,
+    "blocks4096": 141,
+    "training_overlap_50": false
+  }
+}

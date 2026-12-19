@@ -2,10 +2,13 @@
 import copy
 import json
 import sys
+from pathlib import Path
 import unittest
 
 import numpy as np
 
+# Run both as a file and through unittest's module loader.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 from inference import HERE, verified
 from panel_replication import summarize
 from recurrence import summary

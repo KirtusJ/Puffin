@@ -1,0 +1,22 @@
+{
+  "train": {
+    "documents": 58546,
+    "exact": 0,
+    "shared50": []
+  },
+  "additional": {
+    "documents": 38925,
+    "exact": 0,
+    "shared50": []
+  },
+  "more": {
+    "documents": 39237,
+    "exact": 0,
+    "shared50": []
+  },
+  "recall_fit": {
+    "documents": 19439,
+    "exact": 0,
+    "shared50": []
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "parent": "57f75f7da7bc093bdeecc914ad24b7e35e0de6c805defd40d59dd7a01ffcaf82",
+  "parameters": 853120,
+  "final": "85b90efdade306b276f05a7060bdb0252d370a951155ed2ae30013f61be287af",
+  "text_sha256": "d3b0f120624319e9a1dcfffbb2a33cfa89d74ab05cf5c7e4c53dcdeb27bca1fa",
+  "natural": 785753,
+  "auxiliary": 0,
+  "extra_inputs": 0,
+  "torch": "2.16.0+cpu",
+  "trace": [
+    {
+      "update": 128,
+      "elapsed": 7.07,
+      "last_text_bits": 3.3122265996829956,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 256,
+      "elapsed": 15.57,
+      "last_text_bits": 3.218909501255439,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 384,
+      "elapsed": 24.33,
+      "last_text_bits": 3.279779320875313,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 512,
+      "elapsed": 37.95,
+      "last_text_bits": 3.104647667675206,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 640,
+      "elapsed": 49.84,
+      "last_text_bits": 2.929827303073161,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 768,
+      "elapsed": 60.05,
+      "last_text_bits": 3.2224200111248504,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 896,
+      "elapsed": 68.32,
+      "last_text_bits": 3.0519821084320915,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 1024,
+      "elapsed": 77.47,
+      "last_text_bits": 2.8328249604029163,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 1152,
+      "elapsed": 84.72,
+      "last_text_bits": 2.962004569118989,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 1280,
+      "elapsed": 91.22,
+      "last_text_bits": 3.2741334744127886,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 1408,
+      "elapsed": 97.59,
+      "last_text_bits": 2.738962676972125,
+      "train_hits": 0,
+      "train_trials": 0
+    },
+    {
+      "update": 1536,
+      "elapsed": 104.54,
+      "last_text_bits": 2.9451530210568477,
+      "train_hits": 0,
+      "train_trials": 0
+    }
+  ]
+}

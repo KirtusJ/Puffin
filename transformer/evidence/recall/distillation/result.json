@@ -1,0 +1,144 @@
+{
+  "teacher": "57f75f7da7bc093bdeecc914ad24b7e35e0de6c805defd40d59dd7a01ffcaf82",
+  "torch": "2.16.0+cpu",
+  "causal_error": 1.239776611328125e-05,
+  "student_parameters": 524928,
+  "manifest": "21f0aaf9f77e2a3c28da01ddbe1a71c29bd4d4d38242cd59e36cd317bda5ceb4",
+  "test_rows": "dfe1aa017cde3860fa26ea3beb76520b734bd8f9c5684cb5bfc03b20e43d8780",
+  "orders": {
+    "802": {
+      "seconds": {
+        "teacher": 32.892544599599205,
+        "hard": 46.368711499730125,
+        "mixed": 49.679314499604516,
+        "shuffled": 49.22332220012322
+      },
+      "targets": 430866,
+      "raw_float_sum_error": 2.1457672119140625e-06,
+      "start": "160e6cdf5cbb696aa8a21f1c177262c25a51146fa13f68421caf478ad4d0d6de",
+      "order": "464dbce06f6e662ca6beb6a9676e01d5a6c607ae12ffe4dd823917789af82529",
+      "digests": {
+        "hard": "d4ffb0797446cb1feac9d7cf4331aed8c6abdb6828f8f365f146c7d71a2bb27e",
+        "mixed": "f3d51bd79c9b017883ee8660bb6a137b9a91b1d6bbb21d3fd5682dae9def0bc1",
+        "shuffled": "108ec5bc3453398f793cd4c89dfa11049d76d2637aad12f4ec00ddae0bc23813"
+      },
+      "bpt": {
+        "teacher": 3.2551402093991966,
+        "initial": 6.031622379412512,
+        "hard": 3.99142853411378,
+        "mixed": 3.9211554549984684,
+        "shuffled": 5.047236717171027
+      },
+      "perplexity": {
+        "teacher": 9.547613791170829,
+        "initial": 65.41830069712854,
+        "hard": 15.905221234146126,
+        "mixed": 15.149050370406504,
+        "shuffled": 33.0650852747154
+      },
+      "gain": {
+        "teacher": {
+          "documents": 512,
+          "change": -0.6660152455992718,
+          "median": -0.6564360281651367,
+          "positive": 0.0,
+          "interval": [
+            -0.6777345447727596,
+            -0.6540285044414454
+          ],
+          "tokens": 131072
+        },
+        "hard": {
+          "documents": 512,
+          "change": 0.07027307911531139,
+          "median": 0.06825950077147969,
+          "positive": 1.0,
+          "interval": [
+            0.06818349919291969,
+            0.07245878135935843
+          ],
+          "tokens": 131072
+        },
+        "shuffled": {
+          "documents": 512,
+          "change": 1.126081262172558,
+          "median": 1.141685822356401,
+          "positive": 1.0,
+          "interval": [
+            1.1131553750762433,
+            1.1388370180652738
+          ],
+          "tokens": 131072
+        }
+      },
+      "pass": true
+    },
+    "803": {
+      "seconds": {
+        "teacher": 28.185000699362718,
+        "hard": 39.33201409911271,
+        "mixed": 42.56362819869537,
+        "shuffled": 42.275736399693415
+      },
+      "targets": 430866,
+      "raw_float_sum_error": 2.1457672119140625e-06,
+      "start": "160e6cdf5cbb696aa8a21f1c177262c25a51146fa13f68421caf478ad4d0d6de",
+      "order": "f50df7ad05ae0d6cf85ba1aa1f38086ad76ace81eed72df8384d42b47586bb49",
+      "digests": {
+        "hard": "edcc9621ba2e8b4e4343ced7077da439a31414d76e7b303a4ce2390e99fba87d",
+        "mixed": "0daa359f239ede7f9e13fa5907444780bfeb5d1765842f5cb9ded9e930aa5d99",
+        "shuffled": "498a587f6f8bd4af79189b78bc6448c881f920293235ebb845484894b00e3507"
+      },
+      "bpt": {
+        "teacher": 3.2551402093991966,
+        "initial": 6.031622379412512,
+        "hard": 3.988014527382588,
+        "mixed": 3.917981542855625,
+        "shuffled": 5.020626881186288
+      },
+      "perplexity": {
+        "teacher": 9.547613791170829,
+        "initial": 65.41830069712854,
+        "hard": 15.867627471896437,
+        "mixed": 15.115759270986224,
+        "shuffled": 32.46080518844368
+      },
+      "gain": {
+        "teacher": {
+          "documents": 512,
+          "change": -0.6628413334564284,
+          "median": -0.652912101210843,
+          "positive": 0.0,
+          "interval": [
+            -0.674670530739942,
+            -0.6511197270683057
+          ],
+          "tokens": 131072
+        },
+        "hard": {
+          "documents": 512,
+          "change": 0.07003298452696273,
+          "median": 0.06911021764351988,
+          "positive": 0.998046875,
+          "interval": [
+            0.06792251092698871,
+            0.07224523775736903
+          ],
+          "tokens": 131072
+        },
+        "shuffled": {
+          "documents": 512,
+          "change": 1.1026453383306634,
+          "median": 1.116901341998402,
+          "positive": 1.0,
+          "interval": [
+            1.0901866714112871,
+            1.115300638908636
+          ],
+          "tokens": 131072
+        }
+      },
+      "pass": true
+    }
+  }
+}

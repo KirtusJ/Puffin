@@ -1,6 +1,6 @@
 # Host and guest boundaries
 
-Puffin runs locally on a CPU using NumPy. No remote model is contacted by the CLI. The optional x86-64 [Emperor](https://github.com/KirtusJ/emperor-lang) adapter only selects from weighted integer tickets. The tensors, vocabulary and probability distribution are identical with that option.
+Puffin runs locally on a CPU using NumPy. No remote model is contacted by the CLI. The [Emperor record scripts](emperor/) score ownership decisions and count distillation targets without Python. The separate optional x86-64 [Emperor](https://github.com/KirtusJ/emperor-lang) adapter only selects from weighted integer tickets. The tensors, vocabulary and probability distribution are identical with that option.
 
 ## Tailorbird trial
 

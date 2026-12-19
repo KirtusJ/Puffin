@@ -1,5 +1,17 @@
 # Adversarial review of the language model
 
+## Ownership, interfaces and local distillation
+
+[Scope and decisions](transformer/TRIAL.md) · [ownership reconstruction and model trials](transformer/RECALL.md) · [two-block pilot](transformer/DISTILLATION.md) · [Emperor checks](integrations/emperor/) · [device checks](transformer/DEVICES.md)
+
+The second focused review used the published Span stream. The proposed inference from better recurrence prediction to reliable ownership tracking failed its matched reversal tests. The strongest competing explanation is limited elicitation. A control with only one owner also failed, so the tests cannot locate a specific memory mechanism. In a separate decoder trained on synthetic recall, moving cues by one position defeated performance that returned two positions later. This finding concerns that training intervention.
+
+A smaller student improved on its matched hard-label control for two training orders. Neither a stronger writer nor reliable semantic tracking follows. The original Span remains the published CPU baseline. The smaller model is available separately for reproducing the comparison.
+
+The software decision requires offline execution from a clean package, reproducible model identity across CLI and desktop, rejection of unsupported devices and failed budgets, and visible failure evidence. The optional CUDA path needs separate hardware validation. A first Emperor finalizer had the right state and returned the wrong register. The regression test checks both observers. Ordered corpus checks are necessary because the target sum survives compensating data errors.
+
+**Evidence boundary.** Reviewers advised on data provenance, controls and script construction. The project ran the checks locally. Model opinions do not count as independent hardware replays, calibrated human ratings or certification.
+
 ## Question and scope
 
 This focused review uses [ACR Core 1.0](https://github.com/KirtusJ/acr-protocol) for the model and the accompanying software changes. Its subject is the [original source snapshot](https://github.com/KirtusJ/Puffin/tree/94016ed21eeaefb9426e05fb23acf625e79a61ba) and the direct pretraining experiments defined in [CONTEXT.md](transformer/CONTEXT.md) and [DURATION.md](transformer/DURATION.md). The key question is whether the decoder sustains a coherent passage using its learned parameters. A beautiful interface, a successful compression benchmark or a correct emulator does not establish that claim.

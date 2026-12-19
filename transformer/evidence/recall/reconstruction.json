@@ -1,0 +1,90 @@
+{
+  "packet": "761dae01892a2d124f11cdc2246c54fd07481316c3d2af6ac14b57e03fb6cd0d",
+  "unique": 4992,
+  "frames": {
+    "had-near": {
+      "rows": 168,
+      "correct": 338,
+      "both": 8,
+      "open": 292,
+      "directional": 0,
+      "complete": 0,
+      "interaction_positive": 15,
+      "mean_interaction": -0.010686998677830493,
+      "max_delta": 2.8457093122824517e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 1680
+    },
+    "had-far": {
+      "rows": 168,
+      "correct": 337,
+      "both": 3,
+      "open": 0,
+      "directional": 0,
+      "complete": 0,
+      "interaction_positive": 25,
+      "mean_interaction": -0.005300574594006558,
+      "max_delta": 5.0241362889336116e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 1680
+    },
+    "repeat-near": {
+      "rows": 168,
+      "correct": 335,
+      "both": 6,
+      "open": 292,
+      "directional": 2,
+      "complete": 0,
+      "interaction_positive": 168,
+      "mean_interaction": 0.022285065427175715,
+      "max_delta": 3.2026943997065516e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 1680
+    },
+    "repeat-far": {
+      "rows": 168,
+      "correct": 340,
+      "both": 9,
+      "open": 2,
+      "directional": 0,
+      "complete": 0,
+      "interaction_positive": 167,
+      "mean_interaction": 0.015961462224515905,
+      "max_delta": 5.027079157693404e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 1680
+    },
+    "had-extension": {
+      "rows": 108,
+      "correct": 215,
+      "both": 4,
+      "open": 0,
+      "directional": 0,
+      "complete": 0,
+      "interaction_positive": 23,
+      "mean_interaction": -0.005004568015389695,
+      "max_delta": 3.428408483507894e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 540
+    },
+    "repeat-extension": {
+      "rows": 108,
+      "correct": 214,
+      "both": 2,
+      "open": 0,
+      "directional": 1,
+      "complete": 0,
+      "interaction_positive": 105,
+      "mean_interaction": 0.01626321639886201,
+      "max_delta": 3.181473238619836e-05,
+      "sign_changes": {},
+      "discrete_changes": {},
+      "comparisons": 540
+    }
+  }
+}

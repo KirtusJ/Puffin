@@ -5,3 +5,4 @@
 *.rbt binary
 *.png binary
 *.bin binary
+*.f32 binary

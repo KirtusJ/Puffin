@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
 import tempfile
 import unittest
 
@@ -18,8 +19,11 @@ class Interface(unittest.TestCase):
         cls.model=puffin.load()
 
     def test_external_surface(self):
-        self.assertFalse(any(m.startswith(("workshop","paragraph","english","torch"))
-                             for m in sys.modules))
+        # Other suites in this process can legitimately import torch.
+        subprocess.run([sys.executable,"-c",
+                        "import sys,puffin; puffin.load(); "
+                        "sys.exit(int(any(m.startswith(('workshop','paragraph','english','torch')) "
+                        "for m in sys.modules)))"],cwd=puffin.ROOT,check=True)
         c=self.model.codec
         for text in ["école", "المطر", "雨", "puḟfin 🐧", "a\\0b"]:
             self.assertEqual(c.decode(c.encode(text.encode())),text.encode())

@@ -1,0 +1,112 @@
+{
+  "filler_tokens": 139,
+  "unique": 1440,
+  "groups": {
+    "owned-near": {
+      "rows": 36,
+      "correct": 72,
+      "open": 0,
+      "complete": 0,
+      "first": 72,
+      "directional": 0,
+      "mean_effects_bits": [
+        0.00488581690999466,
+        0.005459207067971265,
+        0.006165281841088553
+      ],
+      "sha256": "d3b269d5bd50809394a303fac60985141c10ef808693bbf9ecd931f33b376416"
+    },
+    "repeat-near": {
+      "rows": 36,
+      "correct": 71,
+      "open": 0,
+      "complete": 0,
+      "first": 71,
+      "directional": 0,
+      "mean_effects_bits": [
+        -0.0007314613233029704,
+        -0.0002687611103399965,
+        -0.0028394813387035613
+      ],
+      "sha256": "ead5d0af1c85c85a02ef7357eef55123d56cde3c3faebfb27bda9cc3b2d75df0"
+    },
+    "transfer-near": {
+      "rows": 36,
+      "correct": 72,
+      "open": 0,
+      "complete": 0,
+      "first": 72,
+      "directional": 0,
+      "mean_effects_bits": [
+        -0.008909800092740647,
+        -0.009835960108707896,
+        -0.008223660975235934
+      ],
+      "sha256": "923918e39e3b3c67978058bdf1179d47618609ddce015f883f4347176272c7bf"
+    },
+    "single-near": {
+      "rows": 36,
+      "correct": 36,
+      "open": 0,
+      "complete": 0,
+      "first": 36,
+      "directional": 21,
+      "mean_effects_bits": [
+        0.06485435189343024
+      ]
+    },
+    "owned-far": {
+      "rows": 36,
+      "correct": 72,
+      "open": 0,
+      "complete": 0,
+      "first": 76,
+      "directional": 0,
+      "mean_effects_bits": [
+        0.0004729809536478784,
+        0.00053318443604156,
+        0.0007083487659453788
+      ],
+      "sha256": "2c2f49c914299558520bcd6482b91836afafa31974f784a8f212bd59fe4a36b0"
+    },
+    "repeat-far": {
+      "rows": 36,
+      "correct": 72,
+      "open": 0,
+      "complete": 0,
+      "first": 72,
+      "directional": 1,
+      "mean_effects_bits": [
+        0.00036660968408919577,
+        0.0003558129954517358,
+        -0.000211490887602679
+      ],
+      "sha256": "a185f53a0149a61890c50f80f983ac49b3133d5bf6712df0ad512b32e0e1ab5e"
+    },
+    "transfer-far": {
+      "rows": 36,
+      "correct": 72,
+      "open": 0,
+      "complete": 0,
+      "first": 72,
+      "directional": 0,
+      "mean_effects_bits": [
+        0.0006208573696147313,
+        0.0006087134835454552,
+        0.0011969801408216972
+      ],
+      "sha256": "2fb571fac9c54f2f1bd37d6fa6fe8a3ed2e6b932bef11a5a1bd8f5eeedf6a64b"
+    },
+    "single-far": {
+      "rows": 36,
+      "correct": 36,
+      "open": 0,
+      "complete": 0,
+      "first": 36,
+      "directional": 26,
+      "mean_effects_bits": [
+        0.011373241365332699
+      ]
+    }
+  }
+}
