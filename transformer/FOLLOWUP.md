@@ -1,0 +1,7 @@
+# Position sensitivity
+
+Exploratory follow-up to [the original plan](TRIAL.md). The 176-token experiment gave 124/128 complete successes for familiar IDs at practiced indices and zero at the intervening indices. The natural control also lost predictive quality. One possible confound is that 128-position training leaves the later learned position vectors without direct training signals while changing the rest of the network.
+
+Start again from Span. Pair two arms on 256-position text windows with the same training document IDs and a lower peak rate (0.0002). One uses text alone. The other also learns on random lists. Vary list lengths across both parities. Draw disjoint adjacent pairs without restricting key positions to even indices. Keep 204 merge IDs out of the auxiliary stream. Run 1,536 updates per arm. Keep final weights only.
+
+Score each arm on the old language probes, which are now development data, and new lists of length 175 with fresh seeds 8360–8363. Use two practiced-ID and two withheld-ID groups, both offsets in each. Keep the original threshold on each withheld group. Score all 1,280 outputs. Include a direct intervention on the earlier variants that restores Span's second half of the position table in memory and otherwise leaves parameters untouched. This can test for a table-specific effect. It cannot decide all causes of loss. Do not promote weights on these reused tests. Neither generation nor training may use ownership templates.
