@@ -6,6 +6,11 @@ The model was pretrained on short synthetic English stories. Its probabilities a
 
 ## Reproduction guides
 
+* [Network map](../gui/NETWORK.md) compares two pinned checkpoints using native CPU forward passes.
+* [Name prediction](LINKS.md) covers the external teacher, calibration controls, held-out passages and balanced challenge.
+* [Signed reports](WITNESS.md) tests a structured classifier and independent Emperor programs.
+* [CPU measurements](CPU_PROBE.md) and [design comparisons](CPU_DIRECTION.md) separate measured performance from research directions.
+
 * [Ownership, position and transfer](RECALL.md) describes the submitted audit, its reproduction and four [continuation experiments](experimental/).
 * [Two-block distillation](DISTILLATION.md) describes the smaller decoder, control weights, split and measured errors.
 * [Optional devices](DEVICES.md) separates CPU parity from the pending CUDA hardware check.

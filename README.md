@@ -16,6 +16,7 @@ python puffin.py "The bird landed beside" --seed 1001 --tokens 96
 python puffin.py "The bird landed beside" --seed 1001 --tokens 96 --json
 python puffin.py --info --json
 python puffin_gui.py
+python puffin_gui.py --map
 ~~~
 
 The [desktop app](gui/) needs Tk. It offers completion, rolling context comparison, exact byte views, cancellation and local JSON export. The [CLI](puffin.py) also accepts `--stdin` for byte input and `--raw` for continuation bytes in a pipe. Use `--json` for a replayable trace. Both interfaces use the same pinned weights and tokenizer.
@@ -32,6 +33,12 @@ raw, token_ids, stop = model.sample(b"After the rain", seed=42, max_tokens=96)
 print(raw.decode("utf-8", errors="replace"), stop)
 ~~~
 
+## Compare model iterations
+
+Open the [network map](gui/NETWORK.md) with `python puffin_gui.py --map`. Select two of 14 local checkpoints and edit one shared prompt. The view shows layer activity, individual attention heads and prediction changes. **Details** identifies each weight file, shows available held-out measurements and saves the comparison locally.
+
+[![Puffin network comparison](gui/network-wide.png)](gui/NETWORK.md)
+
 ## Check what context changes
 
 ~~~sh
@@ -44,6 +51,9 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 
 | Question | Observation |
 | --- | --- |
+| Does a larger teacher help keep track of names? | On [384 balanced cases](transformer/LINKS.md), Span gets 311 right, the teacher-trained student 248 and its hard-label control 247. The teacher reduces name loss but ordinary text prediction regresses relative to the starting student. |
+| What is gained by removing two blocks? | [One-thread CPU measurements](transformer/CPU_PROBE.md) show faster cached decoding in the smaller model. [Design choices](transformer/CPU_DIRECTION.md) include memory costs and quality limits. |
+| Can the same file contain support and opposition? | The [structured evidence test](transformer/WITNESS.md) separates four report states. [Two Emperor scripts](integrations/emperor/evidence/) retrieve the first witness for each sign. Text extraction remains open. |
 | Does older text affect the next prediction? | For 139 selected distant word recurrences, full history ranked the observed token first 62 times versus 20 with a shorter history. [The forced-choice control](transformer/RECURRENCE.md) gives no evidence of deeper character tracking. |
 | Can it track ownership when assignments change? | Span failed to choose both owners correctly across both assignments on any row of the [four main challenge groups](transformer/RECALL.md). |
 | Can a smaller decoder learn from Span? | [Two training orders](transformer/DISTILLATION.md) improved prediction by about 0.07 bits/token over the matched two-block control. The 524,928-parameter student still trails its teacher. |
@@ -72,7 +82,8 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 ~~~sh
 python -O -m unittest transformer.test_puffin transformer.test_cli
 python -O transformer/check_recall.py
-python -m unittest gui.test_gui
+python -O transformer/check_links.py --draws
+python -m unittest gui.test_gui gui.test_network
 ~~~
 
 The window tests require a working desktop. [Training and verification](transformer/README.md) describe optional dependencies and data sources. The [Emperor scripts](integrations/emperor/) run independently of Python on Windows x64.
@@ -81,4 +92,4 @@ The window tests require a working desktop. [Training and verification](transfor
 
 Kirtus Justus · [MIT license for the software](LICENSE). The [TinyStories V2 GPT-4 data](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) by Ronen Eldan and Yuanzhi Li is listed under [CDLA Sharing 1.0](https://cdla.dev/sharing-1-0/). The training corpus is excluded. Evaluation records include short source prefixes, generated text and scores. See the [workshop font license](workshop/pcpos/fonts/LICENSE.md) for the separate guest application.
 
-**AI assistance.** Codex implemented and tested the model, evaluation and artwork. Claude, Gemini and OpenAI models contributed technical review, training and evaluation design. The reader labels A and B denote Gemini and OpenAI respectively. These assessments have no human calibration.
+**AI assistance.** Codex implemented and tested the model, evaluation and artwork. Claude, Gemini and OpenAI models contributed technical review, Emperor scripts, training and evaluation design. A frozen [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) supplied the separate two-choice labels for the Links study. The reader labels A and B denote Gemini and OpenAI respectively. These assessments have no human calibration.

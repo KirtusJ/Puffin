@@ -1,6 +1,6 @@
 # Emperor scripts for Puffin
 
-These five binary programs run on [Emperor Core profile 1](https://github.com/KirtusJ/emperor-lang/blob/85bebcecb95078b36aed1a65008fecc0f4763e19/spec/1.md). They consume files without Python, NumPy, Torch, model weights or a network. They check evaluation records and training-window accounting. Model inference and the production of the input records are separate tasks.
+The five scoring programs here and two [signed evidence scripts](evidence/) run on [Emperor Core profile 1](https://github.com/KirtusJ/emperor-lang/blob/85bebcecb95078b36aed1a65008fecc0f4763e19/spec/1.md). They consume files without Python, NumPy, Torch, model weights or a network. They check evaluation records, training-window accounting and signed assertions. Model inference and the production of the input records are separate tasks.
 
 ## Run on Windows x64
 

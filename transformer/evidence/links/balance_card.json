@@ -1,0 +1,38 @@
+{
+  "schema": "puffin.balance.v1",
+  "size": 384,
+  "arms": {
+    "span": {
+      "weights": "57f75f7da7bc093bdeecc914ad24b7e35e0de6c805defd40d59dd7a01ffcaf82",
+      "accuracy": 0.8098958333333334
+    },
+    "mixed": {
+      "weights": "f3d51bd79c9b017883ee8660bb6a137b9a91b1d6bbb21d3fd5682dae9def0bc1",
+      "accuracy": 0.5807291666666666
+    },
+    "ordinary": {
+      "weights": "781e374acc6f436d72354a1861f04a419486905b142966742d28c6b772355564",
+      "accuracy": 0.6067708333333334
+    },
+    "observed": {
+      "weights": "a848a2bda19a1a0246a353e06a292feb121e29aa7e28f9aa307fce6949458d8f",
+      "accuracy": 0.6432291666666666
+    },
+    "aligned": {
+      "weights": "e65ea9efc009d9013a8202492273c6eee01e11f3dd9ff7a023383a8ede4b02ad",
+      "accuracy": 0.6458333333333334
+    },
+    "permuted": {
+      "weights": "6a712b11e0318c6a3ac1ed696e90a62822b02cc75cfa89a4c7a949c52d4c324e",
+      "accuracy": 0.6041666666666666
+    },
+    "smoothed": {
+      "weights": "ae1895337c4cd9ba4ecd81660aae33f0df2b12f9671eaba4ec14fb76806dc5f2",
+      "accuracy": 0.6328125
+    },
+    "within": {
+      "weights": "eca39416e573285838345998cf450065cf2e44f921d29c153af69822cb21e037",
+      "accuracy": 0.6197916666666666
+    }
+  }
+}

@@ -8,6 +8,8 @@ DATA = ROOT/"data"
 URL = ("https://huggingface.co/datasets/roneneldan/TinyStories/resolve/"
        "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64/TinyStoriesV2-GPT4-")
 SOURCES = {
+    "links_fit": ("t128-160.txt",32000000,"276169ffbcf08d024362f161547fabf423abfb9f695cb15fdbc0e6bd8bfd1346"),
+    "links_test": ("t160-176.txt",16000000,"2835b6e6515d5e33f49233f916f8ce428f0390cb95944e907cf1ea3a75110f7a"),
     "tail": ("v21-end.txt",1502601,"73ee552329fbb207d3eb1149a30b89aa4dfcf09abb36f1d0dd962658144bbcca"),
     "recall_fit": ("t112-128.txt",16000000,"d125799b4d8e9d2bc8d9099c32b2d68729b78dfbfbf5503d14094edd1534067d"),
     "recall_test": ("v18-21.txt",3000000,"3f94e4d778fa41cbe42c5d05e7a330c7341a1bc91c2543f1de0ee419012ab1f9"),
@@ -21,7 +23,7 @@ SOURCES = {
     "second": ("next2.txt",2000000,"23c63b8f090160de0f51b66223476dc8f96fd086f0808fc4f1b1946afd718b11"),
     "third": ("start1.txt",1000000,"c6b62b527c734d073ca8e701433c8aa1a255aa2dcce7cf582454e61b658e1557"),
 }
-START = {"tail":21000000,"recall_fit":112000000,"recall_test":18000000,"recurrence":14000000, "more":80000000, "replication":11000000, "additional":48000000, "continuity":8000000, "second":5000000, "third":7000000}
+START = {"links_fit":128000000,"links_test":160000000,"tail":21000000,"recall_fit":112000000,"recall_test":18000000,"recurrence":14000000, "more":80000000, "replication":11000000, "additional":48000000, "continuity":8000000, "second":5000000, "third":7000000}
 
 
 def read(kind):
@@ -32,7 +34,7 @@ def read(kind):
             raw = f.read(n+1)
     else:
         lo = START.get(kind, 0)
-        u = URL + ("train" if kind in ("train","additional","more","recall_fit") else "valid") + ".txt"
+        u = URL + ("train" if kind in ("train","additional","more","recall_fit","links_fit","links_test") else "valid") + ".txt"
         req = urllib.request.Request(u,headers={"Range":f"bytes={lo}-{lo+n-1}"})
         with urllib.request.urlopen(req,timeout=90) as r:
             if r.status != 206 or not r.headers.get("Content-Range","").startswith(f"bytes {lo}-{lo+n-1}/"):

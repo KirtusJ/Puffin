@@ -1,0 +1,368 @@
+{
+  "arms": {
+    "mixed": {
+      "bits": 1.2885601986776798,
+      "forced": 0.5143229166666666,
+      "first": 0.2265625,
+      "vocab_bits": 3.8909320824581464,
+      "swap_correct": 0.4270833333333333,
+      "swap_bits": 1.5518354873068565,
+      "recent_bits": 2.0725760861709963,
+      "switch": 0.48046875,
+      "older_cases": 40,
+      "older_bits": 1.6329300263377924,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.746676830081102,
+        "median": 0.9856554532665946,
+        "positive": 0.8,
+        "interval": [
+          1.0708358340663395,
+          2.504250287846884
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.7840158874933151,
+        "median": 0.2654483217312271,
+        "positive": 0.58984375,
+        "interval": [
+          0.6407373210181712,
+          0.932041917381651
+        ]
+      },
+      "plain_bpb": 1.1960841610343054,
+      "repeated_fourgrams": 150,
+      "sample_tokens": 1956
+    },
+    "ordinary": {
+      "bits": 1.1407601568538008,
+      "forced": 0.5716145833333334,
+      "first": 0.4075520833333333,
+      "vocab_bits": 2.7250432731526,
+      "swap_correct": 0.4375,
+      "swap_bits": 1.5598247866656907,
+      "recent_bits": 2.0540016707743716,
+      "switch": 0.48046875,
+      "older_cases": 40,
+      "older_bits": 1.2440956902704852,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.9981581647385454,
+        "median": 0.9179830369167008,
+        "positive": 0.825,
+        "interval": [
+          1.250842515458776,
+          2.8576106959846963
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.9132415139205726,
+        "median": 0.29535446155349704,
+        "positive": 0.6119791666666666,
+        "interval": [
+          0.7581123530476983,
+          1.0756201778239138
+        ]
+      },
+      "plain_bpb": 1.2372153215554889,
+      "repeated_fourgrams": 103,
+      "sample_tokens": 2048
+    },
+    "observed": {
+      "bits": 1.0272232114493762,
+      "forced": 0.6171875,
+      "first": 0.4140625,
+      "vocab_bits": 2.7643782248987048,
+      "swap_correct": 0.53125,
+      "swap_bits": 1.2869371407959354,
+      "recent_bits": 1.848954361727766,
+      "switch": 0.4973958333333333,
+      "older_cases": 40,
+      "older_bits": 0.7207974060259066,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.9448775066681603,
+        "median": 1.0357415006044066,
+        "positive": 0.825,
+        "interval": [
+          1.2751301961365904,
+          2.734786982706328
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.8217311502783907,
+        "median": 0.2793887347140317,
+        "positive": 0.6276041666666666,
+        "interval": [
+          0.6743508266747951,
+          0.9731373200623906
+        ]
+      },
+      "plain_bpb": 1.2360270413959222,
+      "repeated_fourgrams": 105,
+      "sample_tokens": 2048
+    },
+    "aligned": {
+      "bits": 1.0062792796702626,
+      "forced": 0.625,
+      "first": 0.4192708333333333,
+      "vocab_bits": 2.7510824750798926,
+      "swap_correct": 0.5377604166666666,
+      "swap_bits": 1.269228408448359,
+      "recent_bits": 1.8313447584116098,
+      "switch": 0.5013020833333334,
+      "older_cases": 40,
+      "older_bits": 0.7479091649801911,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.9272670087240606,
+        "median": 1.0680075631270969,
+        "positive": 0.8,
+        "interval": [
+          1.2536329477272472,
+          2.712086466399777
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.8250654787413471,
+        "median": 0.2848266419411185,
+        "positive": 0.6276041666666666,
+        "interval": [
+          0.6813809188579426,
+          0.9724754520079371
+        ]
+      },
+      "plain_bpb": 1.2364643829478488,
+      "repeated_fourgrams": 112,
+      "sample_tokens": 2048
+    },
+    "permuted": {
+      "bits": 1.0461694434771116,
+      "forced": 0.59375,
+      "first": 0.40625,
+      "vocab_bits": 2.7949393775561924,
+      "swap_correct": 0.4869791666666667,
+      "swap_bits": 1.321372253725296,
+      "recent_bits": 1.8708421998517906,
+      "switch": 0.4609375,
+      "older_cases": 40,
+      "older_bits": 0.9476624165156533,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.9018857729965135,
+        "median": 1.137991816328826,
+        "positive": 0.8,
+        "interval": [
+          1.2366322230001934,
+          2.679919765449921
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.8246727563746822,
+        "median": 0.3033944499372777,
+        "positive": 0.5989583333333334,
+        "interval": [
+          0.6900111303562881,
+          0.9668485434522731
+        ]
+      },
+      "plain_bpb": 1.2357200231278154,
+      "repeated_fourgrams": 96,
+      "sample_tokens": 2048
+    },
+    "smoothed": {
+      "bits": 1.0253088472912182,
+      "forced": 0.6145833333333334,
+      "first": 0.4140625,
+      "vocab_bits": 2.7666711243662885,
+      "swap_correct": 0.5260416666666666,
+      "swap_bits": 1.281876715203995,
+      "recent_bits": 1.8487759123789875,
+      "switch": 0.5052083333333334,
+      "older_cases": 40,
+      "older_bits": 0.75179829020672,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.939934135345456,
+        "median": 1.0426867460013065,
+        "positive": 0.825,
+        "interval": [
+          1.2715568115657396,
+          2.7275705274759936
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.8234670650877668,
+        "median": 0.30664763499962666,
+        "positive": 0.6263020833333334,
+        "interval": [
+          0.6796995637761464,
+          0.9722821203123443
+        ]
+      },
+      "plain_bpb": 1.23584852994153,
+      "repeated_fourgrams": 176,
+      "sample_tokens": 2048
+    },
+    "within": {
+      "bits": 1.0274478938580438,
+      "forced": 0.6171875,
+      "first": 0.4114583333333333,
+      "vocab_bits": 2.7876929696294153,
+      "swap_correct": 0.5234375,
+      "swap_bits": 1.2860714146876708,
+      "recent_bits": 1.8375278681629357,
+      "switch": 0.4973958333333333,
+      "older_cases": 40,
+      "older_bits": 0.7797430985512246,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 1.898661847973146,
+        "median": 1.0626401283122586,
+        "positive": 0.8,
+        "interval": [
+          1.232886490994486,
+          2.6809970242959396
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 0.8100799743048904,
+        "median": 0.29419580708754167,
+        "positive": 0.6158854166666666,
+        "interval": [
+          0.6687054556977812,
+          0.9580704757364251
+        ]
+      },
+      "plain_bpb": 1.2353340877858665,
+      "repeated_fourgrams": 105,
+      "sample_tokens": 2048
+    },
+    "span": {
+      "bits": 0.6218150680980802,
+      "forced": 0.8203125,
+      "first": 0.5690104166666666,
+      "vocab_bits": 2.250020165409446,
+      "swap_correct": 0.7630208333333334,
+      "swap_bits": 0.8118663332017734,
+      "recent_bits": 2.09659642256836,
+      "switch": 0.796875,
+      "older_cases": 40,
+      "older_bits": 0.7049210015553334,
+      "older_history_gain": {
+        "documents": 40,
+        "change": 3.110957296310272,
+        "median": 2.765605710607101,
+        "positive": 0.975,
+        "interval": [
+          2.3745912939836473,
+          3.9361905496305956
+        ]
+      },
+      "history_gain": {
+        "documents": 768,
+        "change": 1.4747813544702801,
+        "median": 0.5233894054458971,
+        "positive": 0.7604166666666666,
+        "interval": [
+          1.288561305608838,
+          1.6582850857716258
+        ]
+      },
+      "plain_bpb": 0.993189222557441,
+      "repeated_fourgrams": 194,
+      "sample_tokens": 1959
+    }
+  },
+  "bits_saved_by_alignment": {
+    "mixed": {
+      "documents": 768,
+      "change": 0.28228091900741764,
+      "median": 0.16835467776640875,
+      "positive": 0.6471354166666666,
+      "interval": [
+        0.22846927164829461,
+        0.3333609383457719
+      ]
+    },
+    "ordinary": {
+      "documents": 768,
+      "change": 0.1344808771835372,
+      "median": 0.08751292754759935,
+      "positive": 0.6432291666666666,
+      "interval": [
+        0.09664170639346882,
+        0.16961183087590595
+      ]
+    },
+    "observed": {
+      "documents": 768,
+      "change": 0.020943931779111743,
+      "median": -0.0029062613579311737,
+      "positive": 0.4635416666666667,
+      "interval": [
+        0.009855596179650232,
+        0.03287861208297114
+      ]
+    },
+    "permuted": {
+      "documents": 768,
+      "change": 0.03989016380684642,
+      "median": 0.07813343084470795,
+      "positive": 0.6614583333333334,
+      "interval": [
+        0.011604131025137044,
+        0.0668566275466228
+      ]
+    },
+    "smoothed": {
+      "documents": 768,
+      "change": 0.0190295676209551,
+      "median": 0.018842832091707888,
+      "positive": 0.6276041666666666,
+      "interval": [
+        0.009114524681605809,
+        0.029371291783751113
+      ]
+    },
+    "within": {
+      "documents": 768,
+      "change": 0.021168614187780724,
+      "median": 0.023226674594107745,
+      "positive": 0.609375,
+      "interval": [
+        0.007903351716922151,
+        0.0342944795285677
+      ]
+    },
+    "span": {
+      "documents": 768,
+      "change": -0.3844642115721834,
+      "median": -0.25919604991605094,
+      "positive": 0.19401041666666666,
+      "interval": [
+        -0.474043055546901,
+        -0.29253048843424667
+      ]
+    }
+  },
+  "alignment_supported": true,
+  "plain_saving_vs_start": {
+    "documents": 512,
+    "bytes": 427687,
+    "change": -0.040380221913543284,
+    "median": -0.04315697095837337,
+    "positive": 0.052734375,
+    "interval": [
+      -0.04246680039526021,
+      -0.03835561579471474
+    ]
+  }
+}

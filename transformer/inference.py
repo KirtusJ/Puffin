@@ -127,7 +127,7 @@ class Model:
         if p!=data.size:
             raise ValueError("trailing weights")
 
-    def forward(self,ids,cache=None,*,last=False,skip_after_bos=0):
+    def forward(self,ids,cache=None,*,last=False,skip_after_bos=0,observe=None):
         """Append only new positions when the caller supplies an empty or partial KV list."""
         n=len(ids)
         fixed=isinstance(cache,KV)
@@ -168,9 +168,16 @@ class Model:
             if n>1:
                 score[:,row,col]=-np.inf
             s=np.exp(score-score.max(axis=-1,keepdims=True))
-            z=(s/s.sum(axis=-1,keepdims=True))@v.transpose(1,0,2)
-            x=x+z.transpose(1,0,2).reshape(n,D)@proj.T
-            x=x+gelu(norm(x,b)@up.T)@down.T
+            weights=s/s.sum(axis=-1,keepdims=True)
+            z=weights@v.transpose(1,0,2)
+            att=z.transpose(1,0,2).reshape(n,D)@proj.T
+            before=x
+            x=x+att
+            mlp=gelu(norm(x,b)@up.T)@down.T
+            x=x+mlp
+            if observe is not None:
+                observe(i,weights[:,-1].copy(),before[-1].copy(),att[-1].copy(),
+                        mlp[-1].copy(),x[-1].copy())
         if fixed:
             cache.size+=n
         return norm(x[-1:] if last else x,self.gain)@self.words.T

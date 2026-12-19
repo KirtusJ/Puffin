@@ -1,5 +1,15 @@
 # Adversarial review of the language model
 
+## External teacher, explicit witnesses and checkpoint comparison
+
+The [decision record](transformer/LINK_PLAN.md) separates three questions. The training arms were specified before scoring. The smoothing, within-label shuffle and balanced sample were subsequent challenges. No single score authorizes changing the shipped model.
+
+* **Probability estimates.** [The main contrast](transformer/LINKS.md) cleared its two lower-endpoint tests. A competing explanation was uniform label smoothing. A matched-entropy control did worse. Shuffling within the correct class also weakened the gain. Neither contrast identifies the cue learned. The smaller model still lost to a recency control and regressed on ordinary text. Span remains the default. The independent balanced sample reuses the source and selection rules, so it does not represent a new domain.
+* **Observation and truth.** [The signed-report task](transformer/WITNESS.md) tests the presence of each polarity. A second diagonal could give away the answer on the matched quartets. An all-input inequality on the fitted table and independent row checks address that shortcut. The tests also exposed a six-bit truncation hazard. Both structured readers reject ID 64. Tests of [binary execution](integrations/emperor/evidence/) cover resource exhaustion and invalid suffixes. Neither successful execution nor an exact existential predicate establishes the truth of a report.
+* **Model inspection.** [The comparison tests](gui/test_network.py) require the observer to preserve logits exactly on selected short, arbitrary-byte and full-capacity inputs. They check the residual sum and attention normalization, suppress stale checkpoint scores and replay the saved view. A display can show high attention on an irrelevant token. Causal attribution requires a separate intervention.
+
+These checks run in the host environment. They share source code and hardware with parts of the experiments. The [CPU probe](transformer/CPU_PROBE.md) is a local timing study. Neither independent hardware replication nor a CUDA test is claimed.
+
 ## Ownership, interfaces and local distillation
 
 [Scope and decisions](transformer/TRIAL.md) · [ownership reconstruction and model trials](transformer/RECALL.md) · [two-block pilot](transformer/DISTILLATION.md) · [Emperor checks](integrations/emperor/) · [device checks](transformer/DEVICES.md)

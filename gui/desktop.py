@@ -1,4 +1,4 @@
-"""Two views on the public Puffin API. Inference never calls Tk."""
+"""Puffin's desktop client. Inference never calls Tk."""
 from functools import partial
 import json
 from queue import Empty, SimpleQueue
@@ -114,6 +114,7 @@ class PuffinWindow:
         self.root = root
         self.device = device
         self.model = self.result = None
+        self.network = None
         self.compare = None
         self.hex_input = self.hex_output = self.busy = False
         self.stop = Event()
@@ -145,14 +146,19 @@ class PuffinWindow:
         bar = tk.Frame(self.root, bg=NAVY)
         bar.pack(fill="x")
         art = puffin.ROOT / "branding"
-        self.logo = artwork(self.root, art / "puffin.png", max(1, round(8 / self.scale)))
-        self.icon = artwork(self.root, art / "emblem.png", 15)
-        self.root.iconphoto(True, self.icon)
-        label(bar, image=self.logo).pack(side="left", padx=(0, self.px(20)))
+        if (art / "emblem.png").is_file():
+            self.icon = artwork(self.root, art / "emblem.png", 15)
+            self.root.iconphoto(True, self.icon)
+        if (art / "puffin.png").is_file():
+            self.logo = artwork(self.root, art / "puffin.png", max(1, round(8 / self.scale)))
+            label(bar, image=self.logo).pack(side="left", padx=(0, self.px(12)))
+        else:
+            label(bar, "Puffin", color=WHITE, font=HEADING).pack(
+                side="left", padx=self.px(24), pady=self.px(14))
         self.tabs = []
         for index, title in enumerate(("Complete text", "Compare context")):
             tab = tk.Frame(bar, bg=NAVY)
-            tab.pack(side="left", fill="y", padx=self.px(10))
+            tab.pack(side="left", fill="y", padx=self.px(6))
             line = tk.Frame(tab, height=self.px(3))
             line.pack(side="bottom", fill="x")
             action = button(tab, title, partial(self.set_mode, bool(index)),
@@ -160,8 +166,28 @@ class PuffinWindow:
                             activeforeground=GOLD, highlightcolor=GOLD)
             action.pack(expand=True, fill="both", pady=(self.px(3), 0))
             self.tabs.append((action, line))
-        label(bar, "853K   /   " + DEVICES[self.device], color="#c8d8e6").pack(
-            side="right", padx=self.px(24))
+        self.network_button = button(bar, "Network map", self.open_network,
+                                     font=("Segoe UI Semibold", 11), fg=GOLD,
+                                     activebackground=NAVY, activeforeground=WHITE,
+                                     highlightcolor=GOLD)
+        self.network_button.pack(side="left", fill="y", padx=self.px(6))
+        device = label(bar, color="#c8d8e6")
+        device.pack(side="right", padx=self.px(16))
+        bar.bind("<Configure>", lambda e: device.configure(
+            text=("853K   /   " if e.width >= self.px(850) else "") + DEVICES[self.device]))
+
+    def open_network(self):
+        if self.network is not None and self.network.winfo_exists():
+            self.network.deiconify()
+            self.network.lift()
+            self.network.prompt.focus_set()
+            return
+        from .network import open_network
+        try:
+            prompt = self.read()
+        except ValueError as error:
+            return self.status(str(error), True)
+        self.network = open_network(self.root, prompt or None)
 
     def controls(self):
         foot = tk.Frame(self.root, bg=PAPER, padx=self.px(24), pady=self.px(10))

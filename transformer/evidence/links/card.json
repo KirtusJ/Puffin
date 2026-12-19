@@ -1,0 +1,63 @@
+{
+  "schema": "puffin.links.v1",
+  "names": 768,
+  "plain": 512,
+  "arms": {
+    "mixed": {
+      "weights": "f3d51bd79c9b017883ee8660bb6a137b9a91b1d6bbb21d3fd5682dae9def0bc1",
+      "bits": 1.2885601986776798,
+      "forced": 0.5143229166666666,
+      "first": 0.2265625,
+      "plain_bpb": 1.1960841610343054
+    },
+    "ordinary": {
+      "weights": "781e374acc6f436d72354a1861f04a419486905b142966742d28c6b772355564",
+      "bits": 1.1407601568538008,
+      "forced": 0.5716145833333334,
+      "first": 0.4075520833333333,
+      "plain_bpb": 1.2372153215554889
+    },
+    "observed": {
+      "weights": "a848a2bda19a1a0246a353e06a292feb121e29aa7e28f9aa307fce6949458d8f",
+      "bits": 1.0272232114493762,
+      "forced": 0.6171875,
+      "first": 0.4140625,
+      "plain_bpb": 1.2360270413959222
+    },
+    "aligned": {
+      "weights": "e65ea9efc009d9013a8202492273c6eee01e11f3dd9ff7a023383a8ede4b02ad",
+      "bits": 1.0062792796702626,
+      "forced": 0.625,
+      "first": 0.4192708333333333,
+      "plain_bpb": 1.2364643829478488
+    },
+    "permuted": {
+      "weights": "6a712b11e0318c6a3ac1ed696e90a62822b02cc75cfa89a4c7a949c52d4c324e",
+      "bits": 1.0461694434771116,
+      "forced": 0.59375,
+      "first": 0.40625,
+      "plain_bpb": 1.2357200231278154
+    },
+    "smoothed": {
+      "weights": "ae1895337c4cd9ba4ecd81660aae33f0df2b12f9671eaba4ec14fb76806dc5f2",
+      "bits": 1.0253088472912182,
+      "forced": 0.6145833333333334,
+      "first": 0.4140625,
+      "plain_bpb": 1.23584852994153
+    },
+    "within": {
+      "weights": "eca39416e573285838345998cf450065cf2e44f921d29c153af69822cb21e037",
+      "bits": 1.0274478938580438,
+      "forced": 0.6171875,
+      "first": 0.4114583333333333,
+      "plain_bpb": 1.2353340877858665
+    },
+    "span": {
+      "weights": "57f75f7da7bc093bdeecc914ad24b7e35e0de6c805defd40d59dd7a01ffcaf82",
+      "bits": 0.6218150680980802,
+      "forced": 0.8203125,
+      "first": 0.5690104166666666,
+      "plain_bpb": 0.993189222557441
+    }
+  }
+}

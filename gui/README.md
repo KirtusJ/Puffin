@@ -1,5 +1,7 @@
 # Puffin desktop
 
+[Network map](NETWORK.md) opens a shared-prompt comparison. Use `python puffin_gui.py --map` to open it directly, or choose **Network map** in the main window.
+
 From the repository root, run `python puffin_gui.py` with Python 3.11 or later, Tk and NumPy. The default CPU mode uses the bundled checkpoint and Relief artwork offline. For a working PyTorch installation, optional launches are `python puffin_gui.py --device torch-cpu` and `python puffin_gui.py --device cuda`. An unavailable device raises a visible error.
 
 **Complete text** accepts a prefix of up to 255 tokens. Leave it empty to sample from the start. Choose a seed and an upper limit for new tokens. Generation can stop earlier at the end token or the 256-token window. The right pane contains only the continuation. Experimental output may contradict the prefix or itself.
