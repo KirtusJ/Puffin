@@ -34,7 +34,7 @@ def main():
         prompt=s[:end.end()] if end else " ".join(s.split()[:8])
         if len(m.codec.encode(prompt.encode()))>=T:
             prompt=" ".join(s.split()[:8])
-        result,stop=m.write(prompt,1001+i)
+        result,stop=m.legacy_four(prompt,1001+i)
         rows.append(dict(prompt=prompt,extra=result.decode(errors="replace"),stop=stop))
     (OUT/"diagnostic.json").write_text(json.dumps(dict(**out,rows=rows),indent=2)+"\n",encoding="ascii",newline="\n")
     prompt=RUBRIC+"The initial sentence is supplied. Reject unfinished final sentences.\n"

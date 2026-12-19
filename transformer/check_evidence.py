@@ -30,7 +30,7 @@ def run():
     samples=[json.loads(s) for s in (HERE/"evidence/samples.jsonl").read_bytes().splitlines()]
     need(len(samples)==128 and dict(Counter(x["stop"] for x in samples))==results["stops"],"samples")
     for i,row in enumerate(samples):
-        extra,stop=base.write(row["prompt"],1001+i)
+        extra,stop=base.legacy_four(row["prompt"],1001+i)
         need(row["index"]==i and row["seed"]==1001+i and len(row["prompt"].split())==8 and
              extra==row["continuation"].encode() and stop==row["stop"],("sample",i))
     for name in ("votes.json","diagnostic.json"):
@@ -39,7 +39,7 @@ def run():
         if name=="diagnostic.json":
             need(len(r["rows"])==32,"diagnostic")
             for i,row in enumerate(r["rows"]):
-                extra,stop=base.write(row["prompt"],1001+i)
+                extra,stop=base.legacy_four(row["prompt"],1001+i)
                 need(extra==row["extra"].encode() and stop==row["stop"],("diagnostic",i))
     paired=table("paired.json")
     grade(paired["votes"],64)
@@ -51,7 +51,7 @@ def run():
         pair=sorted([r for r in paired["rows"] if r["pair"]==i],key=lambda r:r["arm"])
         need([r["arm"] for r in pair]==[0,1] and pair[0]["prompt"]==pair[1]["prompt"],"pair")
         for engine,row in zip((base,alt),pair):
-            extra,stop=engine.write(row["prompt"],4811+i)
+            extra,stop=engine.legacy_four(row["prompt"],4811+i)
             need(extra==row["extra"].encode() and stop==row["stop"],("pair",i))
     print("224 completions reproduced. Archived ratings agree with three summaries.")
 

@@ -16,20 +16,20 @@ from windows import BASE, RUN, BATCH, N, reshape, save
 START = "0689bc3308c5c36c699772de737017070e25b4e471e90381bcaf964b654a4ec2"
 
 
-def init(size):
+def init(size, base=BASE, digest=START):
     torch.manual_seed(119)
     model = Decoder(size)
-    raw = (BASE/"direct.rbt").read_bytes()
-    if sha256(raw).hexdigest() != START:
+    raw = (base/"direct.rbt").read_bytes()
+    if sha256(raw).hexdigest() != digest:
         raise ValueError("incorrect initial model")
     offset = 4
     with torch.no_grad():
         for name,p in sorted(model.named_parameters()):
-            dst = p[:128] if name == "pos" else p
+            dst = p[:128] if name == "pos" and raw[:4] == b"RBT1" else p
             vals = np.frombuffer(raw, dtype="<f4", count=dst.numel(), offset=offset)
             dst.copy_(torch.from_numpy(vals.copy().reshape(dst.shape)))
             offset += vals.nbytes
-        if size == 256:
+        if size == 256 and raw[:4] == b"RBT1":
             # Exclude the start embedding. Mix neighboring late positions with noise.
             src = model.pos[96:128]
             model.pos[128:] = src.mean(0) + 0.5 * src.std(0) * torch.randn_like(model.pos[128:])
@@ -38,9 +38,9 @@ def init(size):
     return model
 
 
-def load():
-    a = np.load(RUN/"windows.npy", allow_pickle=False)
-    j = json.loads((RUN/"windows.json").read_bytes())
+def load(folder=RUN):
+    a = np.load(folder/"windows.npy", allow_pickle=False)
+    j = json.loads((folder/"windows.json").read_bytes())
     if a.shape != (N,257) or sha256(a.tobytes()).hexdigest()!=j["sha256"]:
         raise ValueError("mismatched inputs")
     return a, j
@@ -92,14 +92,14 @@ def benchmark(a):
     save(RUN/"bench.json",report)
 
 
-def train(size, threads, a, j):
+def train(size, threads, a, j, *, output=RUN, base=BASE, digest=START):
     torch.set_num_threads(threads)
-    model = init(size)
+    model = init(size,base,digest)
     opt = optimizer(model)
-    folder = RUN/str(size)
+    folder = output/str(size)
     folder.mkdir(exist_ok=True)
     steps = N//BATCH
-    log = dict(initial=START, torch=torch.__version__, seed=119, threads=threads,
+    log = dict(initial=digest, torch=torch.__version__, seed=119, threads=threads,
                parameters=sum(p.numel() for p in model.parameters()), context=size,
                updates=steps, documents_per_update=BATCH, windows=j, timing=[])
     before = time.perf_counter()
@@ -128,8 +128,8 @@ def train(size, threads, a, j):
             model.save(folder/"direct.rbt")
     if tokens != j["targets"]:
         raise ValueError("missing targets")
-    shutil.copyfile(BASE/"pairs.json",folder/"pairs.json")
-    meta = json.loads((BASE/"manifest.json").read_bytes())
+    shutil.copyfile(base/"pairs.json",folder/"pairs.json")
+    meta = json.loads((base/"manifest.json").read_bytes())
     meta["architecture"][-1] = size
     meta["direct.rbt"] = sha256((folder/"direct.rbt").read_bytes()).hexdigest()
     log["final"] = meta["direct.rbt"]

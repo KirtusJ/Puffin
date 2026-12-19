@@ -1,0 +1,52 @@
+{
+  "prefixes": 8,
+  "calls": 1208,
+  "cache_bytes_per_position": 4096,
+  "max_logit_difference": 0.0,
+  "measurements": [
+    {
+      "contiguous": false,
+      "seconds": 0.6732624999713153,
+      "calls_per_second": 1794.2481573702196
+    },
+    {
+      "contiguous": true,
+      "seconds": 0.8078780000796542,
+      "calls_per_second": 1495.2752765651437
+    },
+    {
+      "contiguous": true,
+      "seconds": 0.6698202999541536,
+      "calls_per_second": 1803.4687812278644
+    },
+    {
+      "contiguous": false,
+      "seconds": 0.6736209000227973,
+      "calls_per_second": 1793.2935275005834
+    },
+    {
+      "contiguous": true,
+      "seconds": 0.6208834999706596,
+      "calls_per_second": 1945.614596066871
+    },
+    {
+      "contiguous": false,
+      "seconds": 0.7317043000366539,
+      "calls_per_second": 1650.940140627145
+    },
+    {
+      "contiguous": false,
+      "seconds": 0.7539586999919266,
+      "calls_per_second": 1602.2097762290366
+    },
+    {
+      "contiguous": true,
+      "seconds": 0.7661455000052229,
+      "calls_per_second": 1576.7240034585664
+    }
+  ],
+  "median_cps": [
+    1722.1168340638642,
+    1690.0963923432155
+  ]
+}

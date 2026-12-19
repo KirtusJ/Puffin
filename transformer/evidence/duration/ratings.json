@@ -1,0 +1,280 @@
+{
+  "summary": {
+    "extended": {
+      "n": 16,
+      "joint": 0,
+      "G": {
+        "A": 3,
+        "B": 3,
+        "both": 2,
+        "agree": 0.875,
+        "kappa": 0.5897435897435898
+      },
+      "C": {
+        "A": 0,
+        "B": 0,
+        "both": 0,
+        "agree": 1.0,
+        "kappa": null
+      },
+      "D": {
+        "A": 1,
+        "B": 1,
+        "both": 1,
+        "agree": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "prior_extended": {
+      "n": 16,
+      "joint": 0,
+      "G": {
+        "A": 2,
+        "B": 4,
+        "both": 2,
+        "agree": 0.875,
+        "kappa": 0.6
+      },
+      "C": {
+        "A": 1,
+        "B": 1,
+        "both": 1,
+        "agree": 1.0,
+        "kappa": 1.0
+      },
+      "D": {
+        "A": 2,
+        "B": 3,
+        "both": 1,
+        "agree": 0.8125,
+        "kappa": 0.29411764705882354
+      }
+    }
+  },
+  "ratings": [
+    {
+      "arm": "extended",
+      "sample": 12,
+      "question_sha256": "02d4f535c8c3f64a010892469ce4b2939b93bf5ec9dec549c61db5b44a3b770a",
+      "A": "000 The passage has grammar errors like \"did not to help her\" and incoherent details such as trying to \"repair a new friend\" and finding \"her new friend, the park.\"",
+      "B": "000 \u201cDid not to help\u201d is ungrammatical, the park becomes Ella\u2019s new friend, and the sharing lesson comes without any act of sharing."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 1,
+      "question_sha256": "a39b99667e933cbc393dfd6bb21712b4d13c20632d32c38322dc4ed942fdce33",
+      "A": "000 The passage includes ungrammatical nonsense like \"buy aput\" and \"be your ball to get win\" while repeating that Sue played all day without coherent progression.",
+      "B": "000 Sue\u2019s mom inexplicably offers to be her ball \u201cto get win,\u201d and the story repeats all-day play without establishing the new friend."
+    },
+    {
+      "arm": "extended",
+      "sample": 5,
+      "question_sha256": "fc1139ae73bdca52f5bd7be3fe19a0da23d9a9ab077596eedc5e2fd504d02adb",
+      "A": "000 The passage has grammar errors like \"a small, butterfly\", repeats tree climbing without progress, and contradicts itself as Tom calls himself Tim and a red ball turns into a yellow ball and a cat.",
+      "B": "000 The phrase \u201ca small, butterfly\u201d is mispunctuated, Tom introduces himself as Tim, and the repeated climbing leads nowhere."
+    },
+    {
+      "arm": "extended",
+      "sample": 14,
+      "question_sha256": "571c317003eefcf0f107ee6ef965125e66db3c8f5ef86a71874d786927b7671d",
+      "A": "100 The setting abruptly shifts from the woods to a house, and Billy learns he should not play with others right before playing with them all day.",
+      "B": "000 \u201cBilly was not nice to tell him\u201d is unclear, and Billy learns not to play with others yet spends all day playing with them."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 0,
+      "question_sha256": "11ce8762e96492ba8d8bfae1ea9893912364f03fd931837f082eee4dfa56f4cb",
+      "A": "000 The passage repeats \"the spot\" nonsensically (such as \"put the spot on the spot and the spot\") and includes contradictions like looking up to see a ball on the ground.",
+      "B": "100 Amy repeatedly puts the spot on other spots, then inexplicably decides it needs help."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 7,
+      "question_sha256": "efd538d2638254dff0c98f133fc7eac24109c9b46bb3e0b74b679af20ed6f245",
+      "A": "111 The sentences are grammatical, Tim and Max remain consistent around the big tree, and the story progresses from Tim climbing the tree to befriending Max the next day.",
+      "B": "110 Tim and Max repeatedly play in the tree and have fun, with little development beyond becoming friends."
+    },
+    {
+      "arm": "extended",
+      "sample": 6,
+      "question_sha256": "864a92ff40233c28306a60f7995b310f7ad454ea6a696b1de14d7b9343481449",
+      "A": "000 The passage has ungrammatical sentences like the crib was their toys and contradicts itself by saying they saw the crib yet could not find it.",
+      "B": "000 \u201cThey go to the store and saw\u201d mixes tenses, and the missing crib reappears without explanation as the children repeatedly return to the room."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 12,
+      "question_sha256": "81a2a1f091c9443f2c831d11487be7fb8c90e9cb2ef233040ad7ac292a6d434f",
+      "A": "000 The passage contains ungrammatical text like \"You are a very phot,\" contradicts itself by naming Ella's friend Ella and calling them \"the other birds,\" and stalls in nonsensical dialogue.",
+      "B": "000 The two Ellas exchange repetitive, contradictory invitations, including the unintelligible phrase \u201cYou are a very phot.\u201d"
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 15,
+      "question_sha256": "6ff931f53c50fe5d50fd81e1a3f43fa64ad1285a37d590cb929b0221a5ba27b0",
+      "A": "000 The passage has ungrammatical phrasing (\"Mia and Spot put the cup\") and incoherently jumps from playing with a toy dog to mom making a mess, fixing and making a cup, and taking it to a store.",
+      "B": "000 A cup appears without explanation, and \u201cMia and Spot put the cup\u201d leaves the action incomplete."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 10,
+      "question_sha256": "bb69b2690badb7ac2810b6e7b43fd303e9a9a967746257be51e044680192af41",
+      "A": "000 The passage is incoherent with random shifts like a flying baby becoming a wearable flower and ungrammatical phrasing like \"found it on.\"",
+      "B": "000 \u201cShe picked up the ball and found it on\u201d is incomplete, and the ball abruptly becomes a branch."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 5,
+      "question_sha256": "90c8cac1ab5a56c193369b0a42a48bb2f7d1f41dd2bb201754a02c3b8b1d3446",
+      "A": "001 The passage has pronoun errors like \"play with me\" and \"play with us\", contradicts itself with \"Tom was very nice. Tom was not nice.\" alongside nonsensical dog dialogue, though it progresses from a walk to playing with a man and a dog.",
+      "B": "101 The two Toms start playing and a dog joins them, but Tom is called both nice and not nice without clarification."
+    },
+    {
+      "arm": "extended",
+      "sample": 7,
+      "question_sha256": "3be2ccc910fe859038d63bfad0fe86bd2c3d57d0efef2215f76f50eb01a2b86a",
+      "A": "000 The passage has ungrammatical phrasing like \"hiding and not toys\" and abruptly switches from a sea that is a kind man in a tree to an unintroduced mother, Tom, and a dog named Max.",
+      "B": "000 The sea inexplicably becomes a man and a gift, \u201chiding and not toys\u201d is unreadable, and the toy dialogue repeats without developing the story."
+    },
+    {
+      "arm": "extended",
+      "sample": 10,
+      "question_sha256": "6d18ce4b3680bc522c454d920288a3d1c86f48b41f9d2b15eb2a15ec5a95befd",
+      "A": "000 Contains a comma splice, nonsensical phrasing about sharing the ball with the ball, and repeats playing with the ball all day.",
+      "B": "000 \u201cThey sat down, they looked at each other\u201d is a comma splice, and the repetitive ending has them sharing the ball with itself."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 3,
+      "question_sha256": "d3fc04cefb5eb4084c161644bc821115b0174f2faa5fcac04bb9ca7b214cba70",
+      "A": "000 The text contains ungrammatical nonsense like \"a bit atta\" and incoherent shifts such as going to the store to buy a ball he already found and treating \"the bit\" as a happy character.",
+      "B": "001 Tim and his mom play together, but \u201cTim\u2019s broken\u201d is incomplete and \u201cthe bit\u201d appears without explanation."
+    },
+    {
+      "arm": "extended",
+      "sample": 11,
+      "question_sha256": "8ea5a0d2f939b6ee9db493dd533339e4bec483dfcdb18a99deba1b02bb84962f",
+      "A": "100 The car switches from small to big, Mom's remark about using her car makes no sense, and the story repeats playing all day without progressing.",
+      "B": "100 The small car becomes big without explanation, and the story repeatedly says they played all day."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 8,
+      "question_sha256": "1a0d2535be7e54313c3778accb4ba92d1aef50d22cd017d3473fd3c6cd46f582",
+      "A": "000 The passage has ungrammatical phrasing like \"I am a big,\" contradicts itself by saying the bird was actually a frog right before it flies away, and gets stuck repeating phrases like \"became best friends\" and \"The bird flew away.\"",
+      "B": "000 The bird says \u201cI am a big,\u201d inexplicably becomes a frog, then flies away as the friendship claims repeat."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 13,
+      "question_sha256": "de240f60a7644e71686455494e2ef1e0553d2eca83c8f22136a45875448bdcc5",
+      "A": "000 Pete disappears after finding the box, \"brilliant\" is used ungrammatically as a noun, and a cat randomly jumps on a car and out of the box to meet another cat.",
+      "B": "000 \u201cBrilliant\u201d shifts inexplicably from adjective to edible noun, Pete disappears, and the indistinguishable cats repeatedly play."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 11,
+      "question_sha256": "16ac238e68ca657feaeae0a77c8d82fa87b3e30fae63e93b83608e699b3e41ff",
+      "A": "000 The dialogue \"How I can help you find my toy!\" is ungrammatical, a cat is given a beak, and the plot devolves into nonsensical, repetitive actions with a box.",
+      "B": "000 Kitty asks \u201cHow I can help you find my toy!\u201d before the toy search gives way to fixing a box with itself and a cat using its beak."
+    },
+    {
+      "arm": "extended",
+      "sample": 0,
+      "question_sha256": "d0272f8137812ef1e316abf17ce20fb3fb3466b27cacddc1db0d2aa7b7c0890c",
+      "A": "000 The passage has ungrammatical repetition like looking for the pin for the pin, contradicts itself on whether the bird can fly, and ends with the pin nonsensically looking for and seeing itself.",
+      "B": "000 The bird \u201clooked for the pin for the pin,\u201d alternately could and could not fly, and the pin ended up searching for itself."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 6,
+      "question_sha256": "f9f21c7767760d65c579124570b9661e41c1fcb3ab8a2bd6fad4b34e4066dbca",
+      "A": "000 Tom disappears while Ben, Sara, and Lily appear abruptly, and sentences contain gibberish words like \"apo\" and \"theet\".",
+      "B": "000 \u201cLily and Anna says\u201d has faulty agreement, Sara appears without explanation, and the dialogue keeps circling around playing with toys."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 14,
+      "question_sha256": "5a0d536f1784c71c1c24be14606465e941f826fb1b6f4e2eae594ed5c0b3b184",
+      "A": "000 The passage has ungrammatical lines like \"Max is an organized\" and contradicts itself when Max refuses to touch the toy yet immediately plays with it all day.",
+      "B": "000 Max says \u201cMax is an organized,\u201d then plays with the toy he vowed not to touch as the story repeats that he had fun."
+    },
+    {
+      "arm": "extended",
+      "sample": 13,
+      "question_sha256": "8247efc2960bc910e9eaedfd00332e9106fc3d7de85fe050bc136c7d055c79e0",
+      "A": "101 The sentences are grammatical and move to a happy ending, but continuity breaks when Pete cannot find the box yet immediately plans to show it to his friends and looks inside it.",
+      "B": "101 Pete looks under and inside the box he supposedly cannot find, but the discovery of a treat advances the story."
+    },
+    {
+      "arm": "extended",
+      "sample": 15,
+      "question_sha256": "fc6cbe84fea68a354a3fa19ba468249aea357deaafa89e7f3789ca45a385f3f8",
+      "A": "000 A medal appears without setup, dialogue repeats and contradicts speakers, and \"someone that are not for the medal\" is ungrammatical.",
+      "B": "000 \u201cSomeone that are\u201d is ungrammatical, the medal appears without explanation, and repeated offers to help stall the story."
+    },
+    {
+      "arm": "extended",
+      "sample": 4,
+      "question_sha256": "343965da898f97879ad8df5d815d529c7201415c5a097e97392a8776a4ac6f0a",
+      "A": "000 The passage has ungrammatical lines like \"That's mys not his box,\" contradicts itself about whether the box is present or lost, and repeats Tim being sad without meaningful progress.",
+      "B": "000 \u201cThat's mys not his box\u201d is ungrammatical, and the box shifts from present to lost while Tim repeatedly feels sad without making progress."
+    },
+    {
+      "arm": "extended",
+      "sample": 1,
+      "question_sha256": "94a4c9047dcf94790bc7ae24175efbcfeb18ddbdd69f8bd71cd5c3ea97fa27e7",
+      "A": "000 The passage is nonsensical and incoherent, with Sue putting on a bridge and eating the toys with the toys.",
+      "B": "100 Sue inexplicably wears a bridge and eats the toys, while the shopping trip repeats without meaningful development."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 9,
+      "question_sha256": "44bbe51f67b3519959bdd6b7027d7a19284bab9e29cb6edc621bf5ab9761888e",
+      "A": "100 The passage contains direct contradictions and nonsense, such as stating the bird was scared but not there and that the stars were hard for the stars.",
+      "B": "100 The bird is described as scared but not there, and the repeated attempts to reach the stars lead nowhere."
+    },
+    {
+      "arm": "extended",
+      "sample": 2,
+      "question_sha256": "78c05f9f7dab3ac920e3eeedb42c9e16ff5f04696c4442f6ca52403700ff3f64",
+      "A": "000 The story contradicts itself by saying the bug was not a cat and then immediately calling it a big strong cat, and includes ungrammatical phrasing like \"They played and the cat all day.\"",
+      "B": "000 The bug inexplicably becomes a cat, the swings recur without meaningful development, and \u201cThey played and the cat all day\u201d is ungrammatical."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 2,
+      "question_sha256": "06d3739cdbc9f1a2d5d67c6068f63a79b2d126f756b244cc805222938dc9ba9e",
+      "A": "000 The text breaks into ungrammatical repetition of the word popular and incoherently shifts from a soft pop in the sky to playing with an unexplained they.",
+      "B": "000 \u201cLily wanted to popular\u201d is ungrammatical, and repeated \u201cpopular\u201d replaces any explanation of who played with Lily or what happened to the pop."
+    },
+    {
+      "arm": "extended",
+      "sample": 3,
+      "question_sha256": "bb952703978f0d98db6c857ae3665fc72031210004f789dd2e86dec5c6542b02",
+      "A": "000 Ungrammatical dialogue like \"I am it a surprise\" and incoherent events such as \"The tree made the tree big again\" break grammar, continuity, and meaningful development.",
+      "B": "000 \u201cI am it a surprise\u201d is ungrammatical, and the tree making itself big again leads inexplicably to Tim gaining a friend."
+    },
+    {
+      "arm": "extended",
+      "sample": 8,
+      "question_sha256": "eaf203de6bc3c7876b6e3cd97bca666aebb5fc119427b059aa3449b44fa2304b",
+      "A": "000 The passage contains typos like \"Peteople\", fragments like \"The bird's friend, a small bird, and a bird\", and confused references like \"Pete listened to Pete\".",
+      "B": "000 \u201cThe bird's friend, a small bird, and a bird\u201d is a fragment, Pete listens to himself, and repeated offers of help never lead to a clear task."
+    },
+    {
+      "arm": "prior_extended",
+      "sample": 4,
+      "question_sha256": "4bfd4d7191174820fdec9d6fb161a8da31ffad3e9a112114631d78b17e72d39c",
+      "A": "000 The passage has grammatical errors like \"many fence\" and \"toy heet\" and incoherently switches from wanting to see inside a tree to losing a toy.",
+      "B": "001 \u201cMany fence\u201d is ungrammatical, and Tim and Sam play with the lost toy without ever finding it."
+    },
+    {
+      "arm": "extended",
+      "sample": 9,
+      "question_sha256": "4f94df648b9de404233c8b4d87aca57576cf01b9ddf59ae718f503d28f596a71",
+      "A": "000 The sentence \"The attractive was very pretty and yummy\" is ungrammatical, and the story repeats playing with his toy car in his toy car before making incoherent jumps to having a job and knowing he was wrong.",
+      "B": "000 \u201cThe attractive\u201d lacks a noun, and Tom repeatedly plays with his car inside itself before inexplicably announcing he has a job."
+    }
+  ]
+}

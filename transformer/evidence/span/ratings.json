@@ -1,0 +1,127 @@
+{
+  "summary": {
+    "n": 16,
+    "joint": 0,
+    "G": {
+      "A": 4,
+      "B": 4,
+      "both": 4,
+      "agree": 1.0,
+      "kappa": 1.0
+    },
+    "C": {
+      "A": 0,
+      "B": 0,
+      "both": 0,
+      "agree": 1.0,
+      "kappa": null
+    },
+    "D": {
+      "A": 1,
+      "B": 1,
+      "both": 0,
+      "agree": 0.875,
+      "kappa": -0.06666666666666667
+    }
+  },
+  "order": [
+    3,
+    0,
+    10,
+    8,
+    12,
+    15,
+    9,
+    11,
+    5,
+    7,
+    13,
+    14,
+    4,
+    1,
+    6,
+    2
+  ],
+  "ratings": [
+    {
+      "sample": 0,
+      "A": "100 The sentences are grammatical, but the story repeats and contradicts itself about opening the box and introduces an unsupported pan.",
+      "B": "100 Tom repeatedly opens the box and then cannot open it, and an unexplained pan appears without any clear connection to helping the bird."
+    },
+    {
+      "sample": 1,
+      "A": "000 The passage has ungrammatical phrasing like \"kind to helping me\", nonsensical continuity where Tommy claims \"I am a raft\", and no coherent plot progress beyond the setup.",
+      "B": "000 Tommy inexplicably claims to be a raft, the original raft is forgotten, and the ungrammatical \u201ckind to helping me\u201d leads into repetitive praise."
+    },
+    {
+      "sample": 2,
+      "A": "000 The passage has ungrammatical lines like \"Blue of the powerful across the ground\" and incoherently shifts from drawing on a \"power\" to suddenly swimming.",
+      "B": "000 The \u201cpower\u201d shifts from something to look inside to a swimming spot without explanation, and \u201cBlue of the powerful across the ground\u201d lacks a verb."
+    },
+    {
+      "sample": 3,
+      "A": "000 The passage is filled with gibberish words like entgestrow and gumagen and lacks any coherent plot or grammatical structure.",
+      "B": "000 The unexplained shift from \u201cthe modern\u201d to \u201cthe enthusia,\u201d invented words, and repeated happiness leave no clear sequence of events."
+    },
+    {
+      "sample": 4,
+      "A": "000 Ungrammatical phrases like \"She snug and snuggled\" and \"not the ball is fun\" appear alongside continuity breaks like Mia going to the park twice and addressing herself nonsensically while repeating play actions.",
+      "B": "000 Mia runs to the park again without leaving, and the repeated play ends with the ungrammatical \u201cnot the ball is fun.\u201d"
+    },
+    {
+      "sample": 5,
+      "A": "100 Random unintroduced characters like Tim, Max, and Kitty appear abruptly while the plot loops through repeatedly finding the ball.",
+      "B": "100 Tim, Max, and Kitty appear without introduction, and the ball is repeatedly found even after Max takes it home."
+    },
+    {
+      "sample": 6,
+      "A": "000 The text includes nonsense words like 'weig', contradicts itself by calling Spot both a dog and a cat, and gets stuck repeating 'peaceful'.",
+      "B": "000 Spot is introduced as both a dog and a cat, then plays with himself amid garbled, repetitive phrasing."
+    },
+    {
+      "sample": 7,
+      "A": "100 Sentences are grammatical, but continuity breaks when Sue is too fast to play with her own coin and suddenly talks to her mom, while the story just repeats playing and having fun.",
+      "B": "100 Tim wants to teach Sue, but she abruptly offers the coin to her mom, and the rest repeats that they had fun."
+    },
+    {
+      "sample": 8,
+      "A": "101 Kitty asks her friends \"Why are you sad, Kitty?\" and later finds the bug in a tree instead of the lost toy.",
+      "B": "100 Kitty asks why Kitty is sad, and the search turns up the bug they already met rather than her lost toy."
+    },
+    {
+      "sample": 9,
+      "A": "000 The passage contains ungrammatical phrasing like \"very filled with fills\" and devolves into incoherent events such as Tim thanking himself and the store drawing books.",
+      "B": "000 The books are \u201cvery filled with fills,\u201d and Tim abruptly takes them to a party before returning to the store and thanking himself."
+    },
+    {
+      "sample": 10,
+      "A": "000 The cat calls Tim a dog, answers its own question, uses ungrammatical phrasing like \"a bit meow,\" and the ending says \"the cat and the cat became best friends.\"",
+      "B": "001 The cat says \u201cI am a bit meow,\u201d answers its own question, and becomes friends with itself, though Tim does give it the toy and play with it."
+    },
+    {
+      "sample": 11,
+      "A": "000 Contains the typo \"recue\", Amy repeatedly thanks herself instead of her mom, and the narrative loops on getting a new toy without progressing.",
+      "B": "000 Mom promises to \u201crecue\u201d a toy, Amy suddenly has it, and the dialogue repeatedly thanks Amy without establishing whom she\u2019s addressing."
+    },
+    {
+      "sample": 12,
+      "A": "000 Ungrammatical lines like \"What's that was for?\" and random shifts from a bug to a cake, a book, and a \"big, round barf\" prevent coherent story progress.",
+      "B": "000 \u201cWhat's that was for?\u201d is ungrammatical, and the bug gives way to an unexplained cake, book, and cookies without a coherent sequence of events."
+    },
+    {
+      "sample": 13,
+      "A": "000 The passage breaks grammar with \"what the box was inside the box,\" loses coherence by switching randomly between a tree, door, box, giant, and a second Lily, and gets stuck repeatedly opening the box.",
+      "B": "000 \u201cWhat the box was inside the box\u201d is garbled, a second Lily appears unexplained, and the story repeatedly returns to opening the box."
+    },
+    {
+      "sample": 14,
+      "A": "000 The passage has grammar errors like \"the plan were very happy\", incoherent events like the tree eating the plan and thanking itself, and repeats \"The tree was very happy\".",
+      "B": "000 \u201cThe plan were very happy\u201d has faulty agreement, and the tree repeatedly becomes happy before inexplicably eating the plan and thanking itself."
+    },
+    {
+      "sample": 15,
+      "A": "000 Sam vanishes and is replaced by Ben while ungrammatical lines like \"They are a kind man\" and \"She knows to be only and trips\" prevent any coherent plot development.",
+      "B": "000 Sam switches to Ben without explanation, and the confusing dialogue about a branch and a tower never develops into a coherent event."
+    }
+  ]
+}

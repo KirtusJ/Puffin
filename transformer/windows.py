@@ -16,10 +16,12 @@ N = 28672
 BATCH = 8
 
 
-def additional():
+def additional(more=False):
     seen = {normalize(r)[1] for r in read("train")}
+    if more:
+        seen.update(normalize(r)[1] for r in read("additional"))
     docs = []
-    for r in read("additional"):
+    for r in read("more" if more else "additional"):
         d, h = normalize(r)
         if d and h not in seen:
             docs.append(d)
@@ -42,10 +44,10 @@ def reshape(a, size):
     return np.stack((a[:, :129], a[:, 128:]), axis=1).reshape(-1,129)
 
 
-def make():
-    RUN.mkdir(parents=True, exist_ok=True)
+def make(folder=RUN, *, more=False):
+    folder.mkdir(parents=True, exist_ok=True)
     codec = verified(BASE).codec
-    docs, _ = additional()
+    docs, _ = additional(more)
     if len(docs) < N:
         raise ValueError("insufficient documents")
     rng = Random(504)
@@ -68,14 +70,14 @@ def make():
     short = reshape(a,128)
     if not np.array_equal(short[:,1:].reshape(N,256), a[:,1:]):
         raise ValueError("target mismatch")
-    np.save(RUN/"windows.npy", a, allow_pickle=False)
+    np.save(folder/"windows.npy", a, allow_pickle=False)
     report = dict(eligible=len(docs), windows=N, targets=int((a[:,1:]!=PAD).sum()),
                   bos=int((a[:,0]==BOS).sum()), eos=int((a[:,1:]==EOS).sum()),
                   whole=int(((a[:,0]==BOS)&(a[:,1:]==EOS).any(axis=1)).sum()),
                   sha256=sha256(a.tobytes()).hexdigest(),
                   target_sha256=sha256(a[:,1:].tobytes()).hexdigest())
     print(report)
-    save(RUN/"windows.json", report)
+    save(folder/"windows.json", report)
 
 
 if __name__ == "__main__":

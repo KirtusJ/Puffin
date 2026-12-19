@@ -7,3 +7,5 @@ __pycache__/
 *.rbp
 *.rbc
 *.rbw
+/workshop/out/
+/workshop/data/

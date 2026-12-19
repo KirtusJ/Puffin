@@ -1,0 +1,14 @@
+{
+  "disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "kernel_elf": "c362b3b54846f865c28b3e75a8d6875281b8f62f4e9930aa36a74f1818fb9c7a",
+  "app": "Artwork",
+  "elf": "f5e44445140e223b473c8c85b0bab1fc6d0f5839280e37ffde58c2d977eebbff",
+  "boot_s": 13.903,
+  "checksums": [
+    31487954,
+    3915585099
+  ],
+  "elapsed_s": 7.055,
+  "vm_stopped": true
+}

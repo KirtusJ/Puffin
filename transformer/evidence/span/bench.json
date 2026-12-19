@@ -1,0 +1,50 @@
+[
+  {
+    "threads": 2,
+    "trim": true,
+    "seconds": 2.790704599930905,
+    "valid": 29294,
+    "per_second": 10497,
+    "last_bits": 2.94703313539608
+  },
+  {
+    "threads": 3,
+    "trim": false,
+    "seconds": 3.4156742999330163,
+    "valid": 29294,
+    "per_second": 8576,
+    "last_bits": 2.94703313539608
+  },
+  {
+    "threads": 3,
+    "trim": true,
+    "seconds": 2.060492300079204,
+    "valid": 29294,
+    "per_second": 14217,
+    "last_bits": 2.94703313539608
+  },
+  {
+    "threads": 3,
+    "trim": true,
+    "seconds": 2.1342777999816462,
+    "valid": 29294,
+    "per_second": 13725,
+    "last_bits": 2.94703313539608
+  },
+  {
+    "threads": 3,
+    "trim": false,
+    "seconds": 3.7419000000227243,
+    "valid": 29294,
+    "per_second": 7829,
+    "last_bits": 2.94703313539608
+  },
+  {
+    "threads": 2,
+    "trim": true,
+    "seconds": 3.5326041999505833,
+    "valid": 29294,
+    "per_second": 8292,
+    "last_bits": 2.94703313539608
+  }
+]

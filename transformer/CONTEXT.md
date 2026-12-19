@@ -16,3 +16,9 @@ The new positions start near the mean of positions 96–127 with independent noi
 * Compare the same models on an independent prose source as a transfer stress test. Evidence on English fiction alone cannot validate general-purpose or multilingual competence.
 
 The [context manipulation study by O'Connor and Andreas](https://aclanthology.org/2021.acl-long.70/) motivates the content and order controls. The [TinyStories study](https://arxiv.org/abs/2305.07759) motivates checking free generation separately from loss. No cross-study ranking is assumed.
+
+## Implementation checks before reading paired losses
+
+For a 128-position decoder, 16 labels fit with 113 prior tokens, since the first label is predicted from the last prior token. This corrects an off-by-one in a preliminary scoring script. The final block therefore starts with token 128 as input. A separate deletion control keeps BOS and text tokens 113–240 at the same absolute positions as in the intact long run. Also report a rotation by 56 and a complete seeded shuffle of the first 112 tokens. The primary donor comparison is unchanged.
+
+Individually score the first 16 long-budget samples on readability, continuity and development with two automated readers. These ratings are descriptive. They concern the long model only and were collected before the matched control completed. They cannot estimate a change relative to the short model. The two samples of documents may overlap.

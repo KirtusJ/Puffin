@@ -1,4 +1,4 @@
-"""NumPy CPU path. RBT1 is a fixed little-endian stream, with no tensor program."""
+"""Puffin's native NumPy CPU reader. Parameters are data, never pickled code."""
 import argparse
 from hashlib import sha256
 import json
@@ -12,7 +12,10 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
 os.environ.setdefault("MKL_NUM_THREADS","1")
 import numpy as np
 
-from tokens import BOS,EOS,PAD,V,Codec
+if __package__:
+    from .tokens import BOS,EOS,PAD,V,Codec
+else:
+    from tokens import BOS,EOS,PAD,V,Codec
 
 HERE=Path(__file__).resolve().parent
 D=128
@@ -23,17 +26,25 @@ EPS=1e-5
 
 
 def verified(folder):
-    meta=json.loads((folder/"manifest.json").read_bytes())
-    if meta["architecture"]!=[V,D,H,L,T]:
+    with (Path(folder)/"manifest.json").open("rb") as f:
+        raw=f.read(4097)
+    if len(raw)>4096:
+        raise ValueError("excessive metadata")
+    meta=json.loads(raw)
+    if meta["architecture"] not in ([V,D,H,L,128],[V,D,H,L,256]):
         raise ValueError("architecture mismatch")
     blobs=[]
     for name in ("direct.rbt","pairs.json"):
-        with (folder/name).open("rb") as f:
-            b=f.read(4000001)
-        if len(b)>4000000 or sha256(b).hexdigest()!=meta[name]:
+        cap=4000000 if name=="direct.rbt" else 32768
+        with (Path(folder)/name).open("rb") as f:
+            b=f.read(cap+1)
+        if len(b)>cap or sha256(b).hexdigest()!=meta[name]:
             raise ValueError("unexpected model component "+name)
         blobs.append(b)
-    return Model(*blobs)
+    reader=Model(*blobs)
+    if reader.context!=meta["architecture"][-1]:
+        raise ValueError("context mismatch")
+    return reader
 
 
 def norm(x,gain):
@@ -67,10 +78,23 @@ def nucleus(logits,rng,selector=choose):
     return int(ids[index])
 
 
+class KV:
+    """One request per buffer. Prefixes cannot cross model instances."""
+    def __init__(self,model,capacity):
+        if type(capacity)!=int or not 1<=capacity<=model.context:
+            raise ValueError("cache extent")
+        self.model=model
+        self.size=0
+        self.buffer=np.empty((L,2,capacity,H,D//H),dtype=np.float32)
+
+
 class Model:
     def __init__(self,src,merges):
+        self.weights_sha256=sha256(src).hexdigest()
+        self.merges_sha256=sha256(merges).hexdigest()
         self.codec=Codec(json.loads(merges))
-        if len(src)>4000000 or src[:4]!=b"RBT1" or len(src)%4:
+        self.context={b"RBT1":128,b"PFN1":256}.get(src[:4])
+        if not self.context or len(src)!=4+4*(820352+self.context*D):
             raise ValueError("model header or size")
         data=np.frombuffer(src,dtype="<f4",offset=4)
         if not np.all(np.isfinite(data)) or np.max(abs(data),initial=0)>64:
@@ -85,20 +109,41 @@ class Model:
             return result
         self.blocks=[(take(D),take(D),take(D,3*D),take(D,D),take(3*D,D),take(3*D,D))
                      for _ in range(L)]
-        self.gain,self.pos,self.words=take(D),take(T,D),take(V,D)
+        self.gain,self.pos,self.words=take(D),take(self.context,D),take(V,D)
         if p!=data.size:
             raise ValueError("trailing weights")
 
-    def forward(self,ids,cache=None):
+    def forward(self,ids,cache=None,*,last=False,skip_after_bos=0):
         """Append only new positions when the caller supplies an empty or partial KV list."""
         n=len(ids)
-        offset=0 if not cache else len(cache[0][0])
-        if not 1<=n<=T-offset or min(ids)<0 or max(ids)>=V:
+        fixed=isinstance(cache,KV)
+        if fixed:
+            offset=cache.size
+            if cache.model is not self or offset+n>cache.buffer.shape[2]:
+                raise ValueError("wrong model or insufficient cache")
+        else:
+            offset=0 if not cache else len(cache[0][0])
+        if not 1<=n<=self.context-offset or min(ids)<0 or max(ids)>=V:
             raise ValueError("context extent")
-        x=self.words[ids]+self.pos[offset:offset+n]
+        pos=self.pos[offset:offset+n]
+        if skip_after_bos:
+            # Evaluation only. Keep absolute positions of the retained suffix.
+            if (cache is not None or ids[0]!=BOS or type(skip_after_bos)!=int or
+                    not 0<skip_after_bos<=self.context-n):
+                raise ValueError("invalid position ablation")
+            pos=np.concatenate([self.pos[:1],self.pos[1+skip_after_bos:n+skip_after_bos]])
+        x=self.words[ids]+pos
+        if n>1:
+            row,col=np.triu_indices(n,1)
+            col+=offset
         for i,(a,b,down,proj,qkv,up) in enumerate(self.blocks):
             q,k,v=(norm(x,a)@qkv.T).reshape(n,3,H,D//H).transpose(1,0,2,3)
-            if cache is not None:
+            if fixed:
+                keys,values=cache.buffer[i]
+                keys[offset:offset+n]=k
+                values[offset:offset+n]=v
+                k,v=keys[:offset+n],values[:offset+n]
+            elif cache is not None:
                 if offset:
                     k=np.concatenate([cache[i][0],k])
                     v=np.concatenate([cache[i][1],v])
@@ -107,14 +152,41 @@ class Model:
                     cache.append((k.copy(),v.copy()))
             score=(q.transpose(1,0,2)@k.transpose(1,2,0))*np.float32((D//H)**-.5)
             if n>1:
-                score[:,np.triu_indices(n,1)[0],offset+np.triu_indices(n,1)[1]]=-np.inf
+                score[:,row,col]=-np.inf
             s=np.exp(score-score.max(axis=-1,keepdims=True))
             z=(s/s.sum(axis=-1,keepdims=True))@v.transpose(1,0,2)
             x=x+z.transpose(1,0,2).reshape(n,D)@proj.T
             x=x+gelu(norm(x,b)@up.T)@down.T
-        return norm(x,self.gain)@self.words.T
+        if fixed:
+            cache.size+=n
+        return norm(x[-1:] if last else x,self.gain)@self.words.T
 
-    def write(self,prompt,seed=1001,selector=choose):
+    def sample(self, prompt, seed=1001, max_tokens=None, selector=choose):
+        """Return (raw continuation bytes, token IDs, stop). Budget counts new predictions."""
+        if not isinstance(prompt,bytes) or len(prompt)>4096 or type(seed)!=int:
+            raise ValueError("expected at most 4096 prompt bytes and an integer seed")
+        if max_tokens is not None and (type(max_tokens)!=int or max_tokens<1):
+            raise ValueError("positive generation budget required")
+        prefix=[BOS]+self.codec.encode(prompt)
+        room=self.context+1-len(prefix)
+        if room<1:
+            raise ValueError(f"prefix exceeds {self.context-1} tokens")
+        budget=room if max_tokens is None else min(room,max_tokens)
+        cache=[]
+        rng=random.Random(seed)
+        chunk=prefix
+        out=[]
+        for step in range(budget):
+            logits=self.forward(chunk,cache,last=True)[0]
+            token=nucleus(logits,rng,selector)
+            if token==EOS:
+                return self.codec.decode(out),out,"eos"
+            out.append(token)
+            chunk=[token]
+        return self.codec.decode(out),out,"window" if budget==room else "limit"
+
+    def legacy_four(self,prompt,seed=1001,selector=choose):
+        """Reproduce the original punctuation-truncated evaluation only."""
         if len(prompt.encode())>4096:
             raise ValueError("oversized prompt")
         prefix=[BOS]+self.codec.encode(prompt.encode())
@@ -142,7 +214,7 @@ class Model:
 
 
 def main():
-    ap=argparse.ArgumentParser()
+    ap=argparse.ArgumentParser(description="Historical 128-position model. For Puffin 853K run puffin.py from the root.")
     ap.add_argument("prompt")
     ap.add_argument("--seed",type=int,default=1001)
     ap.add_argument("--openings",action="store_true",help="experimental continued-pretraining weights")
@@ -150,12 +222,12 @@ def main():
     args=ap.parse_args()
     select=choose
     if args.emperor:
-        sys.path.insert(0,str(HERE.parent/"english"))
-        from generate import native
-        select=native().select
+        sys.path.insert(0,str(HERE.parent/"workshop/english"))
+        from choice import Selector
+        select=Selector(HERE.parent/"workshop/out"/("emperor.dll" if sys.platform=="win32" else "emperor.so")).select
     engine=verified(HERE/"experimental/openings" if args.openings else HERE)
-    more,_=engine.write(args.prompt,args.seed,select)
-    # Display escaping is distinct from the byte stream returned by Model.write.
+    more,_,_=engine.sample(args.prompt.encode(),args.seed,selector=select)
+    # Display escaping is distinct from the byte stream returned by Model.sample.
     s=args.prompt+more.decode("utf8",errors="backslashreplace")
     s="".join(c if c.isprintable() else ascii(c)[1:-1] for c in s)
     sys.stdout.buffer.write(s.encode("utf8")+b"\n")

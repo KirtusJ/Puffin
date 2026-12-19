@@ -1,0 +1,9 @@
+{
+  "max_logit_error": 3.4809112548828125e-05,
+  "max_cache_error": 3.0517578125e-05,
+  "max_future_effect": 0.0,
+  "roundtrips": 261,
+  "weights": "9f1eb42f5b6364042cad79129b71ba2720cd6bad954fc417dd3dd0589b279d55",
+  "prompts": 6,
+  "rank_calls": 1223
+}

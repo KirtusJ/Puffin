@@ -60,7 +60,7 @@ def generate(retrained=False):
             totals[arm]+=nll(m.forward(x),y)
             if i<32:
                 prompt=" ".join(doc.decode().split()[:8])
-                extra,stop=m.write(prompt,4811+i)
+                extra,stop=m.legacy_four(prompt,4811+i)
                 rows.append(dict(pair=i,arm=arm,prompt=prompt,extra=extra.decode(errors="replace"),stop=stop))
     random.Random(9901).shuffle(rows)
     for j in range(2):

@@ -85,7 +85,7 @@ def evidence():
     samples=[]
     for i,doc in enumerate(test[:128]):
         prompt=" ".join(doc.decode().split()[:8])
-        extra,stop=net.write(prompt,1001+i)
+        extra,stop=net.legacy_four(prompt,1001+i)
         more=extra.decode(errors="replace")
         samples.append(dict(index=i,seed=1001+i,prompt=prompt,continuation=more,stop=stop,
                             raw_hex=extra.hex() if "\ufffd" in more else None))

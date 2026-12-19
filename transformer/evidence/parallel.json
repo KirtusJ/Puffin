@@ -1,0 +1,206 @@
+{
+  "en": {
+    "sentences": 1000,
+    "bytes": 110421,
+    "codepoints": 110136,
+    "tokens": 48264,
+    "tokens_per_codepoint": 0.4382218348224014,
+    "over_256": 0,
+    "byte_coverage": {
+      "ascii_byte": 14669,
+      "other_byte": 182,
+      "merged": 95570
+    },
+    "duration_minus_span": {
+      "documents": 397,
+      "bytes": 110421,
+      "change": 0.0276665603071862,
+      "median": 0.02171873950279804,
+      "positive": 0.6523929471032746,
+      "interval": [
+        0.02146175547738723,
+        0.03384783121584722
+      ]
+    },
+    "bpb_contribution": {
+      "ascii_byte": {
+        "span": 0.9810624731147576,
+        "duration": 0.9986189385201465
+      },
+      "other_byte": {
+        "span": 0.019994857482195486,
+        "duration": 0.02062479865858778
+      },
+      "merged": {
+        "span": 2.620473482542605,
+        "duration": 2.6299536362680094
+      }
+    },
+    "uniform_token_bpb": 4.5116195069021625,
+    "bits_per_token": {
+      "span": 8.285534848286172,
+      "duration": 8.348831907288327
+    },
+    "bits_per_byte": {
+      "span": 3.621530813139564,
+      "duration": 3.6491973734467518
+    },
+    "bits_per_codepoint": {
+      "span": 3.6309022837009133,
+      "duration": 3.6586404370356993
+    }
+  },
+  "fr": {
+    "sentences": 1000,
+    "bytes": 131745,
+    "codepoints": 126741,
+    "tokens": 75595,
+    "tokens_per_codepoint": 0.5964526080747351,
+    "over_256": 0,
+    "byte_coverage": {
+      "ascii_byte": 26582,
+      "other_byte": 8913,
+      "merged": 96250
+    },
+    "duration_minus_span": {
+      "documents": 397,
+      "bytes": 131745,
+      "change": 0.08416950574241727,
+      "median": 0.0823760463377177,
+      "positive": 0.8387909319899244,
+      "interval": [
+        0.07664165578610363,
+        0.09198390732996611
+      ]
+    },
+    "bpb_contribution": {
+      "ascii_byte": {
+        "span": 1.8485693058341803,
+        "duration": 1.8855449217250333
+      },
+      "other_byte": {
+        "span": 1.1461215924786259,
+        "duration": 1.1934993034800285
+      },
+      "merged": {
+        "span": 3.5428437394620174,
+        "duration": 3.5426599183121756
+      }
+    },
+    "uniform_token_bpb": 5.922700325120575,
+    "bits_per_token": {
+      "span": 11.393445344978414,
+      "duration": 11.540133770589053
+    },
+    "bits_per_byte": {
+      "span": 6.537534637774816,
+      "duration": 6.6217041435172455
+    },
+    "bits_per_codepoint": {
+      "span": 6.795650190969325,
+      "duration": 6.883142884999168
+    }
+  },
+  "ar": {
+    "sentences": 1000,
+    "bytes": 169568,
+    "codepoints": 93844,
+    "tokens": 169421,
+    "tokens_per_codepoint": 1.805347171902306,
+    "over_256": 118,
+    "byte_coverage": {
+      "ascii_byte": 17826,
+      "other_byte": 151448,
+      "merged": 294
+    },
+    "duration_minus_span": {
+      "documents": 397,
+      "bytes": 169568,
+      "change": 1.9874871295395369,
+      "median": 2.0573879908205512,
+      "positive": 1.0,
+      "interval": [
+        1.9566907704469145,
+        2.019366463724837
+      ]
+    },
+    "bpb_contribution": {
+      "ascii_byte": {
+        "span": 1.656946932975628,
+        "duration": 1.171280080138699
+      },
+      "other_byte": {
+        "span": 7.8318268431571,
+        "duration": 10.306394251480311
+      },
+      "merged": {
+        "span": 0.013583198518922571,
+        "duration": 0.012169772572168976
+      }
+    },
+    "uniform_token_bpb": 10.31297992406534,
+    "bits_per_token": {
+      "span": 9.510601799527386,
+      "duration": 11.499813394204335
+    },
+    "bits_per_byte": {
+      "span": 9.50235697465164,
+      "duration": 11.489844104191196
+    },
+    "bits_per_codepoint": {
+      "span": 17.169938061865746,
+      "duration": 20.761155588631055
+    }
+  },
+  "ja": {
+    "sentences": 1000,
+    "bytes": 140588,
+    "codepoints": 48298,
+    "tokens": 140338,
+    "tokens_per_codepoint": 2.9056689718000746,
+    "over_256": 28,
+    "byte_coverage": {
+      "ascii_byte": 1717,
+      "other_byte": 138430,
+      "merged": 441
+    },
+    "duration_minus_span": {
+      "documents": 397,
+      "bytes": 140588,
+      "change": 4.632040390365706,
+      "median": 4.732704971205025,
+      "positive": 1.0,
+      "interval": [
+        4.600205570060414,
+        4.664232720775526
+      ]
+    },
+    "bpb_contribution": {
+      "ascii_byte": {
+        "span": 0.14895103275236962,
+        "duration": 0.18498461577297964
+      },
+      "other_byte": {
+        "span": 8.614862543931405,
+        "duration": 13.211074004272714
+      },
+      "merged": {
+        "span": 0.015504203716756038,
+        "duration": 0.015299550720562976
+      }
+    },
+    "uniform_token_bpb": 10.303573171112063,
+    "bits_per_token": {
+      "span": 8.794957375129691,
+      "duration": 13.435249344523115
+    },
+    "bits_per_byte": {
+      "span": 8.779317780400536,
+      "duration": 13.411358170766245
+    },
+    "bits_per_codepoint": {
+      "span": 25.555234753218574,
+      "duration": 39.0383871487781
+    }
+  }
+}

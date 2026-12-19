@@ -1,84 +1,66 @@
-# RoBird
+![Puffin · a mechanical puffin with a red optical lens](branding/puffin.png)
 
-RoBird is an offline English text generator and experimental language-model toolkit for [Emperor](https://github.com/KirtusJ/emperor-lang). Use **guided stories** for short, readable paragraphs. Use **direct generation** to study how a small transformer learns to continue English without supplied scenes. Both models ship with their weights.
+# Puffin
 
-![RoBird running in PCP-OS](pcpos/screens/reading.png)
+Puffin is a lightweight pretrained causal language model for CPU inference. **Puffin 853K** has 853,120 parameters and a 256-token context. The [weights and tokenizer](transformer/checkpoints/span/) ship in this repository. The [model format](transformer/FORMAT.md) specifies the byte interface, tensor layout and inference equations independently of any runtime.
 
-## Write a paragraph
+The published checkpoint learned from synthetic English fiction. It accepts arbitrary bytes, but evidence of language ability is much narrower. It can lose track of people, invent objects and contradict itself within a paragraph. Treat output as experimental text. General-purpose reasoning, reliable long-form writing and multilingual competence remain open goals.
 
-From the repository root, run the guided model with Python 3.11 or later. It needs only the standard library.
+## Run locally
 
-```sh
-python robird.py story kite Mira 17
-```
+Use Python 3.11 or later and NumPy. After installation, generation needs no network connection. Run from the root of a trusted checkout.
 
-> Mira found a red kite in the shed and took it up the hill. At the top, Mira saw that the tail had caught on a thorn. Working slowly, Mira untangled the tail and pulled it free. The line pulled tight and Mira felt the kite lift into the wind.
+~~~sh
+python -m pip install numpy
+python puffin.py "The bird landed beside" --seed 1001 --tokens 96
+python puffin.py "The bird landed beside" --seed 1001 --tokens 96 --json
+python -O transformer/test_puffin.py
+~~~
 
-The topic chooses one of 16 scenes. The model scores actions, the scene supplies eligible clauses and the name is carried through the story. In a masked automated review, both reviewers accepted 126 of 128 paragraphs. Uniform action choices passed 32 of 32 matched requests, versus 31 of 32 with the trained model. The evidence supports the combination of constraints and generation. It does not establish that the learned scores improved readability.
+The decoder samples successive tokens directly. It uses no story templates, name lists, external retrieval, edits or candidate reranking. The JSON option includes exact bytes, IDs, weight and tokenizer digests, and the reason generation stopped.
 
-For free continuation, install NumPy and provide a quoted opening. The transformer needs no training framework for inference.
+~~~python
+import puffin
 
-```sh
-python robird.py continue "One day, Mira and her dog" --seed 1001
-```
+model = puffin.load()
+raw, token_ids, stop = model.sample(b"After the rain", seed=42, max_tokens=96)
+print(raw.decode("utf-8", errors="replace"), stop)
+~~~
 
-The transformer improved held-out prediction relative to the bigram baseline. It still changes names, loses track of events and repeats phrases. Neither checkpoint reached the direct paragraph target. [See the complete test, including failures](transformer/README.md).
+## Check what context changes
 
-## Choose a path
+~~~sh
+python puffin.py "The bird landed beside the stream. A red feather fell into the stream." --compare-context 8
+~~~
 
-| Component | What runs | Evidence |
-| --- | --- | --- |
-| [PCP-OS](pcpos/README.md) | Reading view and command console in the same offline guest. Press F2 to switch. | [160 exact paragraph replays](pcpos/guest.json) |
-| [Guided stories](paragraph/README.md) | Recurrent action model, lexical counts and authored scenes. Six Emperor programs in the guest. | [Output panel](paragraph/evidence/grid.jsonl) |
-| [Direct text](transformer/README.md) | 836,736-parameter causal transformer with a byte-pair tokenizer and optional Emperor ticket selection on the host | [512-story prediction test](transformer/evidence/generalization.json) and [paired follow-up](transformer/evidence/paired.json) |
-| [Single sentences](english/README.md) | Interpolated word counts and optional class ranking | [Historical tests and current limitations](tests/REVIEW.md) |
-| [Byte model](lm/README.md) | Online context mixing, range coding, sampling and transfer | [Measurements](lm/RESULTS.md) |
+Puffin scores the same suffix twice, first with all preceding tokens and then with only the latest eight. Positive differences favor the full input. Add `--json` to inspect the cost of each prediction. Changing the window also resets the positions. This is a local comparison, with no outside reviewer or network request.
 
-## Build and check
+## Evidence
 
-With an x86-64 host, clang and lld, build the native engine and run checks. The paragraph reference runs without this step. The [guest build](pcpos/README.md#build-and-test) additionally uses a provisioned PCP-OS research disk, QEMU and firmware. The automated guest tests use an isolated disk snapshot.
+| Question | Observation |
+| --- | --- |
+| Does older text affect the next prediction? | For 139 selected distant word recurrences, full history ranked the observed token first 62 times versus 20 with a shorter history. [The forced-choice control](transformer/RECURRENCE.md) gives no evidence of deeper character tracking. |
+| Does more pretraining improve writing? | A further 5.99 million targets improved prediction on synthetic fiction. Neither checkpoint passed all three criteria on any of 16 matched continuations. [The earlier checkpoint remains the default](transformer/RESULTS.md). |
+| Does it generalize across languages? | [Parallel text in four languages](transformer/TRANSFER.md) round-tripped, but Arabic and Japanese prediction cost more than eight bits per byte. |
 
-```sh
-python -O tools/build.py
-python -O pcpos/check.py
-python -O transformer/check_evidence.py
-python robird.py continue "The cat" --emperor
-```
+[Adversarial Claim Review](AUDIT.md) separates prediction, sensitivity to prior context and sustained coherence. Each claim has an explicit comparison, reproducible checks and a failure criterion. The model does not perform its own audit.
 
-## Single-sentence baseline
+* [Experiments and limitations](transformer/RESULTS.md) cover matched training, distant-context substitution, prose transfer and automated readings.
+* [Unedited completions](transformer/evidence/duration/unfiltered.json) include both 256-position checkpoints. The [reader record](transformer/evidence/duration/ratings.json) includes specific failures.
+* [Training and verification](transformer/README.md) describe the CPU pipeline, independent NumPy and PyTorch implementations and input provenance.
 
-Training fetches a pinned 4 MB prefix and writes two count models under out/. Supply space-separated words with optional internal apostrophes. Use `--word-only` to disable the class model. Both launchers use 64 draws by default. The old evidence replays its original ranking rules.
+## Repository guide
 
-```sh
-python robird.py train
-python robird.py write "He found a"
-python -O tests/bounds.py
-python -O english/check.py --emperor
-```
+| Path | Contents |
+| --- | --- |
+| [puffin.py](puffin.py) | Offline CLI and byte-completion API |
+| [transformer/](transformer/) | Model, pretrained checkpoints, training code and tests |
+| [integrations/](integrations/) | Optional Emperor selector and PCP-OS service checks |
+| [workshop/](workshop/) | Separate guided story application, older count models, compressor and their test suites |
+| [branding/](branding/) | Original mark and wordmark rendered in PCP-OS with Relief |
 
-## Byte model
+## Credits and licensing
 
-Python 3.11+, Rust, clang and lld on x86-64 Windows or Linux are sufficient for the native path. The reference predictor needs only Rust. No corpus, account or network connection is required for these examples.
+Kirtus Justus · [MIT license for the software](LICENSE). The [TinyStories V2 GPT-4 data](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) by Ronen Eldan and Yuanzhi Li is listed under [CDLA Sharing 1.0](https://cdla.dev/sharing-1-0/). The training corpus is excluded. Evaluation records include short source prefixes, generated text and scores. See the [workshop font license](workshop/pcpos/fonts/LICENSE.md) for the separate guest application.
 
-```sh
-python -O tools/build.py
-cd lm
-python gen.py 15 14 ../out/images
-rustc -O host.rs -o ../out/host
-rustc -O twin.rs -o ../out/twin
-python -O check.py --bin ../out
-```
-
-On Windows add `.exe` to the two Rust output paths. See [training, sampling and decoding](lm/README.md), [wire formats](lm/FORMAT.md), [transfer](lm/TRANSFER.md) and [benchmark details](lm/RESULTS.md). The full enwik8 figure in the original measurements belongs to the Rust twin. The native image path and the twin are separately testable.
-
-## Source and verification
-
-The [original implementation](https://github.com/KirtusJ/emperor-lang/tree/10db7632982877748b82461c0b112f8ff49426fa/lm) retains its commit history here through a path split. The compact engine sources in `engine/` and platform adapter in `tools/sysv.s` are copied from that same Emperor revision under the [MIT license](LICENSE). The build and two encoders are reduced to the dependencies of this project. Changes to the shared runtime belong upstream.
-
-For the optional offline PCP-OS transfer check, set `EMPEROR_SRC` to a trusted [Emperor checkout with the allocation library](https://github.com/KirtusJ/emperor-lang/tree/3657077b7f49be160449e70c0d2c7685b5997bd5), run its `python tools/build.py` as well as the local build, then run `python -O lm/pcpos/check.py WORK out/twin` here. Supply your own PCP-OS lab directory containing the expected VM and QEMU. The test compares flat engines and uses the external guest boot utilities.
-
-## Data and acknowledgments
-
-Training and validation use pinned slices from [TinyStories V2 GPT-4](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) by Ronen Eldan and Yuanzhi Li, identified by its publisher under [CDLA Sharing 1.0](https://cdla.dev/sharing-1-0/). The full corpus is excluded. Evaluation files include short source prefixes, whitespace normalization and generated completions. The software license applies to the code. The [font license](pcpos/fonts/LICENSE.md) accompanies the glyph atlas.
-
-Copyright © 2026 Kirtus Justus. Codex implemented and tested the integrated application. Claude contributed architecture and adversarial review. Gemini and OpenAI models contributed training and evaluation design, independent review and automated ratings. In the rating files A denotes Gemini and B denotes OpenAI. Automated judgments are fallible. No human panel is claimed.
+**AI assistance.** Codex implemented and tested the model, evaluation and artwork. Claude, Gemini and OpenAI models contributed technical review, training and evaluation design. The reader labels A and B denote Gemini and OpenAI respectively. These assessments have no human calibration.

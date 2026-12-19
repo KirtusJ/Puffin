@@ -1,0 +1,14 @@
+{
+  "disk": "3bb422053c4a5265e5bfdc8e191d8080234c77220bbfa1936af13b2ee599cf65",
+  "kernel": "52f8ab52fbb216fc765c845988a827635b3a1e351de36345b2e39ef0df485550",
+  "kernel_elf": "c362b3b54846f865c28b3e75a8d6875281b8f62f4e9930aa36a74f1818fb9c7a",
+  "app": "Tailorbird",
+  "elf": "dbbe37072047aeb56902b7b9d113827f504585b1c531a9d1b22d701f8121ad28",
+  "boot_s": 14.703,
+  "trial_s": 0.047,
+  "lines": [
+    "tailorbird: no model service channel"
+  ],
+  "stop": "no service",
+  "vm_stopped": true
+}

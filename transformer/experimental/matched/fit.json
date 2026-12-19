@@ -1,0 +1,121 @@
+{
+  "initial": "0689bc3308c5c36c699772de737017070e25b4e471e90381bcaf964b654a4ec2",
+  "torch": "2.16.0+cpu",
+  "seed": 119,
+  "threads": 3,
+  "parameters": 836736,
+  "context": 128,
+  "updates": 3584,
+  "documents_per_update": 8,
+  "windows": {
+    "eligible": 38922,
+    "windows": 28672,
+    "targets": 6007313,
+    "bos": 23646,
+    "eos": 23623,
+    "whole": 21735,
+    "sha256": "58efc3931f806cb69fe86ecd42d8cb1eb3a0c1217cef06c6973318bda595d3b5",
+    "target_sha256": "89b44001a5e6803d7fa4c202a4b2d8f39289c47ef3dac58b9cfd1f38a84b27a6"
+  },
+  "timing": [
+    {
+      "update": 256,
+      "targets": 423173,
+      "bits": 3.312009312231059,
+      "seconds": 43.022,
+      "rate": 9836
+    },
+    {
+      "update": 512,
+      "targets": 853667,
+      "bits": 3.356587670551343,
+      "seconds": 85.983,
+      "rate": 10021
+    },
+    {
+      "update": 768,
+      "targets": 1276692,
+      "bits": 3.304143104409712,
+      "seconds": 143.269,
+      "rate": 7384
+    },
+    {
+      "update": 1024,
+      "targets": 1709880,
+      "bits": 3.3454220208562915,
+      "seconds": 189.489,
+      "rate": 9372
+    },
+    {
+      "update": 1280,
+      "targets": 2136044,
+      "bits": 3.2636425036312557,
+      "seconds": 235.374,
+      "rate": 9288
+    },
+    {
+      "update": 1536,
+      "targets": 2566350,
+      "bits": 3.249993173285751,
+      "seconds": 282.959,
+      "rate": 9043
+    },
+    {
+      "update": 1792,
+      "targets": 2995789,
+      "bits": 3.156187073878859,
+      "seconds": 325.249,
+      "rate": 10155
+    },
+    {
+      "update": 2048,
+      "targets": 3425891,
+      "bits": 3.198393500129694,
+      "seconds": 368.452,
+      "rate": 9955
+    },
+    {
+      "update": 2304,
+      "targets": 3855471,
+      "bits": 3.159982427312086,
+      "seconds": 415.87,
+      "rate": 9059
+    },
+    {
+      "update": 2560,
+      "targets": 4286026,
+      "bits": 3.127350484288497,
+      "seconds": 458.685,
+      "rate": 10056
+    },
+    {
+      "update": 2816,
+      "targets": 4714594,
+      "bits": 3.078783204329429,
+      "seconds": 497.168,
+      "rate": 11137
+    },
+    {
+      "update": 3072,
+      "targets": 5143563,
+      "bits": 3.0506178903603236,
+      "seconds": 540.699,
+      "rate": 9854
+    },
+    {
+      "update": 3328,
+      "targets": 5580095,
+      "bits": 3.076676788850565,
+      "seconds": 596.034,
+      "rate": 7889
+    },
+    {
+      "update": 3584,
+      "targets": 6007313,
+      "bits": 3.058359552585854,
+      "seconds": 638.575,
+      "rate": 10043
+    }
+  ],
+  "final": "09a2f7ad452eb891193c8c99fbaab6f82cc082f9dca080dcf5e531cd462282fe"
+}

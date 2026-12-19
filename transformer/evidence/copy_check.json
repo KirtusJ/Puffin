@@ -1,0 +1,67 @@
+{
+  "selected": {
+    "sizes": {
+      "4": 23,
+      "3": 37,
+      "1": 24,
+      "2": 46,
+      "5": 8,
+      "7": 1
+    },
+    "all": {
+      "n": 139,
+      "latest": 0,
+      "latest_old": 75,
+      "earliest_old": 80,
+      "most_old": 77,
+      "span": 132,
+      "span_reset": 133,
+      "duration": 132,
+      "duration_reset": 134
+    },
+    "ambiguous": {
+      "n": 115,
+      "latest": 0,
+      "latest_old": 51,
+      "earliest_old": 56,
+      "most_old": 53,
+      "span": 108,
+      "span_reset": 109,
+      "duration": 108,
+      "duration_reset": 110
+    },
+    "narrow": {
+      "n": 6,
+      "span": 5,
+      "span_reset": 5,
+      "duration": 4,
+      "duration_reset": 5,
+      "earliest_old": 3,
+      "latest_old": 0,
+      "most_old": 0
+    }
+  },
+  "unselected": {
+    "documents": 512,
+    "positions": 65536,
+    "opportunities": 42309,
+    "latest_old_correct": 130,
+    "models": {
+      "span": {
+        "opportunities": 42309,
+        "actual": 215,
+        "proposed": 181,
+        "correct": 101,
+        "ordinary_correct": 20034
+      },
+      "duration": {
+        "opportunities": 42309,
+        "actual": 215,
+        "proposed": 164,
+        "correct": 100,
+        "ordinary_correct": 20668
+      }
+    },
+    "tokens_sha256": "649dfa5ce4cbebcf1b6ea050b789c55a9057b7e25edc68cf6e3f90377054c396"
+  }
+}

@@ -24,13 +24,13 @@ def check(ok,tag):
 
 def verify(folder,emperor=False):
     import torch
-    from network import fresh
+    from network import Decoder
     from prepare import OUT
     torch.set_num_threads(1)
     r=verified(folder)
-    model=fresh()
+    model=Decoder(r.context)
     with (folder/"direct.rbt").open("rb") as f,torch.no_grad():
-        check(f.read(4)==b"RBT1","magic")
+        check(f.read(4)==(b"PFN1" if r.context==256 else b"RBT1"),"magic")
         for _,p in sorted(model.named_parameters()):
             data=np.frombuffer(f.read(p.numel()*4),dtype="<f4").copy().reshape(p.shape)
             p.copy_(torch.from_numpy(data))
@@ -42,7 +42,7 @@ def verify(folder,emperor=False):
         check(codec.decode(codec.encode(sample))==sample,"codec round trip")
     worst=mask=inc=0.
     with torch.no_grad():
-        for n in [1,2,7,31,63,89,127,128]:
+        for n in [1,2,7,31,63,89,127,128]+([129,151,191,255,256] if r.context==256 else []):
             seq=rng.integers(V,size=n).tolist()
             seq[0]=BOS
             def torch_out(s):
@@ -68,15 +68,20 @@ def verify(folder,emperor=False):
     info=dict(max_logit_error=worst,max_cache_error=inc,max_future_effect=mask,roundtrips=261,
               weights=sha256((folder/"direct.rbt").read_bytes()).hexdigest())
     if emperor:
-        sys.path.insert(0,str(HERE.parent/"english"))
-        from generate import native
-        engine=native()
+        sys.path.insert(0,str(HERE.parent/"workshop/english"))
+        from choice import Selector
+        engine=Selector(HERE.parent/"workshop/out"/("emperor.dll" if sys.platform=="win32" else "emperor.so"))
         for i,prompt in enumerate(["Once","The girl who","One day I found a key",
                                    "A kite","When it rained","A bird and a dog"]):
-            check(r.write(prompt,i)==r.write(prompt,i,engine.select),"native sampling disagreement")
+            if folder.name in ("matched","span","duration"):
+                check(r.sample(prompt.encode(),i)==r.sample(prompt.encode(),i,selector=engine.select),
+                      "native sampling disagreement")
+            else:
+                check(r.legacy_four(prompt,i)==r.legacy_four(prompt,i,engine.select),"native sampling disagreement")
         info.update(prompts=6,rank_calls=engine.calls)
     OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/("checks.json" if folder==HERE else "opening_checks.json")).write_text(json.dumps(info,indent=2)+"\n",encoding="ascii",newline="\n")
+    name={HERE:"checks",HERE/"experimental/openings":"opening_checks"}.get(folder,folder.name+"_checks")
+    (OUT/(name+".json")).write_text(json.dumps(info,indent=2)+"\n",encoding="ascii",newline="\n")
     print(info)
 
 
@@ -86,3 +91,6 @@ if __name__=="__main__":
     args=ap.parse_args()
     verify(HERE,args.emperor)
     verify(HERE/"experimental/openings",args.emperor)
+    verify(HERE/"checkpoints/span",args.emperor)
+    verify(HERE/"experimental/matched",args.emperor)
+    verify(HERE/"checkpoints/duration",args.emperor)
