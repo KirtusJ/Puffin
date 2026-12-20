@@ -40,7 +40,7 @@ def verified(folder):
             or not all(type(v) is int for v in meta["architecture"])
             or not all(isinstance(meta.get(k),str) for k in ("direct.rbt","pairs.json"))):
         raise ValueError("invalid checkpoint metadata")
-    if meta["architecture"] not in ([V,D,H,L,128],[V,D,H,L,256]):
+    if meta["architecture"] not in ([V,D,H,L,128],[V,D,H,L,256],[V,D,H,L,1024]):
         raise ValueError("architecture mismatch")
     blobs=[]
     for name in ("direct.rbt","pairs.json"):
@@ -100,11 +100,15 @@ class KV:
 
 
 class Model:
+    segment=None
+
     def __init__(self,src,merges):
         self.weights_sha256=sha256(src).hexdigest()
         self.merges_sha256=sha256(merges).hexdigest()
         self.codec=Codec(json.loads(merges))
-        self.context={b"RBT1":128,b"PFN1":256}.get(src[:4])
+        self.context={b"RBT1":128,b"PFN1":256,b"PFNB":1024,b"PFNL":1024}.get(src[:4])
+        if src[:4]==b"PFNB":
+            self.segment=256
         if not self.context or len(src)!=4+4*(820352+self.context*D):
             raise ValueError("model header or size")
         data=np.frombuffer(src,dtype="<f4",offset=4)
@@ -142,7 +146,7 @@ class Model:
         pos=self.pos[offset:offset+n]
         if skip_after_bos:
             # Evaluation only. Keep absolute positions of the retained suffix.
-            if (cache is not None or ids[0]!=BOS or type(skip_after_bos)!=int or
+            if (self.segment or cache is not None or ids[0]!=BOS or type(skip_after_bos)!=int or
                     not 0<skip_after_bos<=self.context-n):
                 raise ValueError("invalid position ablation")
             pos=np.concatenate([self.pos[:1],self.pos[1+skip_after_bos:n+skip_after_bos]])
@@ -150,6 +154,9 @@ class Model:
         if n>1:
             row,col=np.triu_indices(n,1)
             col+=offset
+        if self.segment:
+            starts=np.arange(offset,offset+n)//self.segment*self.segment
+            past=np.arange(offset+n)[None,:]<starts[:,None]
         for i,(a,b,down,proj,qkv,up) in enumerate(self.blocks):
             q,k,v=(norm(x,a)@qkv.T).reshape(n,3,H,D//H).transpose(1,0,2,3)
             if fixed:
@@ -167,6 +174,8 @@ class Model:
             score=(q.transpose(1,0,2)@k.transpose(1,2,0))*np.float32((D//H)**-.5)
             if n>1:
                 score[:,row,col]=-np.inf
+            if self.segment:
+                score[:,past]=-np.inf
             s=np.exp(score-score.max(axis=-1,keepdims=True))
             weights=s/s.sum(axis=-1,keepdims=True)
             z=weights@v.transpose(1,0,2)

@@ -1,0 +1,23 @@
+{
+  "request": "121d9947377cba024decf38985102acc0b1b0195b1e95444bc4d8dc845be0929",
+  "teachers": [
+    {
+      "reply": "63e96be75abd121226e52a34b0a525d60e85f3f31b102bf789f38140712614c2",
+      "ids": [
+        "E0",
+        "E3",
+        "S0",
+        "S5"
+      ]
+    },
+    {
+      "reply": "e813ae4bcf204b746b1deaf7f5385c2169e7cde65215b35d9b0da9df0e478579",
+      "ids": [
+        "E3",
+        "E7",
+        "S5",
+        "S7"
+      ]
+    }
+  ]
+}

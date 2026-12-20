@@ -58,6 +58,7 @@ class TorchModel(Model):
         import torch
 
         self.device = "torch-cpu" if target.type == "cpu" else str(target)
+        self.segment = source.segment
         self.context = source.context
         self.codec = source.codec
         self.weights_sha256 = source.weights_sha256
@@ -69,6 +70,9 @@ class TorchModel(Model):
         self.blocks = [tuple(map(copy, block)) for block in source.blocks]
         self.gain, self.pos, self.words = map(copy, (source.gain, source.pos, source.words))
         self._future = torch.ones((self.context, self.context), dtype=torch.bool, device=target).triu(1)
+        if self.segment:
+            blocks = torch.arange(self.context, device=target) // self.segment
+            self._future |= blocks[:, None] != blocks[None, :]
 
     def forward(self, ids, cache=None, *, last=False, skip_after_bos=0):
         """Return NumPy float32 logits. Pass a fresh list for each cached prefix."""
@@ -87,7 +91,7 @@ class TorchModel(Model):
         tokens = np.asarray(ids)
         if tokens.ndim != 1 or tokens.dtype.kind not in "iu" or tokens.min() < 0 or tokens.max() >= V:
             raise ValueError("invalid token IDs")
-        if skip_after_bos and (cache is not None or tokens[0] != BOS or
+        if skip_after_bos and (self.segment or cache is not None or tokens[0] != BOS or
                                type(skip_after_bos) != int or not 0 < skip_after_bos <= self.context - n):
             raise ValueError("invalid position ablation")
 
@@ -111,7 +115,7 @@ class TorchModel(Model):
                     values[:, offset:end] = v
                     k, v = keys[:, :end], values[:, :end]
                 scores = (q @ k.transpose(1, 2)) * ((D // H) ** -0.5)
-                if n > 1:
+                if n > 1 or self.segment:
                     scores.masked_fill_(self._future[offset:end, :end], -torch.inf)
                 z = scores.softmax(dim=-1) @ v
                 x = x + z.transpose(0, 1).reshape(n, D) @ proj.T

@@ -6,6 +6,9 @@ The model was pretrained on short synthetic English stories. Its probabilities a
 
 ## Reproduction guides
 
+* [Long and Local](LONGFORM.md) compare 1,024 positions with a matched 256-token attention reset. [External lessons](LESSONS.md) describe a separate student experiment.
+* [Confidence calibration and transfer](CALIBRATION.md) cover the earlier teacher comparison and the evidence validator.
+
 * [Network map](../gui/NETWORK.md) compares two pinned checkpoints using native CPU forward passes.
 * [Name prediction](LINKS.md) covers the external teacher, calibration controls, held-out passages and balanced challenge.
 * [Signed reports](WITNESS.md) tests a structured classifier and independent Emperor programs.
@@ -22,6 +25,8 @@ The model was pretrained on short synthetic English stories. Its probabilities a
 | [Base](manifest.json) | 128 | Byte-pair vocabulary and randomly located windows trained from scratch | Historical reference |
 | [Openings](experimental/openings/) | 128 | Base plus an opening-heavy mixture | Common starting point |
 | [Matched](experimental/matched/) | 128 | Openings plus 6,007,313 target tokens, split into halves | Short control |
+| [Long and Local](experimental/longform/) | 1024 | Same continued training data with two attention rules | Research |
+| [Guided and random](LESSONS.md) | 256 | Teacher-selected and randomly relabeled batches | Research |
 | [Span](checkpoints/span/) | 256 | Openings plus the identical 6,007,313 targets with longer attention | **Default** |
 | [Duration](checkpoints/duration/) | 256 | Span plus 5,991,299 targets from new documents | Lower in-domain loss, failed the promotion rule |
 

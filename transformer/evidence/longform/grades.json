@@ -1,0 +1,71 @@
+{
+  "request": "78dda938e9742debfb8b1c7b640f0d7a5e46fc6884f431f44079331ed54d0c48",
+  "orders": [
+    [
+      "random",
+      "span",
+      "guided"
+    ],
+    [
+      "random",
+      "guided",
+      "span"
+    ],
+    [
+      "random",
+      "guided",
+      "span"
+    ],
+    [
+      "span",
+      "guided",
+      "random"
+    ]
+  ],
+  "teachers": [
+    {
+      "reply": "51e348eca8d111973e203f5601261478f3d3f5e176ac33ae0ed9da4fb3ca3031",
+      "results": [
+        {
+          "passed": [],
+          "preferred": null
+        },
+        {
+          "passed": [],
+          "preferred": null
+        },
+        {
+          "passed": [],
+          "preferred": "random"
+        },
+        {
+          "passed": [],
+          "preferred": "span"
+        }
+      ]
+    },
+    {
+      "reply": "6a9c70314a47065d15636874db6e398943fb75f6875cc4e31861221b30115c6d",
+      "results": [
+        {
+          "passed": [],
+          "preferred": "span"
+        },
+        {
+          "passed": [],
+          "preferred": "span"
+        },
+        {
+          "passed": [
+            "span"
+          ],
+          "preferred": "span"
+        },
+        {
+          "passed": [],
+          "preferred": "span"
+        }
+      ]
+    }
+  ]
+}

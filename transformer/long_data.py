@@ -101,9 +101,9 @@ def prepare():
         material[part].append(dict(key=key,sha256=h,ids=x))
     rng=Random(642)
     rng.shuffle(rows)
-    if len(rows)<512:
+    if len(rows)<768:
         raise ValueError("not enough essay windows",len(rows))
-    rows=rows[:min(768,len(rows)//2*2)]
+    rows=rows[:768]
     stories_used=[]
     short=[]
     for d in stories():

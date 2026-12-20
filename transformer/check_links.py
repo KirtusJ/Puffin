@@ -3,14 +3,15 @@ import argparse
 from hashlib import sha256
 import json
 import math
+from sys import float_info
 
 from inference import HERE,verified
-import numpy as np
-
 from student import Student,LINKS,CONTROLS
 from links_score import card,summarize
+from tokens import V
 
 D=HERE/"evidence/links"
+TIE_TOL=1e-12
 
 
 def load(file):
@@ -20,6 +21,47 @@ def load(file):
 def require(ok,*what):
     if not ok:
         raise ValueError(*what)
+
+
+def check_readings(tables,count,*,balanced=False):
+    """Check links_score.single rows before any column can be averaged or discarded."""
+    # links_challenge.prepare orders the cells by target, then recency. The main
+    # release omits target sides, but every arm must agree on a side inferred by a tie.
+    targets=[int(i>=count//2) if balanced else None for i in range(count)]
+    split="balanced" if balanced else "main"
+    for key,rows in tables.items():
+        require(type(rows) is list and len(rows)==count,"reading count",split,key)
+        for i,row in enumerate(rows):
+            where=(split,key,i)
+            require(type(row) is list and len(row)==8,"reading shape",*where)
+            bits,forced,first,full,swapped,exchange,short,switch=row
+            require(all(type(x) in (float,int) and 0<=x<=float_info.max
+                        for x in (bits,full,exchange,short)),"invalid loss",*where)
+            require(all(type(x) is int and x in (0,1) for x in (forced,first,swapped,switch)),
+                    "invalid flag",*where)
+            # Exchange reverses the target. The predicted name changes exactly
+            # when the two correctness flags agree.
+            require(switch==(forced==swapped),"exchange switch",*where)
+            for loss,hit,flip in ((bits,forced,False),(exchange,swapped,True)):
+                if loss!=1 and hit==(loss<1):
+                    continue
+                # Equal logits can round a few ulps away from one bit. Infer
+                # a tie only when a strict ordering cannot explain the flag.
+                # argmax picks the first candidate even after exchange.
+                require(abs(loss-1)<=TIE_TOL,"pair accuracy",*where)
+                target=hit if flip else 1-hit
+                require(targets[i] in (None,target),"tie target",*where)
+                targets[i]=target
+            require(bits<=full+1e-8,"vocabulary loss",*where)
+            if first:
+                # At a tie the two argmax calls can use different orders (token
+                # IDs versus alphabetical names). No other token beats a winner.
+                require(bits<=1+TIE_TOL and full<=math.log2(2**bits+V-2)+1e-8,
+                        "vocabulary winner",*where)
+            elif bits<1-TIE_TOL:
+                # A strict pair winner that loses overall needs at least one
+                # more token with probability at least that of the target.
+                require(full+1e-8>=math.log2(2**bits+1),"vocabulary miss",*where)
 
 
 def compare(a,b):
@@ -81,14 +123,16 @@ def check(draws):
     p=labels["recent_fit_add_one"]
     compare(-sum(math.log2(p if r else 1-p) for r in recent)/768,labels["recent_test_bits"])
     require(set(samples)==set(data["arms"])=={"mixed","span",*LINKS,*CONTROLS},"arms")
+    check_readings({k:d["readings"] for k,d in data["arms"].items()},768)
+    challenge=load("challenge")
+    require(len(challenge["docs"])==len(set(challenge["docs"]))==384 and
+            set(challenge["docs"]).isdisjoint(ids),"balanced document overlap")
+    require(set(challenge["readings"])==set(samples),"balanced arms")
+    check_readings(challenge["readings"],384,balanced=True)
     result=summarize(data)
     for key,d in data["arms"].items():
         m=verified(HERE/"checkpoints/span") if key=="span" else Student(key)
         require(d["weights"]==m.weights_sha256,"weights",key)
-        x=np.array(d["readings"])
-        require(x.shape==(768,8) and np.isfinite(x).all() and (x>=0).all(),"observations")
-        require(np.all(x[:,0]<=x[:,3]+1e-8) and (x[:,2]<=x[:,1]).all(),"vocabulary")
-        require((x[:,1]==(x[:,0]<1)).all() and (x[:,4]==(x[:,5]<1)).all(),"accuracy")
         require(len(d["plain"])==512 and sum(y[1] for y in d["plain"])==427687,"plain")
         group=samples[key]
         require(len(group)==16,"draw count")
@@ -108,12 +152,6 @@ def check(draws):
     compare(result,load("scores"))
     compare(card(data,result),load("card"))
     from links_challenge import summarize as balanced,balanced_card
-    challenge=load("challenge")
-    require(len(challenge["docs"])==len(set(challenge["docs"]))==384 and
-            set(challenge["docs"]).isdisjoint(ids),"balanced document overlap")
-    require(set(challenge["readings"])==set(samples),"balanced arms")
-    for rows in challenge["readings"].values():
-        require(np.asarray(rows).shape==(384,8),"balanced observations")
     compare(balanced(challenge["readings"]),challenge["summary"])
     compare(balanced_card(challenge["summary"]),load("balance_card"))
     witness()

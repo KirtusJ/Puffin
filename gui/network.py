@@ -391,7 +391,9 @@ class NetworkWindow(tk.Toplevel):
             "at the final position.\n\n"
             "Hover or click a cell to compare one source position. Arrow keys move the "
             "selection. A and B cycle through blocks. Darker cells mean more attention on "
-            "a common square-root scale. "
+            "a common square-root scale. For long prompts, Σ shows total attention per group "
+            "of adjacent tokens. The cursor always reads a single token. "
+
             "Equal block or head numbers do not imply equal roles across models. Attention "
             "does not identify what caused a prediction.\n\n"
             "The top five use softmax over all logits before sampling. Hover a row to match "
@@ -506,19 +508,25 @@ class Lane:
 
     def attention(self):
         self.start = self.left + 32
-        self.step = (self.right - self.start) / len(self.tokens)
-        self.text(self.left, 207, "Attention", TITLE)
+        width = self.right - self.start
+        self.bin_size = max(1, math.ceil(len(self.tokens) * 2 / width))
+        self.step = width / len(self.tokens)
+        heading = "Attention" if self.bin_size == 1 else f"Σ / {self.bin_size} tokens"
+        self.text(self.left, 207, heading, TITLE)
         for h, weights in enumerate(self.block["attention"]):
             self.text(self.left, 234 + 20*h, f"H{h+1}", CAPTION, MUTED)
-            for k, value in enumerate(weights):
+            for k in range(0, len(weights), self.bin_size):
+                end = min(len(weights), k + self.bin_size)
+                mass = sum(weights[k:end])
+                shade = self.palette[min(1000, round(1000 * mass))]
                 a = self.start + k * self.step
-                shade = self.palette[round(1000 * value)]
-                self.rect(a, 225+20*h, a+self.step-int(self.step >= 6), 243+20*h, shade)
-        for k, token in enumerate(self.tokens):
-            if self.step >= 27:
+                b = self.start + end * self.step
+                self.rect(a, 225+20*h, b-int(self.step >= 6), 243+20*h, shade)
+        if self.step >= 27:
+            for k, token in enumerate(self.tokens):
                 self.text(self.start+(k+.5)*self.step, 317, token, SMALL, MUTED, "center",
                           self.step - 3)
-        if self.step < 27:
+        else:
             stride = math.ceil(36 / self.step)
             for i in range(0, len(self.tokens), stride):
                 self.text(self.start+(i+.5)*self.step, 317, str(i), SMALL, MUTED, "center")
@@ -526,7 +534,7 @@ class Lane:
 
     def cursor(self, h, k):
         x, y = self.start + k*self.step, 225 + h*20
-        self.rect(x, y, x+self.step, y+18, "", NAVY, width=self.app.px(2), tags="cursor")
+        self.rect(x, y, x+max(2,self.step), y+18, "", NAVY, width=self.app.px(2), tags="cursor")
         if self.step > 8:
             self.rect(x+1, y+1, x+self.step-1, y+17, "", GOLD, tags="cursor")
         p = self.block["attention"][h][k]
@@ -541,7 +549,7 @@ class Lane:
                 if a <= x <= b:
                     return i + 1
         if self.start <= x < self.right and 224 <= y < 304:
-            return int((y - 224) // 20), int((x - self.start) / self.step)
+            return int((y - 224) // 20), min(len(self.tokens)-1, int((x - self.start) / self.step))
         return None
 
     def outputs(self, data):

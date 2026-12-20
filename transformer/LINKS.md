@@ -1,5 +1,7 @@
 # Name prediction under controlled continuation training
 
+[Calibration and transfer](CALIBRATION.md) tests whether the raw balanced advantage persists after adjusting confidence. The adjusted interval includes zero.
+
 **Retain Span.** Among the two-block students, external teacher alignment improved mean probability estimates on a selected name task. It did not recover the four-block baseline, beat a very cheap recency heuristic on the main set, or protect ordinary text prediction.
 
 ## Measured results

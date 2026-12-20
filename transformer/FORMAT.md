@@ -6,7 +6,7 @@ The decoder maps causal token prefixes to logits. A speech engine, a chat servic
 
 Open the chosen checkpoint directory. The manifest binds `direct.rbt` and `pairs.json` by SHA-256. The old filename is retained for all checkpoints. Verify it against a trusted copy. A digest next to a file does not authenticate the source.
 
-The deployed 256-position stream starts with four ASCII bytes `PFN1`. A 128-position control starts with `RBT1`. Both contain contiguous little-endian binary32 values in row-major order. There is no executable object graph. The dimensions in the manifest are vocabulary size 1,280, width 128, four heads, four layers and context 128 or 256. Array order within **each** of four blocks follows the table.
+The deployed 256-position stream starts with four ASCII bytes `PFN1`. A 128-position control starts with `RBT1`. Both contain contiguous little-endian binary32 values in row-major order. There is no executable object graph. The dimensions in the manifest are vocabulary size 1,280, width 128, four heads, four layers and context 128, 256 or 1,024. Array order within **each** of four blocks follows the table.
 
 | Array | Shape | Role |
 | --- | --- | --- |
@@ -18,6 +18,8 @@ The deployed 256-position stream starts with four ASCII bytes `PFN1`. A 128-posi
 | up | 384 × 128 | Feed-forward expansion |
 
 Finish with the final gain (128), learned positions (context × 128) and tied embeddings (1,280 × 128). Require exact length. The 256-position stream holds 853,120 parameters in 3,412,484 bytes including the header. Reject nonfinite values and magnitudes above 64.
+
+Two experimental streams have 951,424 parameters in 3,805,700 bytes. `PFNL` uses 1,024 positions with the usual causal rule. `PFNB` uses the same 1,024 absolute positions with an additional restriction in every head and layer. A query at zero-based position i can use a key at j only if j ≤ i and floor(i/256) = floor(j/256). Apply this restriction on cached steps too. A decoder that cannot honor the rule must reject the header.
 
 Start from the token and position embedding sum. Normalize over 128 features with population variance, epsilon 0.00001 and learned gain. All linear maps multiply by the transposed weight matrix, without biases. Split projected queries, keys and values into four 32-feature heads. Apply causal softmax to the dot product divided by √32, allowing the diagonal. Concatenate heads, project and add the residual. Normalize with the second gain, expand, apply the tanh approximation to GELU, contract and add that residual. After the fourth block apply the final normalization and project through the transposed token table.
 

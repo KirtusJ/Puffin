@@ -1,0 +1,11 @@
+{
+  "direct.rbt": "e5de2422269008d0091e2a3b2fdff60a2cd9220ef1063793c2d927d543313900",
+  "pairs.json": "85036be6d50250f4cfdb4c8466875d724dd893cde3e4da2a6e856c961161d9c7",
+  "architecture": [
+    1280,
+    128,
+    4,
+    4,
+    256
+  ]
+}

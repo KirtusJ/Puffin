@@ -8,8 +8,12 @@ from transformer.student import CHOICES, Student
 
 CATALOGUE={
     "span":("Span 853K","checkpoints/span"),
+    "long":("Long · 1024","experimental/longform/long"),
+    "local":("Local · 4×256","experimental/longform/local"),
     "mixed":("Distilled 525K","experimental/student/mixed-802.f32"),
     "hard":("Control 525K","experimental/student/hard-802.f32"),
+    "guided":("Lesson · teachers","experimental/longform/guided"),
+    "random":("Lesson · random","experimental/longform/random"),
     "ordinary":("Links · LM","experimental/links/ordinary.f32"),
     "observed":("Links · hard","experimental/links/observed.f32"),
     "aligned":("Links · teacher","experimental/links/aligned.f32"),
@@ -70,7 +74,7 @@ def trace(key,model,ids):
     count+=model.words.size+model.pos.size+model.gain.size
     return dict(id=key,name=CATALOGUE[key][0],sha256=model.weights_sha256,parameters=count,
                 width=model.words.shape[1],heads=len(blocks[0]["attention"]),vocab=len(p),
-                context=model.context,embedding_rms=blocks[0]["input_rms"],
+                context=model.context,segment=model.segment,embedding_rms=blocks[0]["input_rms"],
                 final_rms=blocks[-1]["output_rms"],blocks=blocks),p
 
 

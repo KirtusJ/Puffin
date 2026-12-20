@@ -1,0 +1,114 @@
+{
+  "labels": {
+    "guided": [
+      "E0",
+      "E3",
+      "S0",
+      "S5",
+      "E3",
+      "E7",
+      "S5",
+      "S7"
+    ],
+    "random": [
+      "E4",
+      "E0",
+      "S5",
+      "S0",
+      "E0",
+      "E1",
+      "S0",
+      "S2"
+    ]
+  },
+  "steps": 32,
+  "models": {
+    "span": {
+      "sha256": "57f75f7da7bc093bdeecc914ad24b7e35e0de6c805defd40d59dd7a01ffcaf82",
+      "attempts": [
+        {
+          "id": "E12",
+          "prompt": ", if you will be so kind as to sigh and die for Gloriana, I will carry it with great Respect towards her, but seem void of any Thoughts as a L",
+          "response": "ila's mom and dad. Today, they went to the park, but they loved to play. They had lots of fun. One day, they went to the park to play in the park. The sun was shining and the kids saw their fun days in the park. They took turns scaring the sun and ran to the park. They saw a big tree and argue. They saw a man with a wagle on the tree. The boys were scared, but the wagle said",
+          "stop": "limit"
+        },
+        {
+          "id": "E13",
+          "prompt": "apacities for understanding every Word those great Persons have writ, and yet were not born to have any Relish of their Writings. For want of this comm",
+          "response": "ition as she would always drive it every day. One day, Todd up to the house to cross the house. She saw a big, tiny bird named Rold her. Rold her tently and said, \"Hello, I am Rold, but I have a plan. I can't wait to see this. I am very hungry and can't know what to do.\" Rold her tent and said, \"Thank you, Roldie. I",
+          "stop": "limit"
+        },
+        {
+          "id": "S12",
+          "prompt": "One day, a little girl named Lily went for a walk. She saw a long pencil on the ground. The pencil was very big and pretty. Lily picked up the pencil and kept walking. As she walked",
+          "response": ", she saw a big tree. Lily was scared, but she knew she had to go. Lily tried to climb the tree, but it was too heavy. She slipped the pencil with her head. Then, she flew out from the tree to see the pencil. The pencil was very good at her. It was a magic pencil! Lily was very happy. But then, something unexpected happened. A big wind came and blew the pencil. The pen",
+          "stop": "limit"
+        },
+        {
+          "id": "S13",
+          "prompt": "Tom and Sam are friends. They like to play with cars and balls. One day, they see a new boy in the park. He has no toys. He looks sad. \"Who is he?\" Tom asks Sam.",
+          "response": " \"Can I have them?\" Sam nods. He is hissy. He wants to help them. He is big and shiny and scary. He is very big. He can have it. He is big and strong. He is bored. He says, \"Look, Tom, I am Ben. Do you want to be my friend?\" Sam says, \"Yes, Tom, let's play with the new friend. Let's play together.\" They are happy and safe. They are happy. But then, something",
+          "stop": "limit"
+        }
+      ]
+    },
+    "guided": {
+      "sha256": "ba84465c23ac693f8c0c6a138c11d0ce0c8f26dff54c4a789d567a29204bb1ff",
+      "attempts": [
+        {
+          "id": "E12",
+          "prompt": ", if you will be so kind as to sigh and die for Gloriana, I will carry it with great Respect towards her, but seem void of any Thoughts as a L",
+          "response": "ilaid of them. Daws the Havesaurries, the ancroom is compassionate from the licerond and a fairy meation and help. Ster, Before Today, Leee, Leoccos, she also is so excited to make his furry. She mocape about Le, when she told Reres, it is something compassionate",
+          "stop": "limit"
+        },
+        {
+          "id": "E13",
+          "prompt": "apacities for understanding every Word those great Persons have writ, and yet were not born to have any Relish of their Writings. For want of this comm",
+          "response": "ous chod: Daisy, the Srinks are two choses of popcos, in their officespacks, and a very irth Gudes, in Resta, and Gud. Acribby and Jud. They think of a plan: \" Pod thereation and Pabo\" Rodines, agreed. Dawberpos was actular, three",
+          "stop": "limit"
+        },
+        {
+          "id": "S12",
+          "prompt": "One day, a little girl named Lily went for a walk. She saw a long pencil on the ground. The pencil was very big and pretty. Lily picked up the pencil and kept walking. As she walked",
+          "response": ", she saw a little girl named Sue. Sue was sad. She picked up a big, soft cloth with a shoe. Sue wanted to help Sue, so she put the cloth on the cloth. But she had to listen and to her mom. When Sue was done, she saw her mom looking for the cloth. Her mom said, \"Lily, you need to help her. Can I play with you?\" Lily said, \"No, I can't, Lily. I will help you.\" Sue was happy and",
+          "stop": "limit"
+        },
+        {
+          "id": "S13",
+          "prompt": "Tom and Sam are friends. They like to play with cars and balls. One day, they see a new boy in the park. He has no toys. He looks sad. \"Who is he?\" Tom asks Sam.",
+          "response": " \"Max, we have no toys. Maybe your toys will be very scary. You can have to be kind and helpful.\" He says, \"Yes, Sam. I can teach you how to play with the toys. But first, Tom. He will be brave and careful. Tom is happy.\" Tom says, \"I can help you. I will help you get the toys again.\" He says, \"Thank you, Sam. I am sorry for you. I will be kind.\" Tom is happy. He says, \"You",
+          "stop": "limit"
+        }
+      ]
+    },
+    "random": {
+      "sha256": "e5de2422269008d0091e2a3b2fdff60a2cd9220ef1063793c2d927d543313900",
+      "attempts": [
+        {
+          "id": "E12",
+          "prompt": ", if you will be so kind as to sigh and die for Gloriana, I will carry it with great Respect towards her, but seem void of any Thoughts as a L",
+          "response": "una, we can be more, so you will keep us that.\" Lila replied, \"It's okay, I'm sure,\" Mom said, \"Opleas, Mom, I want to go and be nice, but I will always be sick of you to be very sick. You have to take a closer, you will be numbsy with your eyes of Gods and promise, Lila.\" Mom smiled and said, \"Opens,",
+          "stop": "limit"
+        },
+        {
+          "id": "E13",
+          "prompt": "apacities for understanding every Word those great Persons have writ, and yet were not born to have any Relish of their Writings. For want of this comm",
+          "response": "ous Hed expaised to never go to promise to eiter. One day, Habamos meowe, Lea needed to help and Jessie answard explained that the embartly needs would return. The next morning of aron, Ha age's arricess, when a reliestspecttttte the Suse of the retrandpare",
+          "stop": "limit"
+        },
+        {
+          "id": "S12",
+          "prompt": "One day, a little girl named Lily went for a walk. She saw a long pencil on the ground. The pencil was very big and pretty. Lily picked up the pencil and kept walking. As she walked",
+          "response": ", she saw a tiny bug. The bug was happy to see her friend, the bug. The bug said, \"Hi, bug! I like to play with you!\" The bug was surprised and wanted to play too. They both jumped and jumped in the pencil. The bug said, \"Thank you, Lily! You are a good friend.\" Lily was happy and said, \"Thank you, friendly bug. You are a good friend.\" They played together and had a fun day.",
+          "stop": "eos"
+        },
+        {
+          "id": "S13",
+          "prompt": "Tom and Sam are friends. They like to play with cars and balls. One day, they see a new boy in the park. He has no toys. He looks sad. \"Who is he?\" Tom asks Sam.",
+          "response": " \"My pet is not safe. You can play with my cars. But I can't play with your cars.\" Ben says. He says, \"No, I want to play with my cars and toys. I have no toys. I have no toys. I am not there. It is not safe. It is mine. You can have fun and play with it.\" Tom says. He wants his cars. He wants to play with the doll. He is mine. He says he is sorry. He says, \"",
+          "stop": "limit"
+        }
+      ]
+    }
+  }
+}

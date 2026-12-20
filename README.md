@@ -35,9 +35,11 @@ print(raw.decode("utf-8", errors="replace"), stop)
 
 ## Compare model iterations
 
-Open the [network map](gui/NETWORK.md) with `python puffin_gui.py --map`. Select two of 14 local checkpoints and edit one shared prompt. The view shows layer activity, individual attention heads and prediction changes. **Details** identifies each weight file, shows available held-out measurements and saves the comparison locally.
+Open the [network map](gui/NETWORK.md) with `python puffin_gui.py --map`. Select two of 18 local checkpoints and edit one shared prompt. The view shows layer activity, individual attention heads and prediction changes. **Details** identifies each weight file, shows available held-out measurements and saves the comparison locally.
 
 [![Puffin network comparison](gui/network-wide.png)](gui/NETWORK.md)
+
+The [1,024-position comparison](transformer/LONGFORM.md) and [teacher-guided lesson](transformer/LESSONS.md) are experimental. To inspect the former, choose **Long** and **Local** and paste a prefix longer than 256 tokens. To inspect the latter, compare **Lesson · teachers** against **Lesson · random** or **Span**.
 
 ## Check what context changes
 
@@ -51,7 +53,10 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 
 | Question | Observation |
 | --- | --- |
-| Does a larger teacher help keep track of names? | On [384 balanced cases](transformer/LINKS.md), Span gets 311 right, the teacher-trained student 248 and its hard-label control 247. The teacher reduces name loss but ordinary text prediction regresses relative to the starting student. |
+| Do earlier paragraphs improve predictions? | The [longer model](transformer/LONGFORM.md) did better near the end of a window and worse over whole essays than the matched local model. Neither produced coherent essays. |
+| Can teachers select useful training data? | In [one lesson](transformer/LESSONS.md) direct selection did worse than a matched random schedule on two collections of essay openings. |
+| Can numerical work move outside Python? | [Emperor and Rust](integrations/emperor/attention/) recompute three attention-related products from real weights, including an independently checked rounding difference. |
+| Does a larger teacher help keep track of names? | On [384 balanced cases](transformer/LINKS.md), Span gets 311 right, the teacher-trained student 248 and its hard-label control 247. The raw gain against hard labels becomes inconclusive after [temperature adjustment](transformer/CALIBRATION.md). |
 | What is gained by removing two blocks? | [One-thread CPU measurements](transformer/CPU_PROBE.md) show faster cached decoding in the smaller model. [Design choices](transformer/CPU_DIRECTION.md) include memory costs and quality limits. |
 | Can the same file contain support and opposition? | The [structured evidence test](transformer/WITNESS.md) separates four report states. [Two Emperor scripts](integrations/emperor/evidence/) retrieve the first witness for each sign. Text extraction remains open. |
 | Does older text affect the next prediction? | For 139 selected distant word recurrences, full history ranked the observed token first 62 times versus 20 with a shorter history. [The forced-choice control](transformer/RECURRENCE.md) gives no evidence of deeper character tracking. |

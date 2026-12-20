@@ -13,8 +13,10 @@ from tokens import BOS
 from windows import RUN, save
 
 
-def reader(path):
+def reader(path,*,explicit_mask=False):
     r=verified(path)
+    if r.segment and not explicit_mask:
+        raise ValueError("segmented checkpoint needs an explicit attention rule")
     model=Decoder(r.context)
     src=(path/"direct.rbt").read_bytes()
     offset=4

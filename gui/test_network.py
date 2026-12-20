@@ -160,6 +160,28 @@ class Network(unittest.TestCase):
                 for item in win.result["left"]["top"]:
                     self.assertEqual(item["p"], item["other_p"])
 
+    def test_long_attention(self):
+        models = list(network_data.choices())
+        if not {"local", "long"} <= set(models):
+            self.skipTest("optional long-form checkpoints")
+        win = self.open(b"\x00")
+        self.wait(lambda: win.result)
+        for index, model in enumerate(("long","local")):
+            win.select[index].current(models.index(model))
+            win.change(index)
+        win.prompt.replace("1.0","end-1c","00"*1023)
+        win.run()
+        self.wait(lambda: win.result and len(win.result["token_ids"]) == 1024)
+        self.assertGreater(win.lanes[0].bin_size, 1)
+        self.assertEqual(win.count["text"], "1023 / 1023 tokens")
+        self.assertEqual(win.result["right"]["segment"], 256)
+        self.assertEqual(sum(win.lanes[1].block["attention"][0][:768]), 0)
+        self.assertGreater(sum(win.lanes[0].block["attention"][0][:768]), 0)
+        win.navigate(SimpleNamespace(keysym="End"))
+        self.assertEqual(win.key, 1023)
+        win.navigate(SimpleNamespace(keysym="Left"))
+        self.assertEqual(win.key, 1022)
+
     def test_bad_input_and_recovery(self):
         win = self.open(b"\x00\xffA")
         self.wait(lambda: win.result)
