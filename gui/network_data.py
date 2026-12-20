@@ -8,6 +8,8 @@ from transformer.student import CHOICES, Student
 
 CATALOGUE={
     "span":("Span 853K","checkpoints/span"),
+    "pair_lm":("Pair · ordinary","experimental/pair/ordinary"),
+    "pair_rank":("Pair · reciprocal","experimental/pair/reciprocal"),
     "long":("Long · 1024","experimental/longform/long"),
     "local":("Local · 4×256","experimental/longform/local"),
     "mixed":("Distilled 525K","experimental/student/mixed-802.f32"),

@@ -1,12 +1,12 @@
 # Emperor scripts for Puffin
 
-A separate [attention calculation](attention/) reads the Span weights in Rust and checks binary32 products with Emperor Science.
+A separate [attention calculation](attention/) reads the Span weights in Rust and replays a full four-head attention row using Emperor Mathematics.
 
-The five scoring programs here and two [signed evidence scripts](evidence/) run on [Emperor Core profile 1](https://github.com/KirtusJ/emperor-lang/blob/85bebcecb95078b36aed1a65008fecc0f4763e19/spec/1.md). They consume files without Python, NumPy, Torch, model weights or a network. They check evaluation records, training-window accounting and signed assertions. Model inference and the production of the input records are separate tasks.
+The five scoring programs here and two [signed evidence scripts](evidence/) run on [Emperor Core profile 1](https://github.com/KirtusJ/emperor-lang/blob/95998ebebe319fe3e9b9bc39a8351fcd0e34ea82/spec/1.md). They consume files without Python, NumPy, Torch, model weights or a network. They check evaluation records, training-window accounting and signed assertions. Model inference and the production of the input records are separate tasks.
 
 ## Run on Windows x64
 
-Use [empfold](https://github.com/KirtusJ/emperor-lang/blob/85bebcecb95078b36aed1a65008fecc0f4763e19/cmd/empfold.md) from Emperor commit `85bebcecb95078b36aed1a65008fecc0f4763e19`. Its native build uses LLVM. From the Puffin repository root with an adjacent Emperor checkout, run these commands in PowerShell.
+Use [empfold](https://github.com/KirtusJ/emperor-lang/blob/95998ebebe319fe3e9b9bc39a8351fcd0e34ea82/cmd/empfold.md) from Emperor commit `95998ebebe319fe3e9b9bc39a8351fcd0e34ea82`. Its native build uses LLVM. From the Puffin repository root with an adjacent Emperor checkout, run these commands in PowerShell.
 
 ~~~powershell
 & ../emperor-lang/cmd/build.cmd

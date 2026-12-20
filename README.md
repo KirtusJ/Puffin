@@ -35,7 +35,7 @@ print(raw.decode("utf-8", errors="replace"), stop)
 
 ## Compare model iterations
 
-Open the [network map](gui/NETWORK.md) with `python puffin_gui.py --map`. Select two of 18 local checkpoints and edit one shared prompt. The view shows layer activity, individual attention heads and prediction changes. **Details** identifies each weight file, shows available held-out measurements and saves the comparison locally.
+Open the [network map](gui/NETWORK.md) with `python puffin_gui.py --map`. Select two of 20 local checkpoints and edit one shared prompt. The view shows layer activity, individual attention heads and prediction changes. **Details** identifies each weight file, shows available held-out measurements and saves the comparison locally.
 
 [![Puffin network comparison](gui/network-wide.png)](gui/NETWORK.md)
 
@@ -54,8 +54,9 @@ Puffin scores the same suffix twice, first with all preceding tokens and then wi
 | Question | Observation |
 | --- | --- |
 | Do earlier paragraphs improve predictions? | The [longer model](transformer/LONGFORM.md) did better near the end of a window and worse over whole essays than the matched local model. Neither produced coherent essays. |
+| Can continuation ranking improve sustained writing? | [Three matched orders](transformer/PAIRS.md) improved story margins but failed the transfer and writing criteria. The [training inventory](transformer/evidence/pair/index.json) separates updates and evaluation. |
 | Can teachers select useful training data? | In [one lesson](transformer/LESSONS.md) direct selection did worse than a matched random schedule on two collections of essay openings. |
-| Can numerical work move outside Python? | [Emperor and Rust](integrations/emperor/attention/) recompute three attention-related products from real weights, including an independently checked rounding difference. |
+| Can numerical work move outside Python? | [Rust and Emperor Mathematics](integrations/emperor/attention/README.md) replay one four-head attention row. Full inference and training retain their dependencies. |
 | Does a larger teacher help keep track of names? | On [384 balanced cases](transformer/LINKS.md), Span gets 311 right, the teacher-trained student 248 and its hard-label control 247. The raw gain against hard labels becomes inconclusive after [temperature adjustment](transformer/CALIBRATION.md). |
 | What is gained by removing two blocks? | [One-thread CPU measurements](transformer/CPU_PROBE.md) show faster cached decoding in the smaller model. [Design choices](transformer/CPU_DIRECTION.md) include memory costs and quality limits. |
 | Can the same file contain support and opposition? | The [structured evidence test](transformer/WITNESS.md) separates four report states. [Two Emperor scripts](integrations/emperor/evidence/) retrieve the first witness for each sign. Text extraction remains open. |
@@ -97,4 +98,4 @@ The window tests require a working desktop. [Training and verification](transfor
 
 Kirtus Justus · [MIT license for the software](LICENSE). The [TinyStories V2 GPT-4 data](https://huggingface.co/datasets/roneneldan/TinyStories/tree/f54c09fd23315a6f9c86f9dc80f725de7d8f9c64) by Ronen Eldan and Yuanzhi Li is listed under [CDLA Sharing 1.0](https://cdla.dev/sharing-1-0/). The training corpus is excluded. Evaluation records include short source prefixes, generated text and scores. See the [workshop font license](workshop/pcpos/fonts/LICENSE.md) for the separate guest application.
 
-**AI assistance.** Codex implemented and tested the model, evaluation and artwork. Claude, Gemini and OpenAI models contributed technical review, Emperor scripts, training and evaluation design. A frozen [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) supplied the separate two-choice labels for the Links study. The reader labels A and B denote Gemini and OpenAI respectively. These assessments have no human calibration.
+**AI assistance.** Codex implemented and tested the model, evaluation and artwork. Claude, Gemini and OpenAI models contributed technical review, Emperor scripts, training and evaluation design. A frozen [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M) supplied the separate two-choice labels for the Links study. The reader labels A and B denote Gemini and OpenAI respectively. The separate paired-continuation study used Claude Fable and OpenAI. These assessments have no human calibration.

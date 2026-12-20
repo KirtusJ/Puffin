@@ -6,6 +6,8 @@ The model was pretrained on short synthetic English stories. Its probabilities a
 
 ## Reproduction guides
 
+* [Reciprocal continuation](PAIRS.md) includes the [pretraining inventory](evidence/pair/index.json), matched losses, two external readings and the network comparison.
+
 * [Long and Local](LONGFORM.md) compare 1,024 positions with a matched 256-token attention reset. [External lessons](LESSONS.md) describe a separate student experiment.
 * [Confidence calibration and transfer](CALIBRATION.md) cover the earlier teacher comparison and the evidence validator.
 

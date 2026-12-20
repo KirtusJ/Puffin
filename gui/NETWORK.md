@@ -14,6 +14,8 @@ Run `python puffin_gui.py --map` to start the map directly, or run `python puffi
 
 Both runs update after edits. **Ctrl+Enter** refreshes immediately. Use **Show hex** for arbitrary bytes. The limit is 4,096 bytes and the smaller context minus one start token. With the 256-position models this leaves 255 prompt tokens. Invalid inputs clear the old comparison.
 
+For the [continuation experiment](../transformer/PAIRS.md), choose **Pair · ordinary** and **Pair · reciprocal**. Each starts from Span and trains on exactly the same paired documents in order 31. The map shows how attention and predictions differ on your prefix. The study reports all three orders. More weight on the opening alone cannot establish better writing.
+
 For the [essay experiment](../transformer/LONGFORM.md), compare **Long · 1024** with **Local · 4×256**. Both accept up to 1,023 prompt tokens. Local resets attention at absolute indices 256, 512 and 768, counting the start token as index zero. After each reset, earlier indices have exactly zero attention. Long and Local have different learned weights. For a separate [training experiment](../transformer/LESSONS.md), compare either Lesson model against Span.
 
 ## Read the map

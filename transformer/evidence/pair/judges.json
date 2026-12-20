@@ -1,0 +1,78 @@
+{
+  "openai": {
+    "request": "cf9744c98b7c8983dbf5471451de193df9cfca95a093a34ec766bae2a9b889ce",
+    "response_sha256": "7ae48731dc13b9fd7ceab22feb7cbddf5951fe8867a99a12a35884a3bf61e86a",
+    "votes": [
+      {
+        "pass": [],
+        "best": 2
+      },
+      {
+        "pass": [],
+        "best": 2
+      },
+      {
+        "pass": [],
+        "best": 1
+      },
+      {
+        "pass": [],
+        "best": 1
+      },
+      {
+        "pass": [],
+        "best": 2
+      },
+      {
+        "pass": [],
+        "best": 3
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      }
+    ]
+  },
+  "fable": {
+    "request": "cf9744c98b7c8983dbf5471451de193df9cfca95a093a34ec766bae2a9b889ce",
+    "response_sha256": "fd99d450c6767758a6016048a07196287e8e8a488bddba3fe4d494b890c65523",
+    "votes": [
+      {
+        "pass": [],
+        "best": 2
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      },
+      {
+        "pass": [],
+        "best": 0
+      }
+    ]
+  }
+}

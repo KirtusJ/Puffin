@@ -19,6 +19,25 @@ def main():
     x=norm(model.words[tokens]+model.pos[:len(tokens)],a)
     q,k,_=(x@qkv.T).reshape(len(tokens),3,4,32).transpose(1,0,2,3)
     values={"projection":(qkv[0],x[-1]),"self":(q[0,0],k[0,0]),"cross":(q[-1,0],k[0,0])}
+    if len(sys.argv)==3:
+        from gui.network_data import compare
+        folder2=Path(sys.argv[2])
+        recorded=json.loads(Path(__file__).with_name("row.json").read_bytes())
+        if recorded["ids"]!=tokens:
+            raise ValueError("row tokenization")
+        for h in range(4):
+            for pos in range(8):
+                name=f"h{h}_{pos}"
+                raw=(folder2/(name+".bin")).read_bytes()
+                if sha256(raw).hexdigest()!=recorded["scores"][name]["sha256"]:
+                    raise ValueError("row differs",name)
+                pairs=np.frombuffer(raw,dtype="<f4").reshape(32,2)
+                np.testing.assert_allclose(pairs,np.stack([q[-1,h],k[pos,h]],1),atol=2e-5,rtol=1e-5)
+        native=np.array(recorded["methods"]["exact"]["attention"])
+        view=compare("span","span",b"The little bird flew over the")
+        actual=np.array(view["left"]["blocks"][0]["attention"])
+        np.testing.assert_allclose(native,actual,rtol=0,atol=5e-6)
+        print("max absolute probability difference",float(abs(actual-native).max()))
     expected=json.loads(Path(__file__).with_name("result.json").read_bytes())
     if {e["name"] for e in expected}!=set(values):
         raise ValueError("records")
